@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to build a cable to access the MBB – Unofficial Zero Manual</title>
+<link rel="stylesheet" href="../style.css"></head><body>
+<header class="top"><a href="../index.html">⚡ Unofficial Zero Manual (offline)</a>
+<form action="../index.html" method="get" style="flex:1;display:flex"><input name="q" placeholder="Search all pages…"></form></header>
+<main><h1>How to build a cable to access the MBB<span class="badge gen2">Gen 2 (2013–2022 S/DS/SR/DSR/FX/FXS)</span></h1>
+<div class="meta">Archived copy · This page was last modified on 9 July 2020, at 20:41. · <a href="https://web.archive.org/web/20250610054427/https://zeromanual.com/wiki/How_to_build_a_cable_to_access_the_MBB">Wayback source</a></div>
+<div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><p>This information based off of the following thread: <a class="external text" href="http://electricmotorcycleforum.com/boards/index.php?topic=4296" rel="nofollow">How to build a cable to access the MBB</a>:
+</p>
+<dl><dt>Parts</dt></dl>
+<ul><li> <a class="external text" href="http://www.mouser.com/ProductDetail/FTDI/TTL-232R-RPI/" rel="nofollow">USB to TTL cable</a> with 5V (red), ground (black), TX (green) and RX (white) wires. 
+<dl><dd> <div class="thumb tright"><div class="thumbinner" style="width:302px;"><a class="image" href="../media/images/7/71/954_MED.jpg"><img alt="" class="thumbimage" height="231" src="../media/images/7/71/954_MED.jpg" width="300"/></a> <div class="thumbcaption"><div class="magnify"><a class="internal wb" href="https://web.archive.org/web/2025/https://zeromanual.com/wiki/File%3A954_MED.jpg" title="Enlarge"></a></div>USB to TTL cable</div></div></div></dd></dl></li>
+<li> <a class="extiw wb" href="https://web.archive.org/web/2025/https://zeromanual.com/wiki/On-board_diagnostics#OBD-II_diagnostic_connector" title="Not archived locally – opens the Wayback Machine">OBD II plug</a>.
+<dl><dd> <div class="thumb tright"><div class="thumbinner" style="width:302px;"><a class="image" href="../media/images/4/40/ProductLarge_9718.jpg"><img alt="" class="thumbimage" height="300" src="../media/images/4/40/ProductLarge_9718.jpg" width="300"/></a> <div class="thumbcaption"><div class="magnify"><a class="internal wb" href="https://web.archive.org/web/2025/https://zeromanual.com/wiki/File%3AProductLarge_9718.jpg" title="Enlarge"></a></div>OBD II plug</div></div></div></dd></dl></li></ul>
+<dl><dt>Steps</dt></dl>
+<ol><li> Cut the connectors off the end of the green, white and black wires to expose bare wires.</li>
+<li> Solder the wires to the pins on the OBDII connector as follows:
+<ul><li> Black wire (ground) to pin 5</li>
+<li> White wire (RX) to pin 8</li>
+<li> Green wire (TX) to pin 9</li>
+<li> Red wire is not connected (+5V)</li></ul></li>
+<li> Plug cable in to laptop computer; device should be recognized and driver installed successfully.</li>
+<li> Note the COM port or device used.</li>
+<li> Connect cable to the <a class="" href="OBD-II_Port_Location.html" title="OBD-II Port Location">OBD port on the bike</a>.</li>
+<li> Key the bike on.</li>
+<li> Connect via laptop.</li>
+<li> Configure the Baud rate:
+<ul><li> <a class="" href="Gen1.html" title="Gen1">Gen1</a> (pre-2013): 9600 (<a class="external text" href="http://electricmotorcycleforum.com/boards/index.php?topic=8386.msg71180#msg71180" rel="nofollow">2011 Zero DS reported 9600N1</a>)</li>
+<li> <a class="" href="Gen2.html" title="Gen2">Gen2</a>: 38400</li>
+<li> <a class="" href="Gen3.html" title="Gen3">Gen3</a> (SRF): 115200</li></ul>
+<dl><dt>Windows</dt>
+<dd> Open Putty terminal program (freeware) and use Serial connection to connect to COM port (eg COM4) and set baud rate.</dd>
+<dt>Mac</dt>
+<dd> Open CoolTerm (freeware, unsigned) and connect to the bluetooth serial modem and set baud rate.</dd>
+<dt>Linux/Unix-like</dt>
+<dd> Open minicom/etc. and connect to the USB (likely /dev/ttyUSB0) or bluetooth serial modem and set baud rate.</dd></dl></li>
+<li> Open connection and the <a class="mw-redirect" href="Gen2__MBB_Console.html" title="MBB Console">MBB prompt</a> should be displayed (hit enter key if not)
+<dl><dd> <a class="image" href="../media/images/1/1a/Mbb1.png" title="400px"><img alt="400px" height="421" src="../media/images/1/1a/Mbb1.png" width="669"/></a></dd></dl></li>
+<li> Type <tt><a class="mw-redirect" href="Gen2__MBB_Console.html#Commands" title="MBB Console">help</a></tt> and hit enter to get a list of commands that you can run.
+<dl><dd> <a class="image" href="../media/images/a/a3/Mbb2.png" title="400px"><img alt="400px" height="725" src="../media/images/a/a3/Mbb2.png" width="615"/></a></dd></dl></li></ol>
+<!-- 
+NewPP limit report
+Cached time: 20250610054427
+Cache expiry: 0
+Dynamic content: true
+CPU time usage: 0.021 seconds
+Real time usage: 0.028 seconds
+Preprocessor visited node count: 1/1000000
+Preprocessor generated node count: 12/1000000
+Post‐expand include size: 0/2097152 bytes
+Template argument size: 0/2097152 bytes
+Highest expansion depth: 1/40
+Expensive parser function count: 0/100
+-->
+<!-- 
+Transclusion expansion time report (%,ms,calls,template)
+100.00%    0.000      1 - -total
+-->
+</div>
+<div class="cats">Categories: <a href="Category--Procedure.html">Procedure</a> · <a href="Category--Diagnostics.html">Diagnostics</a></div>
+</main></body></html>

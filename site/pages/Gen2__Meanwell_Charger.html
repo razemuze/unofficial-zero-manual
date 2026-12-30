@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gen2/Meanwell Charger – Unofficial Zero Manual</title>
+<link rel="stylesheet" href="../style.css"></head><body>
+<header class="top"><a href="../index.html">⚡ Unofficial Zero Manual (offline)</a>
+<form action="../index.html" method="get" style="flex:1;display:flex"><input name="q" placeholder="Search all pages…"></form></header>
+<main><h1>Gen2/Meanwell Charger<span class="badge gen2">Gen 2 (2013–2022 S/DS/SR/DSR/FX/FXS)</span></h1>
+<div class="meta">Archived copy · This page was last modified on 10 July 2020, at 00:06. · <a href="https://web.archive.org/web/20241207122918/https://zeromanual.com/wiki/Gen2/Meanwell_Charger">Wayback source</a></div>
+<div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><p>The <a class="external text" href="https://www.meanwell-web.com/en/" rel="nofollow">Meanwell</a> <a class="external text" href="https://www.meanwell-web.com/en/product-info/ac-dc-power-supply/led-driver/gt-185-w-led-driver/hlg-320h/product/HLG-320H-54A" rel="nofollow">HLG-320H-54A</a> power supplies are used as onboard chargers for early <a class="" href="Gen2.html" title="Gen2">Gen2</a> Zero models (2013 and the 2014FX) and are directed by the <a class="mw-redirect" href="Gen2__Charging_Control_Unit.html" title="CCU">CCU</a> board since they lack a CANBus integration.
+</p>
+<dl><dt>Configuration</dt></dl>
+<ul><li> For <a class="" href="SDS_Platform.html" title="SDS Platform">SDS Platform</a> models, 4 chargers are wired 2s2p for 1.3kW total.
+<dl><dd> If any power supply unit fails, the charger should drop to half its output capacity (whether by blowing a fuse or faulting open internally).</dd></dl></li>
+<li> For <a class="" href="XMX_Platform.html" title="XMX Platform">XMX Platform</a> models, 2 chargers are wired in serise (2s1p) for 650W total.
+<dl><dd> If either power supply unit fails, the charger will fail to produce output entirely.</dd></dl></li></ul>
+<dl><dt>Repair</dt></dl>
+<ul><li> See <a class="external text" href="https://www.electricmotorcycleforum.com/boards/index.php?topic=10288" rel="nofollow">Half of a charger fail.</a></li>
+<li> It is possible to replace only the dead charger if you have one.
+<dl><dd> You'll need big crimping tools and shrinking sleeves.</dd>
+<dd> Zero sends the full pack of four chargers.</dd></dl></li></ul>
+<p><br/>
+</p>
+<dl><dt>Articles</dt></dl>
+<ul class="mw-prefixindex-list"><li><a class="" href="Gen2__Meanwell_Charger__Behavior.html" title="Gen2/Meanwell Charger/Behavior">Behavior</a></li>
+</ul>
+<!-- 
+NewPP limit report
+Cached time: 20241207122918
+Cache expiry: 0
+Dynamic content: true
+CPU time usage: 0.012 seconds
+Real time usage: 0.013 seconds
+Preprocessor visited node count: 4/1000000
+Preprocessor generated node count: 32/1000000
+Post‐expand include size: 26/2097152 bytes
+Template argument size: 0/2097152 bytes
+Highest expansion depth: 2/40
+Expensive parser function count: 0/100
+-->
+<!-- 
+Transclusion expansion time report (%,ms,calls,template)
+100.00%    7.867      1 - Special:PrefixIndex/Gen2/Meanwell_Charger/
+100.00%    7.867      1 - -total
+-->
+</div>
+<div class="cats">Categories: <a href="Category--HV_Component.html">HV Component</a> · <a href="Category--Charger.html">Charger</a></div>
+</main></body></html>

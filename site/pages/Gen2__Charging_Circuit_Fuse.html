@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gen2/Charging Circuit Fuse – Unofficial Zero Manual</title>
+<link rel="stylesheet" href="../style.css"></head><body>
+<header class="top"><a href="../index.html">⚡ Unofficial Zero Manual (offline)</a>
+<form action="../index.html" method="get" style="flex:1;display:flex"><input name="q" placeholder="Search all pages…"></form></header>
+<main><h1>Gen2/Charging Circuit Fuse<span class="badge gen2">Gen 2 (2013–2022 S/DS/SR/DSR/FX/FXS)</span></h1>
+<div class="meta">Archived copy · This page was last modified on 18 April 2020, at 23:52. · <a href="https://web.archive.org/web/20220812025108/https://zeromanual.com/wiki/Gen2/Charging_Circuit_Fuse">Wayback source</a></div>
+<div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><p>The <a class="" href="Gen2__Charging_Circuit.html" title="Gen2/Charging Circuit">charging circuit</a> has a fuse encapsulated in a cable that protects the battery from charging at too high a rate.
+</p>
+<dl><dt>Affected Circuits</dt></dl>
+<ul><li> <b>2013:</b> the charging fuse acts on the <a class="" href="Gen2__Accessory_Charging_Port.html" title="Gen2/Accessory Charging Port">accessory charging port</a>, and does not disable the <a class="" href="Onboard_Charger.html" title="Onboard Charger">onboard charger</a>.</li>
+<li> <b>2014+:</b> the fuse acts on the circuit containing both the <a class="" href="Gen2__Accessory_Charging_Port.html" title="Gen2/Accessory Charging Port">accessory charging port</a> and the <a class="" href="Onboard_Charger.html" title="Onboard Charger">onboard charger</a> but has a much higher limit.</li></ul>
+<dl><dt>Location</dt>
+<dd> On the right side of the bike under the seat behind the battery, near or under quite a few 12V cable runs.</dd></dl>
+<div class="floatright"><a class="image" href="../media/images/4/4f/JJN-100_Fuse.jpg"><img alt="JJN-100 Fuse.jpg" height="356" src="../media/images/4/4f/JJN-100_Fuse.jpg" width="200"/></a></div>
+<table class="wikitable">
+<caption>Fuse Specification
+</caption>
+<tr>
+<th>Platform
+</th>
+<th>Years
+</th>
+<th>Current Limit (Continuous)
+</th>
+<th>Power Limit (Continuous)
+</th>
+<th>Product
+</th></tr>
+<tr>
+<td>X
+</td>
+<td>2013+
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td></tr>
+<tr>
+<td rowspan="3">S
+</td>
+<td>2013
+</td>
+<td>30A
+</td>
+<td>3kW
+</td>
+<td><a class="external text" href="http://www.mouser.com/ProductDetail/Bussmann-Eaton/JJN-30/?qs=bpnLQM2ZShxX0X37lSZxFw%3D%3D" rel="nofollow">Eaton JJN-30</a>
+</td></tr>
+<tr>
+<td>2014+
+</td>
+<td>100A rated, 85A slow limit
+</td>
+<td>10kW
+</td>
+<td><a class="external text" href="http://www.mouser.com/ProductDetail/Bussmann-Eaton/JJN-100/?qs=vco6xy%252beH1pHxfCrJKaBAA%3D%3D" rel="nofollow">Eaton JJN-100</a>
+</td></tr></table>
+<dl><dt>NOTE</dt>
+<dd> 2013 Battery Pack Longevity <a class="" href="Recalls.html" title="Recalls">Recalls</a></dd>
+<dd> The battery pack replacements performed by the manufacturer due to discovered defects wind up being upgrades to 2015 and then 2016 model year power packs, and seem to include upgraded <a class="" href="Gen2__Charging_Circuit.html" title="Gen2/Charging Circuit">charging circuits</a>, so those older models will have the higher-rated fuse and work like the newer bikes, charging-wise.</dd></dl>
+<dl><dt>Replacement</dt>
+<dd> <table border="0" cellpadding="0" cellspacing="0" style="background: transparent; margin-top:0.5em;border:1px #b32424 solid;padding:0.5em;background-color: #fee7e6"><tr><td nowrap="nowrap" valign="top"><span style="position: relative; top: -2px;"><img alt="Warning" height="18" src="../media/images/3/3c/Attention_Warning_Icon.png" title="Warning" width="18"/></span> <b> Warning:</b> </td><td style="padding-left:0.5em;" valign="top">This fuse is not meant to be user-serviceable, and could be very dangerous to replace without the exact same specification.</td></tr></table></dd>
+<dd> The fuse is downstream from the <a class="" href="Main_Contactor.html" title="Main Contactor">contactor</a>, so if the contactor is open (it should be if you can't charge and the bike is keyed off), it should be de-energized.
+<dl><dd> Verify this with proper testing equipment.</dd></dl></dd>
+<dd> It's a huge inline fuse within adhesive heat shrink, so it's difficult to extract and replace.</dd>
+<dd> The wires do have ring terminals once you get the fuse out, so you could wire in a fuse breaker. Or if in a pinch just bolt them together.</dd></dl>
+<dl><dt> Fuse Part Investigations</dt>
+<dd> A 2014 SR was found to have an <a class="external text" href="http://www.mouser.com/ProductDetail/Bussmann-Eaton/JJN-100/?qs=vco6xy%252beH1pHxfCrJKaBAA%3D%3D" rel="nofollow">Eaton JJN-100 fuse</a>, a fast-acting fuse rated for 300V and 100A.</dd>
+<dd> <a class="external text" href="http://www.mouser.com/ds/2/87/Bus_Ele_DS_1025_JJN-347438.pdf" rel="nofollow">Datasheet for the Eaton JJN-100</a></dd>
+<dd> If the 2014 match is correct, a <a class="external text" href="http://www.mouser.com/ProductDetail/Bussmann-Eaton/JJN-30/?qs=bpnLQM2ZShxX0X37lSZxFw%3D%3D" rel="nofollow">JJN-30</a> would seem to be the match for a 2013 Zero (same datasheet as above).</dd>
+<dd> There was supposition of a 60A limit on 2014 motorcycles, implying a TTN-60, but that has not been proven with evidence.</dd></dl>
+<!-- 
+NewPP limit report
+Cached time: 20220811163102
+Cache expiry: 86400
+Dynamic content: false
+CPU time usage: 0.084 seconds
+Real time usage: 0.089 seconds
+Preprocessor visited node count: 21/1000000
+Preprocessor generated node count: 159/1000000
+Post‐expand include size: 1427/2097152 bytes
+Template argument size: 369/2097152 bytes
+Highest expansion depth: 4/40
+Expensive parser function count: 0/100
+-->
+<!-- 
+Transclusion expansion time report (%,ms,calls,template)
+100.00%    6.818      1 - Template:Warning
+100.00%    6.818      1 - -total
+-->
+<!-- Saved in parser cache with key fastgm_mediawiki1465250065:pcache:idhash:1377-0!*!0!*!*!5!* and timestamp 20220811163101 and revision id 6349
+ -->
+</div>
+<div class="cats">Categories: <a href="Category--HV_Component.html">HV Component</a></div>
+</main></body></html>

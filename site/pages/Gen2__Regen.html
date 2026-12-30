@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gen2/Regen – Unofficial Zero Manual</title>
+<link rel="stylesheet" href="../style.css"></head><body>
+<header class="top"><a href="../index.html">⚡ Unofficial Zero Manual (offline)</a>
+<form action="../index.html" method="get" style="flex:1;display:flex"><input name="q" placeholder="Search all pages…"></form></header>
+<main><h1>Gen2/Regen<span class="badge gen2">Gen 2 (2013–2022 S/DS/SR/DSR/FX/FXS)</span></h1>
+<div class="meta">Archived copy · This page was last modified on 31 December 2019, at 03:10. · <a href="https://web.archive.org/web/20250323025218/https://zeromanual.com/wiki/Gen2/Regen">Wayback source</a></div>
+<div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><p>Regen refers to <a class="" href="Regenerative_Braking.html" title="Regenerative Braking">Regenerative Braking</a>
+</p>
+<dl><dt>Operation</dt>
+<dd> The Sevcon <a class="" href="Controller.html" title="Controller">Controller</a> can enter a regeneration mode where it captures momentum from the motor and charges the battery.</dd>
+<dd> The battery must accept incoming power for this feature to work, and the controller must manage the process.</dd></dl>
+<dl><dt>Operating Range</dt>
+<dd> Regen for Zeros operates between 12mph (where the motor cannot produce enough voltage to naturally power through the controller) and 4500 RPM (70mph in default gearing).</dd>
+<dd> This band can be adjusted in <a class="mw-redirect" href="Gen2__MBB_Console.html#Settings" title="MBB Console">MBB settings</a>.</dd></dl>
+<dl><dt>Level</dt>
+<dd> Regen levels are defined/set in terms of percentage of maximum allowable levels, so 0-100%.</dd>
+<dd> That 100% maps to a 40A recharge limit setting in the Sevcon controller, equivalent to 10% of the maximum discharge rate of a Gen4 size 4 controller.</dd>
+<dd> The 100% setting also corresponds to 60% of the 72Nm torque limit also specified.</dd>
+<dd> The recharge limit may be set up to 91A via Sevcon setting or higher by a dummy value (65535?).</dd>
+<dd> Zero sets regen levels to preclude rear wheel lockup, so raising the limit is a risk that ABS cannot directly control.</dd>
+<dd> Regen has the same effect for SR/DSR models as for S/DS.</dd></dl>
+<dl><dt>Efficiency</dt>
+<dd> The recharge efficiency of regen is typically that 10% of the energy used to climb an incline can be returned on the corresponding descent.</dd></dl>
+<dl><dt>Triggers</dt></dl>
+<ul><li>Normal regen is triggered by relaxing the throttle.
+<dl><dd> There is a position just above the resting position where an actual neutral torque is achievable.</dd>
+<dd> The <a class="mw-redirect" href="Gen2__MBB_Console.html#Settings" title="MBB Console">MBB has a setting</a> in mV for the potentiometer output of the throttle to trigger regen.</dd>
+<dd> Adjusting this is not normally effective unless changing throttle types.</dd></dl></li>
+<li>Brake regen is triggered by the same signal that turns on the brake light:
+<dl><dd> A contact switch against the front brake lever will engage the brake light (and regen); the hydraulic piston and the switch engage simultaneously by default.</dd>
+<dd> Rear brakes engage pad contact and the brake light (and regen) simultaneously, but require some amount of travel before they engage.</dd></dl></li></ul>
+<!-- 
+NewPP limit report
+Cached time: 20250322162416
+Cache expiry: 86400
+Dynamic content: false
+CPU time usage: 0.001 seconds
+Real time usage: 0.001 seconds
+Preprocessor visited node count: 1/1000000
+Preprocessor generated node count: 12/1000000
+Post‐expand include size: 0/2097152 bytes
+Template argument size: 0/2097152 bytes
+Highest expansion depth: 1/40
+Expensive parser function count: 0/100
+-->
+<!-- 
+Transclusion expansion time report (%,ms,calls,template)
+100.00%    0.000      1 - -total
+-->
+<!-- Saved in parser cache with key fastgm_mediawiki1465250065:pcache:idhash:1414-0!*!0!*!*!*!* and timestamp 20250322162416 and revision id 5454
+ -->
+</div>
+<div class="cats">Categories: <a href="Category--Function.html">Function</a></div>
+</main></body></html>

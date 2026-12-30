@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gen2/Main Bike Board – Unofficial Zero Manual</title>
+<link rel="stylesheet" href="../style.css"></head><body>
+<header class="top"><a href="../index.html">⚡ Unofficial Zero Manual (offline)</a>
+<form action="../index.html" method="get" style="flex:1;display:flex"><input name="q" placeholder="Search all pages…"></form></header>
+<main><h1>Gen2/Main Bike Board<span class="badge gen2">Gen 2 (2013–2022 S/DS/SR/DSR/FX/FXS)</span></h1>
+<div class="meta">Archived copy · This page was last modified on 30 March 2020, at 00:19. · <a href="https://web.archive.org/web/20250831053505/https://zeromanual.com/wiki/Gen2/Main_Bike_Board">Wayback source</a></div>
+<div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><div class="thumb tright"><div class="thumbinner" style="width:302px;"><a class="image" href="../media/images/thumb/7/75/2016_Zero_MBB_Front.png/600px-2016_Zero_MBB_Front.png"><img alt="" class="thumbimage" height="148" src="../media/images/thumb/7/75/2016_Zero_MBB_Front.png/600px-2016_Zero_MBB_Front.png" width="300"/></a> <div class="thumbcaption"><div class="magnify"><a class="internal wb" href="https://web.archive.org/web/2025/https://zeromanual.com/wiki/File%3A2016_Zero_MBB_Front.png" title="Enlarge"></a></div>2016 Zero MBB Front</div></div></div>
+<div class="thumb tright"><div class="thumbinner" style="width:302px;"><a class="image" href="../media/images/thumb/2/2e/2016_Zero_MBB_Back.png/600px-2016_Zero_MBB_Back.png"><img alt="" class="thumbimage" height="132" src="../media/images/thumb/2/2e/2016_Zero_MBB_Back.png/600px-2016_Zero_MBB_Back.png" width="300"/></a> <div class="thumbcaption"><div class="magnify"><a class="internal wb" href="https://web.archive.org/web/2025/https://zeromanual.com/wiki/File%3A2016_Zero_MBB_Back.png" title="Enlarge"></a></div>2016 Zero MBB Back</div></div></div>
+<p>The Main Bike Board (MBB) controls the overall system, implements safety interlocks, and directs the controller.
+</p>
+<dl><dd> It is also the entry point for configuring these systems, performing diagnostics, and examining operational events.</dd>
+<dd> When referring to "the firmware", or "the logs", people are referring to this board primarily, and possibly the BMS.</dd>
+<dd> It is enclosed within a fully-potted plastic-like container with multi-pin connectors along the top side.</dd></dl>
+<dl><dt> Location (S Platform)</dt>
+<dd> Below the front area of the seat under cable runs.</dd>
+<dd> It is located aft of (and above) the <a class="" href="DC-DC_12V_Converter.html" title="DC-DC 12V Converter">DC-DC 12V Converter</a> with a bracket sandwiched between them.</dd></dl>
+<div class="thumb tright"><div class="thumbinner" style="width:302px;"><a class="image" href="../media/images/9/91/2017-S-Frame_-_Board_Mounting_Plate_Left_Bracket.png"><img alt="" class="thumbimage" height="443" src="../media/images/9/91/2017-S-Frame_-_Board_Mounting_Plate_Left_Bracket.png" width="300"/></a> <div class="thumbcaption"><div class="magnify"><a class="internal wb" href="https://web.archive.org/web/2025/https://zeromanual.com/wiki/File%3A2017-S-Frame_-_Board_Mounting_Plate_Left_Bracket.png" title="Enlarge"></a></div>Board Plate Mounting Bracket (Left)</div></div></div>
+<div class="thumb tright"><div class="thumbinner" style="width:302px;"><a class="image" href="../media/images/7/70/2017-S-Frame_-_Board_Mounting_Plate_Right_Bracket.png"><img alt="" class="thumbimage" height="400" src="../media/images/7/70/2017-S-Frame_-_Board_Mounting_Plate_Right_Bracket.png" width="300"/></a> <div class="thumbcaption"><div class="magnify"><a class="internal wb" href="https://web.archive.org/web/2025/https://zeromanual.com/wiki/File%3A2017-S-Frame_-_Board_Mounting_Plate_Right_Bracket.png" title="Enlarge"></a></div>Board Plate Mounting Bracket (Right)</div></div></div>
+<dl><dt> Location (X Platform)</dt>
+<dd> Below the front modular battery (or front half of a longbrick battery) in the triangular bay above the controller.</dd></dl>
+<dl><dt> Mounting (S Platform)</dt>
+<dd> Two socket head bolts with washers fasten the enclosure to a vertical plate.</dd>
+<dd> The bolts enter the plate in the forward direction but offer very limited clearance for manipulating them.</dd>
+<dd> <b>NOTE:</b> on the right, the cables from the controller to the motor run past.</dd>
+<dd> A very small angled 3mm Allen Key wrench is best for unmounting the board.</dd></dl>
+<dl><dt> <a class="mw-redirect" href="Gen2__MBB_Console.html" title="MBB Console">Diagnostics</a></dt>
+<dd> When using the OBD2 port, the board's application firmware supplies the interactive <a class="mw-redirect" href="Gen2__MBB_Console.html" title="MBB Console">console</a>.</dd>
+<dd> <a class="external text" href="http://electricmotorcycleforum.com/boards/index.php?topic=3057" rel="nofollow">Playing with the 2012 MBB</a> shows Doctorbass' transcript using 2012 firmware.
+<ul><li> 2013 models' interface differs quite a bit from this but the general logic and experience are the same.</li></ul></dd></dl>
+<dl><dt> Protections</dt>
+<dd> The board appears to be permanently sealed and potted within the enclosure to protect it from dust and a certain amount of moisture ingress.</dd></dl>
+<dl><dt> Interlock Troubleshooting</dt>
+<dd> Use careful electrical isolation measures when troubleshooting electrical switches used as inputs for interlocks enforced by the firmware.</dd></dl>
+<dl><dt> Replacement</dt>
+<dd> The board must have its firmware setup specific to the bike in question.</dd>
+<dd> Major firmware difference exist across model years such that the firmware binary in question must be selected to prevent major problems on replacement.
+<ul><li> <b>NOTE:</b> <i>Apparently</i> only the manufacturer can perform this provisioning (probably imaging the base kernel, userland, and application-container management).</li></ul></dd>
+<dd> A dealer must select the correct and latest applicable <i>application</i> firmware to apply to the bike per its basic parameters:
+<ul><li> Year</li>
+<li> Model</li>
+<li> Battery configuration</li></ul></dd>
+<dd> Information from the bike's <a class="" href="VIN_Guide.html" title="VIN Guide">VIN</a> is necessary to select the right programming by the dealer or manufacturer.
+<dl><dd> This information may not be sufficient, if it requires coding in the presence of a <a class="" href="Power_Tank.html" title="Power Tank">Power Tank</a> or <a class="" href="Charge_Tank.html" title="Charge Tank">Charge Tank</a>.</dd></dl></dd>
+<dd> The board settings require model information to be set per above, and the BMS must agree about this information.</dd></dl>
+<p><br/>
+</p>
+<dl><dt>Articles</dt></dl>
+<ul class="mw-prefixindex-list"><li><a class="" href="Gen2__Main_Bike_Board__Connections.html" title="Gen2/Main Bike Board/Connections">Connections</a></li>
+<li><a class="" href="Gen2__Main_Bike_Board__Limitations.html" title="Gen2/Main Bike Board/Limitations">Limitations</a></li>
+</ul>
+<!-- 
+NewPP limit report
+Cached time: 20250831053505
+Cache expiry: 0
+Dynamic content: true
+CPU time usage: 0.029 seconds
+Real time usage: 0.033 seconds
+Preprocessor visited node count: 7/1000000
+Preprocessor generated node count: 52/1000000
+Post‐expand include size: 46/2097152 bytes
+Template argument size: 0/2097152 bytes
+Highest expansion depth: 3/40
+Expensive parser function count: 0/100
+-->
+<!-- 
+Transclusion expansion time report (%,ms,calls,template)
+100.00%    6.949      1 - Special:PrefixIndex/Gen2/Main_Bike_Board/
+100.00%    6.949      1 - -total
+-->
+</div>
+<div class="cats">Categories: <a href="Category--HV_Component.html">HV Component</a></div>
+</main></body></html>

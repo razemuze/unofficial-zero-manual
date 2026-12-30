@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Precharge Theory – Unofficial Zero Manual</title>
+<link rel="stylesheet" href="../style.css"></head><body>
+<header class="top"><a href="../index.html">⚡ Unofficial Zero Manual (offline)</a>
+<form action="../index.html" method="get" style="flex:1;display:flex"><input name="q" placeholder="Search all pages…"></form></header>
+<main><h1>Precharge Theory<span class="badge general">All models / general</span></h1>
+<div class="meta">Archived copy · This page was last modified on 31 March 2020, at 02:29. · <a href="https://web.archive.org/web/20241010224356/https://zeromanual.com/wiki/Precharge_Theory">Wayback source</a></div>
+<div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><p>The following describes the <a class="" href="BMS__Precharge.html" title="BMS/Precharge">precharge</a> function of the <a class="mw-redirect" href="Battery_Management_System.html" title="BMS">BMS</a>.
+</p>
+<dl><dt>Context</dt></dl>
+<div class="floatright"><a class="image" href="../media/images/thumb/a/ae/No_precharge.jpg/600px-No_precharge.jpg"><img alt="No precharge.jpg" height="346" src="../media/images/thumb/a/ae/No_precharge.jpg/600px-No_precharge.jpg" width="300"/></a></div>
+<p>The attached circuit fragment shows the <a class="" href="Main_Contactor.html" title="Main Contactor">contactor</a> in the yellow box, which consists of a control or <b>coil</b> side and an electrically isolated load or <b>contact</b> side.
+</p>
+<ul><li> The dashed lines in the middle represent the electromagnetic core of the contactor.</li></ul>
+<dl><dt>Coil Side</dt></dl>
+<ul><li> SW1 is the controlling switch for the contactor, typically a transistor instead of a mechanical switch.</li>
+<li> When SW1 closes, it energizes the contactor core, pulling the armature of the contactor to close it.</li>
+<li> When SW1 opens, this magnetic field contains energy which must be safely dissipated to avoid destroying things with a large voltage spike.
+<dl><dd> Usually the switch itself is what's destroyed.</dd></dl></li>
+<li> That's the function of the "flyback" or "kickback" diode shown.</li></ul>
+<dl><dt>Load Side</dt></dl>
+<ul><li> The capacitor shown is typically a very large value "bypass" capacitor which is needed as a reservoir for the battery current.
+<dl><dd> It smooths out and quiets down the voltage transients on the high-power circuitry, which can be very severe when you're driving 500+ amps through an electric motor.</dd>
+<dd> Capacitors on your typical printed circuit board range in the sub-microfarad range to maybe a few microfarads, but in applications like this, bypass capacitors are almost always in the millifarad range or may even approach a farad.</dd>
+<dd> That's a <i>ton</i> of capacitance, designed with high-current wiring to handle hundreds of amps.</dd></dl></li>
+<li> The problem is when the capacitor is discharged, close to 0 volts, and the contactor is closed, full battery voltage essentially instantaneously applies to the circuit.</li>
+<li> That's a voltage difference between the battery and discharged capacitors of &gt;100V, which results in a giant, fat blue spark inside the contactor just before the contacts close.</li>
+<li> That spark can easily represent enough energy to momentarily melt the contact material (copper), and as the contacts slap together, they cool rapidly and actually weld to each other.</li>
+<li> Needless to say, you do <b>not</b> want your contactor contacts welded together.</li></ul>
+<dl><dt>Precharge Circuit</dt></dl>
+<div class="floatright"><a class="image" href="../media/images/thumb/7/7f/Precharge.jpg/800px-Precharge.jpg"><img alt="Precharge.jpg" height="346" src="../media/images/thumb/7/7f/Precharge.jpg/800px-Precharge.jpg" width="400"/></a></div>
+<p>To prevent the damage described above, engineers add a power resistor and external switch around the load contacts, to "precharge" the bypass caps. See attached circuit fragment.
+</p><p>The resistor value varies, but a few hundred ohms is typical, and it does dissipate some heat (though only for a short time), so it's a bigger resistor than you'll find in most applications.
+</p>
+<ul><li> On startup, SW2 is closed immediately.
+<dl><dd> The inline resistor limits the current through it to a very small value, even when the capacitors are at a very different voltage than the battery.</dd>
+<dd> This prevents sparking damage to SW2.</dd></dl></li>
+<li> For several seconds, a charging current is applied through the resistor to the bypass capacitors. This is called <i>precharging</i>.</li>
+<li> When the voltages sensed across the contactor are close enough to avoid damage, SW1 activates contactor to close it.</li></ul>
+<dl><dt>References</dt>
+<dd> <a class="external text wb" href="https://web.archive.org/web/2025/https://zeromanual.com/wiki/Pre-charge" rel="nofollow" title="Not archived locally – opens the Wayback Machine">Wikipedia Article on Pre-Charge</a></dd>
+<dd> <a class="external text" href="http://electricmotorcycleforum.com/boards/index.php?topic=7040" rel="nofollow">New contactor, and coil suppression diode</a> forum thread, by Doug S</dd></dl>
+<!-- 
+NewPP limit report
+Cached time: 20241010074603
+Cache expiry: 86400
+Dynamic content: false
+CPU time usage: 0.033 seconds
+Real time usage: 0.059 seconds
+Preprocessor visited node count: 1/1000000
+Preprocessor generated node count: 4/1000000
+Post‐expand include size: 0/2097152 bytes
+Template argument size: 0/2097152 bytes
+Highest expansion depth: 1/40
+Expensive parser function count: 0/100
+-->
+<!-- 
+Transclusion expansion time report (%,ms,calls,template)
+100.00%    0.000      1 - -total
+-->
+<!-- Saved in parser cache with key fastgm_mediawiki1465250065:pcache:idhash:308-0!*!0!*!*!5!* and timestamp 20241010074603 and revision id 6125
+ -->
+</div>
+<div class="cats">Categories: <a href="Category--Theory.html">Theory</a></div>
+</main></body></html>

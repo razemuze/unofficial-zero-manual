@@ -1,0 +1,658 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sevcon Controller CAN Diagnostics – Unofficial Zero Manual</title>
+<link rel="stylesheet" href="../style.css"></head><body>
+<header class="top"><a href="../index.html">⚡ Unofficial Zero Manual (offline)</a>
+<form action="../index.html" method="get" style="flex:1;display:flex"><input name="q" placeholder="Search all pages…"></form></header>
+<main><h1>Sevcon Controller CAN Diagnostics<span class="badge gen2">Gen 2 (2013–2022 S/DS/SR/DSR/FX/FXS)</span></h1>
+<div class="meta">Archived copy · This page was last modified on 16 July 2018, at 18:37. · <a href="https://web.archive.org/web/20190818161942/https://zeromanual.com/wiki/Sevcon_Controller_CAN_Diagnostics">Wayback source</a></div>
+<div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><p><br/>
+Via the <a class="mw-redirect" href="Main_Bike_Board.html" title="MBB">MBB</a> logs or the <a class="" href="Gen2__MBB_Console.html" title="MBB Console">console</a>, emergency (EMCY) entries related to <code>SEVCON</code> will be CAN controller events from the Sevcon Gen4 drives.
+</p>
+<dl><dt>Example logged events</dt>
+<dd></dd>
+<dd> via <a class="external text" href="http://electricmotorcycleforum.com/boards/index.php?topic=6548.msg57769#msg57769" rel="nofollow">Re: Sudden braking followed by no motor/throttle response on highway(2016 FXS)</a></dd></dl>
+<pre>07004     06/03/2017 09:30:18   SEVCON CAN EMCY Frame      Error Code: 0x5000, Error Reg: 0x40 Sevcon Error Code: 0x46c3, Data: 0x04 0x01 0x00 , Unknown
+07005     06/03/2017 09:30:18   SEVCON CAN EMCY Frame      Error Code: 0x   0, Error Reg: 0x00 Sevcon Error Code: 0x46c3, Data: 0x00 0x00 0x99 , Unknown
+07006     06/03/2017 09:30:18   SEVCON CAN EMCY Frame      Error Code: 0x5000, Error Reg: 0x40 Sevcon Error Code: 0x46c3, Data: 0x04 0x02 0x00 , Unknown
+07007     06/03/2017 09:30:18   SEVCON CAN EMCY Frame      Error Code: 0x   0, Error Reg: 0x00 Sevcon Error Code: 0x46c3, Data: 0x00 0x00 0x99 , Unknown
+07008     06/03/2017 09:30:18   SEVCON CAN EMCY Frame      Error Code: 0x5000, Error Reg: 0x40 Sevcon Error Code: 0x52c3, Data: 0x00 0x00 0x00 , Unknown
+07009     06/03/2017 09:30:18   SEVCON CAN EMCY Frame      Error Code: 0x5000, Error Reg: 0x40 Sevcon Error Code: 0x46c3, Data: 0x0c 0x10 0x00 , Unknown
+07010     06/03/2017 09:30:18   Restarting Sevcon to clear cutout fault    
+07011     06/03/2017 09:30:18   Module 00                  vmod: 112.127V, batt curr: 65498A
+07012     06/03/2017 09:30:18   Module 01                  vmod: 112.156V, batt curr: 65506A
+07013     06/03/2017 09:30:19   Sevcon Turned Off    
+</pre>
+<dl><dt>CAN message examples</dt></dl>
+<pre>ID    b0 b1 b2 b3 b4 b5 b6 b7
+"81";"00 31 04 C3 4D 00 00 00"
+"81";"00 31 14 C3 4D 00 00 00"
+"81";"00 82 10 0F 53 02 00 00"
+"82";"00 10 01 54 4F 00 40 00"
+"82";"00 10 11 54 4F 00 40 00"
+"82";"00 31 04 C2 51 00 00 00"
+"82";"00 31 04 C2 51 00 04 00"
+"82";"00 31 04 C3 4D 00 00 00"
+"82";"00 31 05 C3 4D 00 00 00"
+"82";"00 31 15 C3 4D 00 00 00"
+"82";"30 81 10 0B 53 01 00 00"
+</pre>
+<dl><dt>Bytes b1+b0 (switch bytes)</dt>
+<dd> Bytes b1+b0 (switch bytes) describes <a class="external text wb" href="https://web.archive.org/web/2025/https://zeromanual.com/wiki/CANopen" rel="nofollow" title="Not archived locally – opens the Wayback Machine">CanOpen</a> error code according to <a class="external text" href="https://www.can-cia.org/standardization/specifications/" rel="nofollow">DS-301</a></dd></dl>
+<table class="wikitable mw-collapsible mw-collapsed">
+<tr>
+<th>Error code (hex) </th>
+<th> Error description
+</th></tr>
+<tr>
+<td>00xx
+</td>
+<td>Error Reset / No Error
+</td></tr>
+<tr>
+<td>10xx
+</td>
+<td>Generic Error
+</td></tr>
+<tr>
+<td>2xxx
+</td>
+<td>Current
+</td></tr>
+<tr>
+<td>3xxx
+</td>
+<td>Voltage
+</td></tr>
+<tr>
+<td>4xxx
+</td>
+<td>Temperature
+</td></tr>
+<tr>
+<td>50xx
+</td>
+<td>Device Hardware
+</td></tr>
+<tr>
+<td>6xxx
+</td>
+<td>Device Software
+</td></tr>
+<tr>
+<td>70xx
+</td>
+<td>Additional Modules
+</td></tr>
+<tr>
+<td>8xxx
+</td>
+<td>Monitoring
+</td></tr>
+<tr>
+<td>90xx
+</td>
+<td>External Error
+</td></tr>
+<tr>
+<td>F0xx
+</td>
+<td>Additional Functions
+</td></tr>
+<tr>
+<td>FFxx
+</td>
+<td>Device Specific
+</td></tr></table>
+<dl><dt>Byte b2</dt>
+<dd> Byte b2 is error register, bit-wise coding, also according to DS-301</dd></dl>
+<table class="wikitable mw-collapsible mw-collapsed">
+<tr>
+<th>Bit </th>
+<th> Error cause
+</th></tr>
+<tr>
+<td>0
+</td>
+<td>Generic Error
+</td></tr>
+<tr>
+<td>1
+</td>
+<td>Current
+</td></tr>
+<tr>
+<td>2
+</td>
+<td>Voltage
+</td></tr>
+<tr>
+<td>3
+</td>
+<td>Temperature
+</td></tr>
+<tr>
+<td>4
+</td>
+<td>Communication Error
+</td></tr>
+<tr>
+<td>5
+</td>
+<td>Device Profile Specific
+</td></tr>
+<tr>
+<td>6
+</td>
+<td>Reserved (always 0)
+</td></tr>
+<tr>
+<td>7
+</td>
+<td>Manufacturer Specific
+</td></tr></table>
+<dl><dt>Bytes b5-b7</dt>
+<dd> If any of bytes b5-b7 are not 0x00 means error is set.</dd>
+<dd> If bytes b5-b7 are all 00 it means the error is reset.</dd>
+<dd> Might be only b6?</dd></dl>
+<dl><dt>Bytes b4+b3 (switched bytes)</dt>
+<dd> Bytes b4+b3 (switched bytes) describes Sevcon specific errors</dd></dl>
+<table class="wikitable mw-collapsible mw-collapsed">
+<tr>
+<th>Code </th>
+<th> Interpretation </th>
+<th> Notes
+</th></tr>
+<tr>
+<td>0x2401 </td>
+<td> Login
+</td></tr>
+<tr>
+<td>0x3441 </td>
+<td> Host SW Upgrade
+</td></tr>
+<tr>
+<td>0x3442 </td>
+<td> DSP SW Upgrade
+</td></tr>
+<tr>
+<td>0x34C1 </td>
+<td> Watchdog Reset
+</td></tr>
+<tr>
+<td>0x45C1 </td>
+<td> BDI Warning
+</td>
+<td rowspan="2"> Battery Discharge Indicator's remaining charge is less than warning or cutout levels. Charge the battery.
+</td></tr>
+<tr>
+<td>0x45C2 </td>
+<td> BDI Cutout
+</td></tr>
+<tr>
+<td>0x45C3 </td>
+<td> Low battery
+</td></tr>
+<tr>
+<td>0x45C4 </td>
+<td> High battery
+</td></tr>
+<tr>
+<td>0x45C5 </td>
+<td> High capacitor
+</td></tr>
+<tr>
+<td>0x45C6 </td>
+<td> Vbat below rated min
+</td>
+<td>Charge the battery! Or the B+ or B- terminals have been disconnected or damaged.
+</td></tr>
+<tr>
+<td>0x45C7 </td>
+<td> Vbat above rated max
+</td>
+<td>The battery voltage is detected above 117V or 118V; discharge it through another safe load.
+</td></tr>
+<tr>
+<td>0x45C8 </td>
+<td> Vcap above rated max
+</td></tr>
+<tr>
+<td>0x45C8 </td>
+<td> Vcap above rated max
+</td></tr>
+<tr>
+<td>0x45C9 </td>
+<td> Motor low voltage
+</td></tr>
+<tr>
+<td>0x45CA </td>
+<td> Motor high voltage
+</td></tr>
+<tr>
+<td>0x4601 </td>
+<td> Device too cold
+</td>
+<td>The controller (or motor?) needs to warm up before operating.
+</td></tr>
+<tr>
+<td>0x4602 </td>
+<td> Device too hot
+</td>
+<td>The controller (or motor?) is too hot; reduce power to cool it down; check cooling fin bracket.
+</td></tr>
+<tr>
+<td>0x4603 </td>
+<td> Motor in thermal c/b
+</td>
+<td>The motor's defined temperature limit has been exceeded so power cutbacks are engaging.
+</td></tr>
+<tr>
+<td>0x4681 </td>
+<td> Preop
+</td></tr>
+<tr>
+<td>0x46C3 </td>
+<td> Ride-Through Fault
+</td>
+<td><a class="external text wb" href="https://web.archive.org/web/2025/https://zeromanual.com/wiki/Low_voltage_ride_through" rel="nofollow" title="Not archived locally – opens the Wayback Machine">Low-voltage ride through?</a>
+</td></tr>
+<tr>
+<td>0x4781 </td>
+<td> Anon EMCY
+</td></tr>
+<tr>
+<td>0x47C1 </td>
+<td> Service Required
+</td></tr>
+<tr>
+<td>0x4881 </td>
+<td> Seat
+</td></tr>
+<tr>
+<td>0x4882 </td>
+<td> Two Dir Fault
+</td></tr>
+<tr>
+<td>0x4883 </td>
+<td> SRO Fault
+</td></tr>
+<tr>
+<td>0x4884 </td>
+<td> Sequence Fault
+</td></tr>
+<tr>
+<td>0x4885 </td>
+<td> FS1 Recycle Fault
+</td></tr>
+<tr>
+<td>0x4941 </td>
+<td> Low oil
+</td></tr>
+<tr>
+<td>0x4981 </td>
+<td> Throttle Fault
+</td></tr>
+<tr>
+<td>0x4B81 </td>
+<td> Anon EMCY
+</td></tr>
+<tr>
+<td>0x4C41 </td>
+<td> Too Many Slaves
+</td></tr>
+<tr>
+<td>0x4DC3 </td>
+<td> Supply Critical
+</td></tr>
+<tr>
+<td>0x4F01 </td>
+<td> Bad State
+</td></tr>
+<tr>
+<td>0x4F02 </td>
+<td> EMCY Fail
+</td></tr>
+<tr>
+<td>0x4F41 </td>
+<td> Internal Fault
+</td></tr>
+<tr>
+<td>0x4F42 </td>
+<td> Out of Memory
+</td></tr>
+<tr>
+<td>0x4F43 </td>
+<td> General DSP Error
+</td></tr>
+<tr>
+<td>0x4F44 </td>
+<td> Timer Error
+</td></tr>
+<tr>
+<td>0x4F45 </td>
+<td> Queue Error
+</td></tr>
+<tr>
+<td>0x4F46 </td>
+<td> Sched Error
+</td></tr>
+<tr>
+<td>0x4F47 </td>
+<td> DSP Heartbeat
+</td></tr>
+<tr>
+<td>0x4F48 </td>
+<td> IO SS Error
+</td></tr>
+<tr>
+<td>0x4F49 </td>
+<td> GIO SS Error
+</td></tr>
+<tr>
+<td>0x4F4A </td>
+<td> LCM SS Error
+</td></tr>
+<tr>
+<td>0x4F4B </td>
+<td> LCP SS Error
+</td></tr>
+<tr>
+<td>0x4F4C </td>
+<td> OBD SS Error
+</td></tr>
+<tr>
+<td>0x4F4D </td>
+<td> VEHAPP SS Error
+</td></tr>
+<tr>
+<td>0x4F4E </td>
+<td> DMC SS Error
+</td></tr>
+<tr>
+<td>0x4F4F </td>
+<td> TracApp SS Error
+</td></tr>
+<tr>
+<td>0x4F50 </td>
+<td> New PF Detected
+</td></tr>
+<tr>
+<td>0x4F51 </td>
+<td> DSP not detected
+</td></tr>
+<tr>
+<td>0x4F52 </td>
+<td> DSP Comms Error
+</td></tr>
+<tr>
+<td>0x4F53 </td>
+<td> App Mgr SS Error
+</td></tr>
+<tr>
+<td>0x4F55 </td>
+<td> DSP param
+</td></tr>
+<tr>
+<td>0x4F81 </td>
+<td> Anon EMCY
+</td></tr>
+<tr>
+<td>0x5041 </td>
+<td> Bad NVM Data
+</td></tr>
+<tr>
+<td>0x5042 </td>
+<td> VPDO out of range
+</td></tr>
+<tr>
+<td>0x5043 </td>
+<td> Param fixed range error
+</td></tr>
+<tr>
+<td>0x5044 </td>
+<td> Param dyn range error
+</td></tr>
+<tr>
+<td>0x5081 </td>
+<td> Invalid Steer Switches
+</td></tr>
+<tr>
+<td>0x5101 </td>
+<td> Line Contactor o/c
+</td></tr>
+<tr>
+<td>0x5141 </td>
+<td> Line Contactor welded
+</td></tr>
+<tr>
+<td>0x5181 </td>
+<td> Dig In Wire Off
+</td></tr>
+<tr>
+<td>0x5182 </td>
+<td> Alg In Wire Off
+</td></tr>
+<tr>
+<td>0x5183 </td>
+<td> Alg Out Over I
+</td></tr>
+<tr>
+<td>0x5184 </td>
+<td> Alg Out On with No FS
+</td></tr>
+<tr>
+<td>0x5185 </td>
+<td> Alg Out Off with FS
+</td></tr>
+<tr>
+<td>0x51C1 </td>
+<td> Power Supply Interrupt
+</td></tr>
+<tr>
+<td>0x51C2 </td>
+<td> Precharge fail
+</td></tr>
+<tr>
+<td>0x52C1 </td>
+<td> Encoder fault
+</td>
+<td>Check the encoder <a href="#Motor_Wiring">wiring to the motor</a>
+</td></tr>
+<tr>
+<td>0x52C3 </td>
+<td> Current Control Fault
+</td>
+<td>Can't control the currents on the <a href="#Motor">motor</a>. Check the motor load and wiring; check controller programming.
+</td></tr>
+<tr>
+<td>0x5301 </td>
+<td> CANbus Fault
+</td></tr>
+<tr>
+<td>0x5302 </td>
+<td> No Bootup
+</td></tr>
+<tr>
+<td>0x5303 </td>
+<td> LPRX CAN
+</td></tr>
+<tr>
+<td>0x5304 </td>
+<td> LPTX CAN
+</td></tr>
+<tr>
+<td>0x5305 </td>
+<td> HPRX CAN
+</td></tr>
+<tr>
+<td>0x5306 </td>
+<td> HPTX CAN
+</td></tr>
+<tr>
+<td>0x5307 </td>
+<td> CAN Overrun
+</td></tr>
+<tr>
+<td>0x5308 </td>
+<td> CAN Off
+</td></tr>
+<tr>
+<td>0x5309 </td>
+<td> Nodeguard Error
+</td></tr>
+<tr>
+<td>0x530A </td>
+<td> PDO Short
+</td></tr>
+<tr>
+<td>0x530B </td>
+<td> HBeat Error
+</td></tr>
+<tr>
+<td>0x530C </td>
+<td> CANopen Device State
+</td></tr>
+<tr>
+<td>0x530D </td>
+<td> CAN Error State
+</td></tr>
+<tr>
+<td>0x530E </td>
+<td> SDO Handle Error
+</td></tr>
+<tr>
+<td>0x530F </td>
+<td> SDO Timeout
+</td></tr>
+<tr>
+<td>0x5310 </td>
+<td> SDO Abort
+</td></tr>
+<tr>
+<td>0x5311 </td>
+<td> SDO State Error
+</td></tr>
+<tr>
+<td>0x5312 </td>
+<td> SDO Toggle Error
+</td></tr>
+<tr>
+<td>0x5313 </td>
+<td> SDO Rx Error
+</td></tr>
+<tr>
+<td>0x5314 </td>
+<td> SDO Length Error
+</td></tr>
+<tr>
+<td>0x5315 </td>
+<td> SDO Tx Error
+</td></tr>
+<tr>
+<td>0x5316 </td>
+<td> CANopen Ev Unknown
+</td></tr>
+<tr>
+<td>0x5317 </td>
+<td> SDO Bad Source
+</td></tr>
+<tr>
+<td>0x5318 </td>
+<td> SDO Bad Error No
+</td></tr>
+<tr>
+<td>0x5319 </td>
+<td> Mtr Slv in Wrong State
+</td></tr>
+<tr>
+<td>0x5341 </td>
+<td> Wrong DSP protocol
+</td></tr>
+<tr>
+<td>0x5342 </td>
+<td> Osc WDog Tripped
+</td></tr>
+<tr>
+<td>0x5343 </td>
+<td> Flt o/flow
+</td></tr>
+<tr>
+<td>0x5381 </td>
+<td> Anon EMCY
+</td></tr>
+<tr>
+<td>0x54C1 </td>
+<td> DSP Overvoltage
+</td></tr>
+<tr>
+<td>0x54C2 </td>
+<td> DSP PF Fault
+</td></tr>
+<tr>
+<td>0x54C3 </td>
+<td> Mosfet s/c M1 Top
+</td></tr>
+<tr>
+<td>0x54C4 </td>
+<td> Mosfet s/c M1 Bottom
+</td></tr>
+<tr>
+<td>0x54C5 </td>
+<td> Mosfet s/c M2 Top
+</td></tr>
+<tr>
+<td>0x54C6 </td>
+<td> Mosfet s/c M2 Bottom
+</td></tr>
+<tr>
+<td>0x54C7 </td>
+<td> Mosfet s/c M3 Top
+</td></tr>
+<tr>
+<td>0x54C8 </td>
+<td> Mosfet s/c M3 Bottom
+</td></tr>
+<tr>
+<td>0x54C9 </td>
+<td> Mosfet tests incomplete
+</td></tr>
+<tr>
+<td>0x5741 </td>
+<td> Invalid Rating
+</td></tr>
+<tr>
+<td>0x5781 </td>
+<td> Anon EMCY
+</td></tr></table>
+<dl><dt>Example</dt></dl>
+<pre>ID    b0 b1 b2 b3 b4 b5 b6 b7
+"82";"00 31 04 C2 51 00 04 00"
+</pre>
+<dl><dd> Node id 2 sends emergency error.</dd>
+<dd> <b>Error code:</b> 0x3100 (b1+b0) meaning "Voltage" error category</dd>
+<dd> <b>Error cause:</b> 0x04 (b2) bit 2 set meaning "Voltage" error cause</dd>
+<dd> <b>Sevcon error:</b> 0x51C2 meaning "Precharge fail"</dd></dl>
+<!-- 
+NewPP limit report
+Cached time: 20190818142709
+Cache expiry: 86400
+Dynamic content: false
+CPU time usage: 0.028 seconds
+Real time usage: 0.029 seconds
+Preprocessor visited node count: 1/1000000
+Preprocessor generated node count: 12/1000000
+Post‐expand include size: 0/2097152 bytes
+Template argument size: 0/2097152 bytes
+Highest expansion depth: 1/40
+Expensive parser function count: 0/100
+-->
+<!-- 
+Transclusion expansion time report (%,ms,calls,template)
+100.00%    0.000      1 - -total
+-->
+<!-- Saved in parser cache with key fastgm_mediawiki1465250065:pcache:idhash:937-0!*!0!*!*!*!* and timestamp 20190818142709 and revision id 3791
+ -->
+</div>
+<div class="cats">Categories: <a href="Category--Diagnostics.html">Diagnostics</a></div>
+</main></body></html>

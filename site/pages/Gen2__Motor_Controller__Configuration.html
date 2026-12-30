@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gen2/Motor Controller/Configuration – Unofficial Zero Manual</title>
+<link rel="stylesheet" href="../style.css"></head><body>
+<header class="top"><a href="../index.html">⚡ Unofficial Zero Manual (offline)</a>
+<form action="../index.html" method="get" style="flex:1;display:flex"><input name="q" placeholder="Search all pages…"></form></header>
+<main><h1>Gen2/Motor Controller/Configuration<span class="badge gen2">Gen 2 (2013–2022 S/DS/SR/DSR/FX/FXS)</span></h1>
+<div class="meta">Archived copy · This page was last modified on 17 January 2020, at 00:12. · <a href="https://web.archive.org/web/20250314124142/https://zeromanual.com/wiki/Gen2/Motor_Controller/Configuration">Wayback source</a></div>
+<div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><p>The controller's configuration implements a number of Zero features:
+</p>
+<ul><li> Speed calculations.</li>
+<li> Distance calculations.</li>
+<li> Over-voltage limits to protect the battery by cutting out regen or refusing to operate.</li>
+<li> Under-voltage limits to protect the battery charge state.</li>
+<li> Current limits to protect the battery.</li>
+<li> Delay before regen toggles on or off.</li>
+<li> Driving modes like Eco/Custom/Sport which include speed and torque limits and speed ramping limits to prevent wheel lockup.</li></ul>
+<dl><dt>References</dt>
+<dd> <a class="external text" href="http://www.sevcon.com/products/low-voltage-controllers/gen4/" rel="nofollow">Sevcon Gen4 product page</a> (formerly at <a class="external autonumber" href="http://www.sevcon.com/ac-controllers/gen4%E2%84%A2.aspx" rel="nofollow">[1]</a>)</dd>
+<dd> <a class="external text" href="http://www.sevcon.com/media/78433/gen4_size_2_4_6_may_2016.pdf" rel="nofollow">Gen4 data sheet</a> (no longer available without request form with contact details)</dd>
+<dd> <a class="external text" href="http://www.thunderstruck-ev.com/Manuals/Gen4_Product_Manual_V3.0.pdf" rel="nofollow">Gen4 reference Manual</a></dd></dl>
+<dl><dt> Configuration</dt>
+<dd> Some MBB settings direct the Sevcon controller; look to the MBB first.</dd>
+<dd> The MBB can also provide a dump of Sevcon diagnostics and logs.</dd>
+<dd> DVT software to maintain the Sevcon programming is available but recent versions require a license and the cabling is not cheap. The older unlicensed versions may have trouble maintaining newer programming by Zero.</dd></dl>
+<dl><dt> <a class="external text" href="http://electricmotorcycleforum.com/boards/index.php?topic=4297" rel="nofollow">Direct diagnostics</a></dt>
+<dd> For those interested in better understanding your Zero's motor controller setup, you'll need some specific cables and software.
+<dl><dd> These will allow you to browse the current controller configuration as well as make changes such as increasing regeneration rates, customising sport or eco modes etc.</dd></dl></dd>
+<dd> This is what you'll need:
+<ol><li> An IXXAT CAN-USB compact adaptor v1.5 (v1.01.0087.10100) or v1.6
+<dl><dd>approx USD300 but you may find it cheaper on eBay or borrow/rent it from another forum member or dealer.</dd>
+<dd> You cannot buy these anymore, you must get them off ebay or part of a <a class="external text" href="http://www.thunderstruck-ev.com/sevcon-gen4-pc-based-programming-kit.html" rel="nofollow">Thunderstruck EV $900 kit</a>.</dd>
+<dd> You cannot use a new version of the IXXAT CAN-USB either as it will not work with an unlicensed copy of the software. And to get a license you have to own a business.</dd></dl></li>
+<li> A DB2 female to OBDII male cable with a specific pin mapping (not the most common one).
+<dl><dd><a class="external text" href="http://www.easysync-ltd.com/" rel="nofollow">Easysync</a> make a <a class="external text" href="http://www.easysync-ltd.com/product/577/obd-m-db9-f-es.html" rel="nofollow">DB9 female to OBD male cable</a> that has the correct pin configuration - about USD25</dd></dl></li>
+<li> Sevcon DVT Customer software
+<dl><dd>It has to be version 1.03c or lower to use unlicensed (Google is your friend, as is Dropbox in this case).</dd>
+<dd>Good luck saving your DCF files with it.</dd>
+<dd>You need to write down your settings before making big changes.</dd>
+<dd>Even if you bought the new version and got a license you would have to use a NEW IXXAT USB-CAN as the old one isn't compatible.</dd>
+<dd>The Sevcon software will run on Windows XP, 7 and 8.</dd>
+<dd>There are manuals and getting started guides on the Internet (Google again) on how to use the DVT software including one at <a class="external text" href="https://www.thunderstruck-ev.com/images/DVT%20Tutorial.pdf" rel="nofollow">Thunderstruck EV</a>.</dd></dl></li></ol></dd>
+<dd> <table border="0" cellpadding="0" cellspacing="0" style="background: transparent; margin-top:0.5em;border:1px #b32424 solid;padding:0.5em;background-color: #fee7e6"><tr><td nowrap="nowrap" valign="top"><span style="position: relative; top: -2px;"><img alt="Warning" height="18" src="../media/images/3/3c/Attention_Warning_Icon.png" title="Warning" width="18"/></span> <b> Warning:</b> </td><td style="padding-left:0.5em;" valign="top"> Do not link any files as they have been removed multiple times in the past.</td></tr></table>
+<ul><li> One of the dropbox links you will find will have at least 3 different versions.</li>
+<li> If you install any new versions completely remove everything from the previous versions.</li>
+<li> If you find the program wont start up and it isn't 1.02 then install a "merge" installation of TCL and it should work.</li></ul></dd>
+<dd> <table border="0" cellpadding="0" cellspacing="0" style="background: transparent; margin-top:0.5em;border:1px #b32424 solid;padding:0.5em;background-color: #fee7e6"><tr><td nowrap="nowrap" valign="top"><span style="position: relative; top: -2px;"><img alt="Warning" height="18" src="../media/images/3/3c/Attention_Warning_Icon.png" title="Warning" width="18"/></span> <b> Warning:</b> </td><td style="padding-left:0.5em;" valign="top">You can brick your controller temporarily by making changes.</td></tr></table>
+<dl><dd> It would be nice to have a backup but these online versions of "free" sevcon software all have issues with saving.</dd>
+<dd> I have tested 1.00 1.01 1.02 (which never ran) and 1.03c so far.</dd>
+<dd> If you brick your device you will need someone to give you a DCF file to return your device to working order.</dd>
+<dd> But good luck getting it from a form member who doesn't work for a dealer as stated it is next to impossible to export the file.</dd></dl></dd>
+<dd> Sevcon is very much against this use of their product and software, and have issued takedown notices for publicly available files.</dd>
+<dd> You will not get official support and people will be reluctant to post details publicly.
+<dl><dd> Get the 200 page DVT / SEVCON GEN 4 manual from the manufacture's webpage and read it a couple times.</dd>
+<dd> Try contacting knowledgeable people privately.</dd></dl></dd>
+<dd> You really need to understand what you are doing when you start to make changes.
+<dl><dd> This isn't a toy you are going to be remotely piloting, it is a vehicle you are risking your life on!</dd></dl></dd>
+<dd> Zero has specific programming to customize the Sevcon controller.
+<dl><dd> So it is not clear whether customer customization is achievable beyond basic modification of settings or performing an alignment using DVT.</dd></dl></dd></dl>
+<dl><dt> Recovery</dt>
+<dd> <a class="external text" href="https://endless-sphere.com/forums/viewtopic.php?f=30&amp;t=88205&amp;p=1287062#p1287062" rel="nofollow">DoctorBass has documented a backdoor method of recovering a Sevcon controller if its firmware is in an unusable state</a></dd>
+<dd> Using the IXXAT connection, issue the following command:</dd></dl>
+<pre>can send "0x7FA 0x48 0x65 0x79 0x73 0x6c 0x69 0x70"
+</pre>
+<dl><dd> This byte sequence is also apparently available as "BD" (for "backdoor", presumably).</dd></dl>
+<!-- 
+NewPP limit report
+Cached time: 20250314124142
+Cache expiry: 86400
+Dynamic content: false
+CPU time usage: 0.019 seconds
+Real time usage: 0.021 seconds
+Preprocessor visited node count: 41/1000000
+Preprocessor generated node count: 185/1000000
+Post‐expand include size: 2524/2097152 bytes
+Template argument size: 408/2097152 bytes
+Highest expansion depth: 4/40
+Expensive parser function count: 0/100
+-->
+<!-- 
+Transclusion expansion time report (%,ms,calls,template)
+100.00%    3.629      1 - -total
+ 98.49%    3.574      2 - Template:Warning
+-->
+<!-- Saved in parser cache with key fastgm_mediawiki1465250065:pcache:idhash:1510-0!*!*!*!*!5!* and timestamp 20250314124142 and revision id 5685
+ -->
+</div>
+<div class="cats">Categories: <a href="Category--Advanced_Modification.html">Advanced Modification</a></div>
+</main></body></html>

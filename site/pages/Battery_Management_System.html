@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Battery Management System – Unofficial Zero Manual</title>
+<link rel="stylesheet" href="../style.css"></head><body>
+<header class="top"><a href="../index.html">⚡ Unofficial Zero Manual (offline)</a>
+<form action="../index.html" method="get" style="flex:1;display:flex"><input name="q" placeholder="Search all pages…"></form></header>
+<main><h1>Battery Management System<span class="badge general">All models / general</span></h1>
+<div class="meta">Archived copy · This page was last modified on 5 June 2020, at 16:47. · <a href="https://web.archive.org/web/20201129051003/https://zeromanual.com/wiki/Battery_Management_System">Wayback source</a></div>
+<div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><p>Zero's Battery Management System (BMS) consists of a proprietary board within the battery case to manage the cells.
+</p>
+<div class="thumb tright"><div class="thumbinner" style="width:302px;"><a class="image" href="../media/images/thumb/6/6e/BMS_with_potting_large.png/1200px-BMS_with_potting_large.png"><img alt="" class="thumbimage" height="225" src="../media/images/thumb/6/6e/BMS_with_potting_large.png/1200px-BMS_with_potting_large.png" width="300"/></a> <div class="thumbcaption"><div class="magnify"><a class="internal wb" href="https://web.archive.org/web/2025/https://zeromanual.com/wiki/File%3ABMS_with_potting_large.png" title="Enlarge"></a></div>2016 BMS with potting</div></div></div>
+<p>The same board model seems to be capable and used for both single-brick (<a class="" href="XMX_Platform.html" title="XMX Platform">XMX Platform</a>) bikes and power pack (<a class="" href="SDS_Platform.html" title="SDS Platform">SDS Platform</a>) bikes, given software configuration changes. The board appears to be OEM-designed and has revision numbers that indicate progression over time from the 2013 model line.
+</p>
+<dl><dt>Power Note</dt>
+<dd> This is the one power drain on the vehicle when it is completely turned off with no charging, but it draws a very minor amount of power like a "sleep" mode.</dd></dl>
+<table border="0" cellpadding="0" cellspacing="0" style="background: transparent; margin-top:0.5em;border:1px #b32424 solid;padding:0.5em;background-color: #fee7e6"><tr><td nowrap="nowrap" valign="top"><span style="position: relative; top: -2px;"><img alt="Warning" height="18" src="../media/images/3/3c/Attention_Warning_Icon.png" title="Warning" width="18"/></span> <b> Warning:</b> </td><td style="padding-left:0.5em;" valign="top">The board is entirely solid state and not designed for fixing, only replacement.
+<dl><dd> Any damage to this board will disable the motorcycle.</dd></dl></td></tr></table>
+<table border="0" cellpadding="0" cellspacing="0" style="background: transparent; margin-top:0.5em;border:1px #b32424 solid;padding:0.5em;background-color: #fee7e6"><tr><td nowrap="nowrap" valign="top"><span style="position: relative; top: -2px;"><img alt="Warning" height="18" src="../media/images/3/3c/Attention_Warning_Icon.png" title="Warning" width="18"/></span> <b> Warning:</b> </td><td style="padding-left:0.5em;" valign="top">The board has full battery voltage inputs to it at all times.
+<dl><dd> Take extreme care to avoid connections that could short, arc, or ground.</dd>
+<dd> Before accessing the BMS, first turn the bike off and disconnect charging.
+<dl><dd> This ensures that the contactor is open and you do not interact with the BMS while it performs a cel balancing operation.</dd></dl></dd></dl></td></tr></table>
+<dl><dt> Location (SDS Platform / Monolith)</dt>
+<dd> Behind the lower front face of the battery behind the front forks/wheel.</dd>
+<dd> Remove the lower front body plastics and the front battery face to access the unit.</dd>
+<dt> Location (XMX Platform / Power Tank)</dt>
+<dd> Each separate brick has its own BMS inside the armored casing.</dd>
+<dd> The long brick has one BMS module inside the armored casing.</dd></dl>
+<dl><dt>Revisions</dt>
+<dd> The BMS has changed layout over the years to match the monolith (particularly for long brick architecture) and increased in physical robustness and protections.</dd>
+<dd> TODO identify those revisions and describe them.</dd></dl>
+<dl><dt> Protections</dt>
+<dd> The board is mounted with rubber vibration dampening.</dd>
+<dd> The board is layered with a very thick coating ("dam and fill potting") to protect the components from moisture and shock damage.</dd>
+<dd> The rubber pads covering reset buttons and LED indicator lights (for 2015+ models) have dielectric grease coating (<a class="external text" href="http://www.americansealantsinc.com/silicone-grease/" rel="nofollow">CP70</a> <a class="external text" href="http://www.americansealantsinc.com/wp-content/files_mf/asi70pds.pdf" rel="nofollow">datasheet</a>) those components.
+<ul><li> The covers are not there to make it waterproof, only to keep the dirt out of the grease.</li>
+<li> MY13 bikes had no grease. MY14 bikes had a different grease that did not age well, and <a class="external text" href="http://www.americansealantsinc.com/silicone-grease/" rel="nofollow">CP70</a> is worth applying to both MY13 and MY14.</li>
+<li> Maintain that coating and do not pressure wash the front of the battery casing to avoid damaging this board.</li></ul></dd></dl>
+<dl><dt> Inspecting</dt>
+<dd> If the BMS stops working (no indication from the lights, no response to reset), the appropriate, non-warrantee-risking thing to do is take it to a dealer and they'll likely replace it under warrantee.</dd>
+<dd> But if a dealer visit is difficult or there's an emergency, a visual inspection might inform what's going on (naturally, a bike that doesn't work feels like an emergency; use your judgement).</dd>
+<dd> Basically, uncover the BMS and look for burned out components.</dd>
+<dd> There is a large pin connector which may be loose, which would explain a loss of power to the BMS. Apparently this is very difficult to work with but can be re-attached carefully.</dd>
+<dd> Don't loosen the BMS mounting without a very good reason - it's always connected to battery cell voltage by some pins on the side that run into the batter pack so a spark there might be damaging.</dd>
+<dd> If you are going to lift off the BMS, take extreme care with the fasteners and dampeners to not drop them into the battery casing.</dd>
+<dd> You'll also need to restore each and every fastener and dampener because the BMS mount prevents vibration damage.</dd></dl>
+<dl><dt>Diagnostics</dt>
+<dd> The mobile app can extract BMS logs, but it is a very slow and error-prone process compared to MBB log extraction.</dd>
+<dd> The front of the board has a diagnostic port for a live debugging connection.</dd>
+<dd> A cable to access the serial connection of the diagnostic port is described <a class="external text" href="http://electricmotorcycleforum.com/boards/index.php?topic=7561.0" rel="nofollow">here</a></dd></dl>
+<p><br/>
+</p>
+<dl><dt>BMS Articles</dt></dl>
+<div class="mw-prefixindex-body"><ul class="mw-prefixindex-list"><li><a class="" href="BMS__Architecture.html" title="BMS/Architecture">BMS/Architecture</a></li>
+<li><a class="" href="BMS__Cell_Balancing.html" title="BMS/Cell Balancing">BMS/Cell Balancing</a></li>
+<li><a class="" href="BMS__Parts.html" title="BMS/Parts">BMS/Parts</a></li>
+<li><a class="" href="BMS__Precharge.html" title="BMS/Precharge">BMS/Precharge</a></li>
+<li><a class="" href="BMS__SoC_Calibration.html" title="BMS/SoC Calibration">BMS/SoC Calibration</a></li>
+<li><a class="" href="BMS__SoC_Estimation.html" title="BMS/SoC Estimation">BMS/SoC Estimation</a></li>
+</ul></div>
+<!-- 
+NewPP limit report
+Cached time: 20201129051003
+Cache expiry: 0
+Dynamic content: true
+CPU time usage: 0.096 seconds
+Real time usage: 0.103 seconds
+Preprocessor visited node count: 42/1000000
+Preprocessor generated node count: 193/1000000
+Post‐expand include size: 3564/2097152 bytes
+Template argument size: 1422/2097152 bytes
+Highest expansion depth: 4/40
+Expensive parser function count: 0/100
+-->
+<!-- 
+Transclusion expansion time report (%,ms,calls,template)
+100.00%   25.837      1 - -total
+ 61.13%   15.794      1 - Special:PrefixIndex/BMS/
+ 36.82%    9.514      2 - Template:Warning
+-->
+</div>
+<div class="cats">Categories: <a href="Category--HV_Component.html">HV Component</a></div>
+</main></body></html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Power Tank – Unofficial Zero Manual</title>
+<link rel="stylesheet" href="../style.css"></head><body>
+<header class="top"><a href="../index.html">⚡ Unofficial Zero Manual (offline)</a>
+<form action="../index.html" method="get" style="flex:1;display:flex"><input name="q" placeholder="Search all pages…"></form></header>
+<main><h1>Power Tank<span class="badge gen2">Gen 2 (2013–2022 S/DS/SR/DSR/FX/FXS)</span></h1>
+<div class="meta">Archived copy · This page was last modified on 24 January 2020, at 06:44. · <a href="https://web.archive.org/web/20250907222200/https://zeromanual.com/wiki/Power_Tank">Wayback source</a></div>
+<div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><p>The Zero's Power Tank is the only available battery upgrade for the <a class="" href="SDS_Platform.html" title="SDS Platform">SDS Platform</a> that is officially supported or has a straightforward path to install.
+</p>
+<dl><dd> <a class="image" href="../media/images/2/29/Power_tank-left.JPG" title="400px"><img alt="400px" height="3024" src="../media/images/2/29/Power_tank-left.JPG" width="4032"/></a><a class="image" href="../media/images/3/3c/Power_tank-right.JPG" title="300px"><img alt="300px" height="3024" src="../media/images/3/3c/Power_tank-right.JPG" width="4032"/></a><div class="MediaTransformError" style="width: 3024px; height: 4032px; display:inline-block;">Error creating thumbnail: /bin/bash: /usr/local/bin/convert: No such file or directory<br/> <br/> Error code: 127</div></dd></dl>
+<ul><li> It's equivalent to a single <a class="" href="Power_Pack_Module.html" title="Power Pack Module">Power Pack Module</a> for a Zero FX/FXS.</li>
+<li> A "3-brick" or "longbrick" S or DS model can accept the Power Tank as an upgrade.</li>
+<li> It has its own internal <a class="mw-redirect" href="Battery_Management_System.html" title="BMS">BMS</a> which requires a significant amount of behavioral parity and configuration matching with the bike's Power Pack.
+<dl><dd> Officially, the BMS firmware versions must be exactly matched, but this is not confirmed.</dd></dl></li>
+<li> The <a class="mw-redirect" href="Main_Bike_Board.html" title="MBB">MBB</a> is wired and configured to talk to two BMSs total, #0 for the Power Pack and #1 for the Power Tank.
+<dl><dd> This corresponds to handling two BMSs for each X platform module.</dd>
+<dd> Power Tank logs and settings will be accessible as BMS #1.</dd></dl></li></ul>
+<dl><dt>Dealership Install Requirement</dt>
+<dd> An install requires dealership access to:
+<ul><li> Check and match firmware revisions between the Power Tank, Power Pack, and MBB.</li>
+<li> Connect the systems safely so that there isn't a major current inrush that damages the bike or the Power Tank.</li></ul></dd></dl>
+<dl><dt>Revisions</dt>
+<dd> The Power Tank and Power Pack products are revised per generation of <a class="" href="Battery__Cells.html" title="Battery/Cells">Cells</a>. The Power Tank adds 25% capacity to the main pack.</dd></dl>
+<ol><li> <a class="external text" href="http://www.zeromotorcycles.com/shop/index.php?main_page=product_info&amp;products_id=203" rel="nofollow">2.8kWh (discontinued)</a> original version released 2014.</li>
+<li> <a class="external text" href="http://www.zeromotorcycles.com/shop/index.php?main_page=product_info&amp;products_id=239" rel="nofollow">3.3kWh (discontinued)</a>, released 2016.</li>
+<li> <a class="external text" href="http://www.zeromotorcycles.com/shop/index.php?main_page=product_info&amp;products_id=253" rel="nofollow">3.6kWh</a>, released 2018, listed for 2014+ models.</li></ol>
+<dl><dt>Install Limitations</dt>
+<dd> Only one Power Tank may be installed per vehicle.
+<ul><li> The S Platform tank area is the only reasonable place to mount a Power Tank, because of its incredible density.</li>
+<li> The MBB is configured to coordinate and communicate with two BMS units.</li>
+<li> The Main Pack has one BMS on the S Platform, and the X Platform is set up to carry one or two Power Pack units, each with a BMS, unless using a Long Brick (2017+).</li></ul></dd>
+<dd> It is not set up for disconnect without dealership involvement.</dd></dl>
+<dl><dt>Parts</dt></dl>
+<table class="wikitable">
+<caption>Part numbers
+</caption>
+<tr>
+<th>Part number
+</th>
+<th>Part
+</th>
+<th>Price (USD)
+</th></tr>
+<tr>
+<td>24-08153
+</td>
+<td>TANK BODYWORK ASSEMBLY CHARGETANK
+</td>
+<td>300
+</td></tr>
+<tr>
+<td>24-08175-1XX
+</td>
+<td>DSR TANK ASSEMBLY BLACK
+</td>
+<td>
+</td></tr>
+<tr>
+<td>24-08177-1XX
+</td>
+<td>DSR POWER TANK ASSEMBLY BLACK
+</td>
+<td>125
+</td></tr>
+<tr>
+<td>12-08011
+</td>
+<td>Power Tank Fasteners and Harness Kit
+</td>
+<td>
+</td></tr></table>
+<dl><dt>Location</dt>
+<dd> It fits in the tank area for 2014+ Zero models of S/DS/SR/DSR under the tank plastics.</dd></dl>
+<dl><dt>Mounting</dt>
+<dd> 2014+ frame features are required for the approved mount.</dd></dl>
+<ul><li> A carrier tray in the tank area suspends the Power Tank almost a centimeter total (3mm gap clearance) above the main Power Pack battery.</li>
+<li> Holes in the frame on the forward inner sides of the tank area anchor the Power Tank.
+<dl><dd> These holes typically are covered by cable runs, and can be found by moving them aside.</dd>
+<dd> J-bolts hook into these holes and retain a corner bracket around the top rear edge of the Power Tank.</dd></dl></li></ul>
+<dl><dt>Operational Notes</dt>
+<dd> Cell balancing seems less effective than and separate from the main power pack per <a class="external text" href="http://electricmotorcycleforum.com/boards/index.php?topic=7087" rel="nofollow">cell balance with powertank?</a>.</dd></dl>
+<dl><dt>Dimensions</dt>
+<dd> 9.5 x 7.5 x 9.75in (HxWxL)</dd>
+<dd> 24 x 19 x 25cm  </dd>
+<dt>Weight</dt>
+<dd> 45lbs./20,4kg</dd></dl>
+<dl><dt>Troubleshooting</dt>
+<dd> Early installations (2014) of the Power Tank had issues where the Power Tank's capacity would not count towards the bike's capacity, or the bike might shut down.</dd>
+<dd> General consensus appears to be that charging a bike with the Power Tank (prior to some BMS firmware revision) could cause a self-protective disconnection due to imbalances between the Power Tank and the main Power Pack.</dd>
+<dd> While this shouldn't happen with 2015+ Power Tanks, they can still have issues during or after installation if the Power Tank's charge state is not matched / balanced with the main Power Pack.</dd>
+<dd> Basically, one or other contactor might not shut, resulting in reduced power capacity.</dd>
+<dd> If for any reason something like this occurs, plug the bike in and wait for pack voltage and power tank voltages to match. The bike should operate normally at that point.</dd></dl>
+<dl><dt>Connections</dt>
+<dd> A cable harness attaches to the Power Tank's rear-facing output port.</dd>
+<dd> The harness hooks into the bike's main systems to communicate with the MBB, and also runs to the B+ and B- terminals on the controller to deliver power to the motor.</dd>
+<dd> Pre-2014 models also have an incompatible interconnect harness, much like their accessory charging circuit is lower capacity.
+<dl><dd> A 2013 model with the battery recall applied might support the connection harness, but the MBB will likely not interface with it.</dd></dl></dd>
+<dd> <table border="0" cellpadding="0" cellspacing="0" style="background: transparent; margin-top:0.5em;border:1px #b32424 solid;padding:0.5em;background-color: #fee7e6"><tr><td nowrap="nowrap" valign="top"><span style="position: relative; top: -2px;"><img alt="Warning" height="36" src="../media/images/3/3c/Attention_Warning_Icon.png" title="Warning" width="36"/></span> <b> Warning:</b> </td><td style="padding-left:0.5em;" valign="top">Only connect or disconnect this cable while the main contactor is open and the motorcycle is fully de-energized. Connecting a Power Tank with any circuits powered could damage or disable the vehicle entirely.</td></tr></table></dd>
+<dd> General guidance before connecting or disconnecting any high-powered electrical systems from a Zero:
+<dl><dd> Wait a full 10 minutes to be absolutely sure that components have discharged fully, but 2 minutes is typically safe.</dd>
+<dd> Confirm this with a DC voltmeter.</dd></dl></dd></dl>
+<dl><dt>Operation</dt></dl>
+<p>The Power Tank has its own BMS and contactor and coordinates with other bike systems via the MBB.
+</p><p>The contactor limits are presumably the same as for the main Power Pack contactor limits, except that the current/power input limit would be ¼ of the Power Pack.
+</p>
+<dl><dd> The Ah rating of the Power Tank should be displayed on it just to understand what the current basis for 1C is.</dd></dl>
+<!-- 
+NewPP limit report
+Cached time: 20250907222200
+Cache expiry: 0
+Dynamic content: true
+CPU time usage: 0.047 seconds
+Real time usage: 0.081 seconds
+Preprocessor visited node count: 21/1000000
+Preprocessor generated node count: 159/1000000
+Post‐expand include size: 1682/2097152 bytes
+Template argument size: 624/2097152 bytes
+Highest expansion depth: 5/40
+Expensive parser function count: 0/100
+-->
+<!-- 
+Transclusion expansion time report (%,ms,calls,template)
+100.00%    7.238      1 - Template:Warning
+100.00%    7.238      1 - -total
+-->
+</div>
+<div class="cats">Categories: <a href="Category--Product.html">Product</a></div>
+</main></body></html>

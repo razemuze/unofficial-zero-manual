@@ -1,0 +1,136 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gen2/Main Bike Board/Connections – Unofficial Zero Manual</title>
+<link rel="stylesheet" href="../style.css"></head><body>
+<header class="top"><a href="../index.html">⚡ Unofficial Zero Manual (offline)</a>
+<form action="../index.html" method="get" style="flex:1;display:flex"><input name="q" placeholder="Search all pages…"></form></header>
+<main><h1>Gen2/Main Bike Board/Connections<span class="badge gen2">Gen 2 (2013–2022 S/DS/SR/DSR/FX/FXS)</span></h1>
+<div class="meta">Archived copy · Recovered from wiki source captured 2021-08-04 · <a href="https://web.archive.org/web/20210804120742/https://zeromanual.com/edit/Gen2/Main_Bike_Board/Connections">Wayback source</a></div>
+<div class="wt" id="mw-content-text"><p class="notice">A rendered copy of this page was never archived; it was rebuilt from the wiki source text captured from its edit page on 2021-08-04. Templates/infoboxes are omitted.</p><p>The board has a 34-pin and 40-pin connector exposed through the top
+of the enclosure, making them relatively accessible and a way to
+identify the component.</p>
+<dl>
+<dt></dt>
+<dd>
+Both are made by <a href="http://www.jaeusa.com/">JAE Electronics</a>.
+</dd>
+</dl>
+<figure>
+<img src="../media/images/thumb/9/96/2016_Zero_MBB_Top.png/600px-2016_Zero_MBB_Top.png" title="2016 Zero MBB Top"/>
+<figcaption>2016 Zero MBB Top</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th><p>Connector</p></th>
+<th><p>Harness-side</p></th>
+<th><p>MBB-side</p></th>
+<th><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>34-pin connector "MBB 1"</p></td>
+<td><p><a href="https://www.mouser.com/ProductDetail/JAE-Electronics/MX23A34SF1/">JAE
+Electronics MX23A34SF1</a></p></td>
+<td><p><a href="https://www.mouser.com/ProductDetail/JAE-Electronics/MX23A34NF1/">JAE
+Electronics MX34A34NF1</a>.</p></td>
+<td><p><img alt="Harness-side pinout; MBB side mirrored" src="../media/images/b/bd/MBB_pins.png" title="Harness-side pinout; MBB side mirrored" width="300"/> <img alt="2013 MBB 1 connector Wiring Diagram image" src="../media/images/c/c2/Mbb-1-connector.png" title="2013 MBB 1 connector Wiring Diagram image"/></p></td>
+</tr>
+<tr>
+<td><p>40-pin connector "MBB 2"</p></td>
+<td><p><a href="https://www.mouser.com/ProductDetail/JAE-Electronics/MX23A40SF1/">JAE
+Electronics MX23A40SF1</a></p></td>
+<td><p><a href="https://www.mouser.com/ProductDetail/JAE-Electronics/MX23A40NF1/">JAE
+Electronics MX34A40NF1</a></p></td>
+<td><figure>
+<img src="../media/images/thumb/f/ff/Mbb-2-connector.png/450px-Mbb-2-connector.png" title="2013 MBB 2 connector Wiring Diagram image"/>
+<figcaption>2013 MBB 2 connector Wiring Diagram image</figcaption>
+</figure></td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption>Inputs</caption>
+<thead>
+<tr>
+<th><p>Component</p></th>
+<th><p>Function</p></th>
+<th><p>Wire</p></th>
+<th><p>MBB Pin</p></th>
+<th><p>Role</p></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td rowspan="3"><p><a class="wikilink" href="#Kickstand_Switch" title="Kickstand Switch">Kickstand Switch</a></p></td>
+<td rowspan="3"><p>Safety Interlock</p></td>
+<td><p>Red (2013) 20AWG</p></td>
+<td><p>27</p></td>
+<td><p>Colors are different for 2016 models:</p></td>
+</tr>
+<tr>
+<td><p>Orange (2013) (black) 20AWG</p></td>
+<td><p>12</p></td>
+<td><p>Blue (5v power), Pinkish Red (measure signal TODO), Black.</p>
+<dl>
+<dt></dt>
+<dd>
+Do <strong>not</strong> short these directly. That is not how you
+bypass.
+</dd>
+</dl></td>
+</tr>
+<tr>
+<td><p>Yellow (2013) (black) 20AWG</p></td>
+<td><p>11</p></td>
+<td><p><a class="wikilink" href="#Kickstand_Switch" title="Kickstand Switch">Kickstand Switch</a></p></td>
+</tr>
+<tr>
+<td rowspan="2"><p><a class="wikilink" href="#Kill_Switch" title="Kill Switch">Kill Switch</a></p></td>
+<td rowspan="2"><p>Safety Interlock</p></td>
+<td><p>Red 20AWG</p></td>
+<td><p>23</p></td>
+<td></td>
+</tr>
+<tr>
+<td><p>White 20AWG</p></td>
+<td><p>24</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption>Outputs</caption>
+<thead>
+<tr>
+<th><p>Component</p></th>
+<th><p>Function</p></th>
+<th><p>Wire</p></th>
+<th><p>MBB Pin</p></th>
+<th><p>Function</p></th>
+<th><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>DC-DC Converter</p></td>
+<td><p>Enable Signal</p></td>
+<td><p>Orange (Red) 18AWG</p></td>
+<td><dl>
+<dt></dt>
+<dd>
+21 (2013)
+</dd>
+<dd>
+20 (2015)
+</dd>
+</dl></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="cats">Categories: <a href="Category--Wiring.html">Wiring</a></div>
+</main></body></html>

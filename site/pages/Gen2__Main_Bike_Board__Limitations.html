@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gen2/Main Bike Board/Limitations – Unofficial Zero Manual</title>
+<link rel="stylesheet" href="../style.css"></head><body>
+<header class="top"><a href="../index.html">⚡ Unofficial Zero Manual (offline)</a>
+<form action="../index.html" method="get" style="flex:1;display:flex"><input name="q" placeholder="Search all pages…"></form></header>
+<main><h1>Gen2/Main Bike Board/Limitations<span class="badge gen2">Gen 2 (2013–2022 S/DS/SR/DSR/FX/FXS)</span></h1>
+<div class="meta">Archived copy · This page was last modified on 3 December 2019, at 23:17. · <a href="https://web.archive.org/web/20250306142229/https://zeromanual.com/wiki/Gen2/Main_Bike_Board/Limitations">Wayback source</a></div>
+<div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><p>The board design is very modest and seems to prioritize light weight and simplicity over robustness.
+</p>
+<dl><dd> Take as much care as possible when troubleshooting in and around this module.</dd>
+<dd> A professional-grade application of dielectric grease around the connectors seems advisable.
+<ul><li> <b>NOTE:</b> Ensure that the entire connector and pins are clean and dry before applying.</li></ul></dd></dl>
+<dl><dt> Performance and Lockup</dt>
+<dd> The board communicates with the bike's other systems via <a class="extiw wb" href="https://web.archive.org/web/2025/https://zeromanual.com/wiki/CAN_Bus" title="Not archived locally – opens the Wayback Machine">CAN Bus</a>, which is a 2-wire <a class="extiw wb" href="https://web.archive.org/web/2025/https://zeromanual.com/wiki/Multi-master_bus" title="Not archived locally – opens the Wayback Machine">Multi-master bus</a>.
+<ul><li> This means that multiple nodes on the bus must initiate a transfer.</li></ul></dd>
+<dd> The board also has limited memory, I/O dispatching, and computational performance.
+<ul><li> So, it can get clogged with requests for data outside its designed parameters.</li>
+<li> So, running any telemetry while in drive mode through the OBD-II serial console or using the Bluetooth transmitter will meaningfully increase the load on the board.
+<dl><dd> In some cases prevent it from acting on rider inputs, including safety interlocks like the cutout switch or kickstand interlocks.</dd></dl></li></ul></dd>
+<dd> Reportedly, 2017 and newer models have increased performance and doubled memory capacity.
+<ul><li> This enables an onboard upgrade with an atomic swap of versions by holding new and old firmware versions simultaneously.</li>
+<li> There's no known means of using these in older models.</li></ul></dd></dl>
+<dl><dt> Electrical Vulnerability</dt>
+<dd> The circuits connected to the pins seem to lack significant protection against shorting faults, which could be a source of breakages while dealing with connected systems.</dd></dl>
+<dl><dt> OBD-II Serial Output</dt>
+<dd> The use of the non-standard OBD-II port most easily draws power from a very limited internal circuit.</dd>
+<dd> The OBD-II port as a result is typically not usable over a long cable without an external power supply and good quality connections.</dd></dl>
+<!-- 
+NewPP limit report
+Cached time: 20250306091429
+Cache expiry: 86400
+Dynamic content: false
+CPU time usage: 0.008 seconds
+Real time usage: 0.013 seconds
+Preprocessor visited node count: 1/1000000
+Preprocessor generated node count: 12/1000000
+Post‐expand include size: 0/2097152 bytes
+Template argument size: 0/2097152 bytes
+Highest expansion depth: 1/40
+Expensive parser function count: 0/100
+-->
+<!-- 
+Transclusion expansion time report (%,ms,calls,template)
+100.00%    0.000      1 - -total
+-->
+<!-- Saved in parser cache with key fastgm_mediawiki1465250065:pcache:idhash:1317-0!*!0!*!*!*!* and timestamp 20250306091429 and revision id 5087
+ -->
+</div>
+<div class="cats">Categories: <a href="Category--Diagnostics.html">Diagnostics</a></div>
+</main></body></html>

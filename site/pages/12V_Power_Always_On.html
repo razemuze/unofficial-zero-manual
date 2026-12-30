@@ -1,0 +1,139 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12V Power Always On – Unofficial Zero Manual</title>
+<link rel="stylesheet" href="../style.css"></head><body>
+<header class="top"><a href="../index.html">⚡ Unofficial Zero Manual (offline)</a>
+<form action="../index.html" method="get" style="flex:1;display:flex"><input name="q" placeholder="Search all pages…"></form></header>
+<main><h1>12V Power Always On<span class="badge general">All models / general</span></h1>
+<div class="meta">Archived copy · Recovered from wiki source captured 2022-10-07 · <a href="https://web.archive.org/web/20221007131653/https://zeromanual.com/edit/12V_Power_Always_On">Wayback source</a></div>
+<div class="wt" id="mw-content-text"><p class="notice">A rendered copy of this page was never archived; it was rebuilt from the wiki source text captured from its edit page on 2022-10-07. Templates/infoboxes are omitted.</p><p>When the entire 12V circuit stays, <em>despite</em> keying the bike
+off and disconnecting charging sources.</p>
+<dl>
+<dt></dt>
+<dd>
+This may be continuous or intermittent.
+</dd>
+</dl>
+<dl>
+<dt>Related Confirming Symptoms</dt>
+<dd>
+With the ignition is keyed <strong>off</strong>, the key removed, and
+the bike unplugged from charging sources:
+</dd>
+</dl>
+<ul>
+<li>Headlamp and running/brake light are <em>both</em>
+<strong>on</strong>.</li>
+<li><a class="wikilink" href="Gen2__Instrument_Cluster.html" title="Dash/instrument cluster">Dash/instrument cluster</a> backlight is
+<strong>on</strong> but the bike <strong>does not operate</strong>.</li>
+</ul>
+<dl>
+<dt>Potential Causes</dt>
+</dl>
+<ul>
+<li><a class="wikilink" href="Ignition_Switch.html" title="Ignition Switch">Ignition Switch</a> is faulty.</li>
+<li><a class="wikilink" href="DC-DC_12V_Converter.html" title="DC-DC 12V Converter">DC-DC 12V Converter</a> is faulty.</li>
+<li><a class="wikilink" href="Main_Bike_Board.html" title="MBB">MBB</a> is faulty,
+sending an enable signal to the DC-DC converter.</li>
+</ul>
+<dl>
+<dt>Risks</dt>
+<dd>
+This will slowly drain the battery.
+<dl>
+<dt></dt>
+<dd>
+A continuous use of the headlamp might drain the battery in a week's
+time or less.
+</dd>
+<dd>
+Time to discharge (hours) = SoC (%) / 100 × capacity (kWh) × 1000 / 55W.
+</dd>
+</dl>
+</dd>
+<dd>
+If the condition is a result of a short circuit around the <a class="wikilink" href="DC-DC_12V_Converter.html" title="DC-DC 12V Converter">DC-DC 12V Converter</a>, it may
+over-discharge the <a class="wikilink" href="Main_Bike_Board.html" title="MBB">MBB</a>,
+causing failure of that critical component.
+<dl>
+<dt></dt>
+<dd>
+So try to diagnose and solve this problem as soon as possible!
+</dd>
+</dl>
+</dd>
+</dl>
+<dl>
+<dt>Troubleshooting</dt>
+</dl>
+<ol>
+<li>With the bike keyed off, check the voltage across the <a class="wikilink" href="Ignition_Switch.html" title="Ignition Switch">Ignition
+Switch</a>, <em>or</em> check if the <a class="wikilink" href="Main_Bike_Board.html" title="MBB">MBB</a> is on and whether it reports in the <a class="wikilink" href="Gen2__MBB_Console.html" title="console">console</a> that the
+ignition switch is shut.</li>
+<li>With the bike keyed off and unplugged, access the <a class="wikilink" href="DC-DC_12V_Converter.html" title="DC-DC 12V Converter">DC-DC 12V Converter</a> connector with a
+voltmeter that has needle probes.
+<dl>
+<dt></dt>
+<dd>
+On the <a class="wikilink" href="SDS_Platform.html" title="SDS Platform">SDS
+Platform</a>, you'll need to <a class="wikilink" href="SDS_Platform__Board_Mounting_Plate_Removal.html" title="remove the board mounting plate">remove the board mounting
+plate</a>.
+</dd>
+</dl></li>
+<li>Verify the battery <a class="wikilink" href="State_of_Charge.html" title="State of Charge">State of Charge</a> via input/bus voltage:
+<dl>
+<dt></dt>
+<dd>
+Check voltage present between (+) pin 2 and (-) pin 3.
+</dd>
+<dd>
+This should be between 95V and 116.2V, and roughly indicates <a class="wikilink" href="State_of_Charge.html" title="State of Charge">State of
+Charge</a>.
+</dd>
+</dl></li>
+<li>Test whether the <a class="wikilink" href="Main_Bike_Board.html" title="MBB">MBB</a>
+is sending the enable signal:
+<dl>
+<dt></dt>
+<dd>
+Check voltage between (+) pin 1 and (-) pin 3.
+</dd>
+<dd>
+If this is <em>zero</em>, then the <a class="wikilink" href="DC-DC_12V_Converter.html" title="DC-DC 12V Converter">DC-DC 12V Converter</a> is
+<strong>faulty</strong> independent of the <a class="wikilink" href="Main_Bike_Board.html" title="MBB">MBB</a>.
+</dd>
+<dd>
+If this is <em>not zero</em>, then the <a class="wikilink" href="Main_Bike_Board.html" title="MBB">MBB</a> is enabling the <a class="wikilink" href="DC-DC_12V_Converter.html" title="DC-DC 12V Converter">DC-DC 12V Converter</a>,
+and is <strong>faulty</strong>.
+</dd>
+</dl></li>
+<li>Confirm output from the <a class="wikilink" href="DC-DC_12V_Converter.html" title="DC-DC 12V Converter">DC-DC 12V Converter</a>:
+<dl>
+<dt></dt>
+<dd>
+Check 12-14V present between (+) pin 4 and (-) pin 5.
+</dd>
+</dl></li>
+<li>Test whether the <a class="wikilink" href="DC-DC_12V_Converter.html" title="DC-DC 12V Converter">DC-DC 12V Converter</a> responds to the
+enable signal:
+<dl>
+<dt></dt>
+<dd>
+Connect pin 1 directly to pin 2 using a piece of cable.
+</dd>
+<dd>
+Connect power to (+) pin 2 and (-) pin 3.
+</dd>
+<dd>
+This should transmit high voltage to the enable input at pin 1, and
+should make the <a class="wikilink" href="DC-DC_12V_Converter.html" title="DC-DC 12V Converter">DC-DC 12V Converter</a> work if it is
+functional.
+</dd>
+</dl></li>
+</ol>
+<p>If the <a class="wikilink" href="DC-DC_12V_Converter.html" title="DC-DC 12V Converter">DC-DC 12V Converter</a> is faulty with the
+<a class="wikilink" href="Main_Bike_Board.html" title="MBB">MBB</a> okay, then the bike
+should run normally, but with a <a class="wikilink" href="Loss_of_12V_Power.html" title="Loss of 12V Power">Loss of 12V Power</a>.</p>
+</div>
+<div class="cats">Categories: <a href="Category--Symptom.html">Symptom</a></div>
+</main></body></html>

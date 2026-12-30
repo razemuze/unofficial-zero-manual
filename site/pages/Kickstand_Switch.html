@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kickstand Switch – Unofficial Zero Manual</title>
+<link rel="stylesheet" href="../style.css"></head><body>
+<header class="top"><a href="../index.html">⚡ Unofficial Zero Manual (offline)</a>
+<form action="../index.html" method="get" style="flex:1;display:flex"><input name="q" placeholder="Search all pages…"></form></header>
+<main><h1>Kickstand Switch<span class="badge general">All models / general</span></h1>
+<div class="meta">Archived copy · This page was last modified on 5 December 2019, at 01:24. · <a href="https://web.archive.org/web/20191211065117/https://zeromanual.com/wiki/Kickstand_Switch">Wayback source</a></div>
+<div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><p>The <a class="" href="Kickstand.html" title="Kickstand">Kickstand</a> has a safety cutout switch (really a sensor) to prevent motor operation while at rest.
+</p><p><br/>
+</p>
+<table border="0" cellpadding="0" cellspacing="0" style="background: transparent; margin-top:0.5em;border:1px #b32424 solid;padding:0.5em;background-color: #fee7e6"><tr><td nowrap="nowrap" valign="top"><span style="position: relative; top: -2px;"><img alt="Warning" height="18" src="../media/images/3/3c/Attention_Warning_Icon.png" title="Warning" width="18"/></span> <b> Warning:</b> </td><td style="padding-left:0.5em;" valign="top">
+<dl><dt>Kickstand Sensor Electrical Equipment Hazard</dt>
+<dd> The connector is three pronged and needs to be connected correctly or can damage the MBB irreparably.</dd>
+<dd> <b>Do not disconnect or reconnect</b> while the vehicle is keyed on or contactor is shut to be safe.</dd>
+<dd> <b>Do not short any wires together to bypass.</b>
+<dl><dd> This is a Hall effect sensor usually containing or using sensitive measurement IC's and therefore not a simple switch.</dd></dl></dd></dl>
+</td></tr></table>
+<p><br/>
+</p>
+<dl><dt>Part</dt>
+<dd> From observation, the <a class="external text" href="https://en.ad-asahidenso.co.jp/products/motorcycles/" rel="nofollow">Asahi Denso</a> CE122 proximity sensor appears to be the part match, also used on some Triumph and KTM motorcycle models.</dd>
+<dd> From the 2016 SR's sensor to its connector, the wires are Blue, Pinkish Red, and Black.
+<dl><dd> While the bike is keyed on and contactor is closed, Blue measures a stable 5V, Red measures ~2.7V and varies (need to scope this), and black appears to be a signal ground/input (needs verification when I'm not tired).</dd></dl></dd>
+<dd> Some KTM riders with the Asahi Denso CE122 sensor have reported success using commercial bypass kits.
+<ul><li> <a class="external text" href="http://electricmotorcycleforum.com/boards/index.php?topic=9276.msg81168#msg81168" rel="nofollow">Reportedly</a>, a <a class="external text" href="https://slavensracing.com/shop/sidestand-switch-bypass-removal-kit-ktm-690-950-990/" rel="nofollow">KTM sidestand switch bypass kit</a> can work on a Zero without issues.
+<dl><dd> <a class="external text" href="https://www.youtube.com/watch?v=tglAUxsl51M" rel="nofollow">Instructional video</a></dd></dl></li></ul>
+<dl><dd> One such user suggested these are merely a potted 2.2kOhm resistor between the Red and Black wires (link here).</dd>
+<dd> Zero motorcycles can be far more sensitive to faults on signalling pins so this should not be attempted unless you absolutely know what you are doing, and are willing to risk having to replace your MBB.</dd></dl></dd>
+<dd> talonreaper has had luck on a 2016 SR with a 2.7kOhm resistor between the red and black kickstand sensor's wires to get home from being stranded in an emergency.
+<dl><dd> This is still not advised.</dd>
+<dd> North or South pole magnetism activation? TODO</dd></dl></dd></dl>
+<dl><dt>Connector</dt>
+<dd> The connector appears to be a Sumimoto MT sealed series connector MT-3S-2, p/n 6180-3241.</dd>
+<dd> Ref. <a class="external text" href="https://www.corsa-technic.com/item.php?item_id=232&amp;category_id=126&amp;manufacturer_id=44" rel="nofollow">Corsa Technic reference page for 6180-3241</a></dd>
+<dd> This connector appears to be a very standard application for Japanese motorcycle interlock sensors for sidestands/kickstands.</dd></dl>
+<dl><dt>Troubleshooting</dt>
+<dd> Raise the kickstand for testing only with the rear wheel lifted off the ground via a <a class="" href="Unofficial_Service_Manual.html#Stand" title="Unofficial Service Manual">stand or lift</a>.</dd>
+<dd> The <a class="" href="Gen2__MBB_Console.html#Status" title="MBB Console">status</a> command in the MBB console can report its reading.</dd></dl>
+<dl><dt>Bypass</dt>
+<dd> <i>If there is a compelling justification worth risking warranty damage</i>, the sensor interlock preventing operating the powertrain may be bypassed.
+<dl><dd> The bypass should be performed via <a class="" href="Gen2__MBB_Console.html#Settings" title="MBB Console">MBB settings</a> configuration.</dd></dl></dd></dl>
+<table class="wikitable">
+<caption> MBB pins (per 2013 trace)
+</caption>
+<tr>
+<th>Pin #
+</th>
+<th>Wire Color
+</th>
+<th>Wire Gauge
+</th></tr>
+<tr>
+<td>10</td>
+<td>Yellow/Black</td>
+<td>20AWG
+</td></tr>
+<tr>
+<td>11</td>
+<td>Orange/Black</td>
+<td>20AWG
+</td></tr>
+<tr>
+<td>27</td>
+<td>Red</td>
+<td>20AWG
+</td></tr></table>
+<dl><dt>Removal</dt>
+<dd> See <a class="mw-redirect" href="Kickstand_Switch_Replacement.html" title="Kickstand Switch Removal">Kickstand Switch Removal</a></dd></dl>
+<dl><dt>Replacement</dt>
+<dd> See <a class="" href="Kickstand_Switch_Replacement.html" title="Kickstand Switch Replacement">Kickstand Switch Replacement</a></dd></dl>
+<!-- 
+NewPP limit report
+Cached time: 20191211065117
+Cache expiry: 86400
+Dynamic content: false
+CPU time usage: 0.074 seconds
+Real time usage: 0.078 seconds
+Preprocessor visited node count: 23/1000000
+Preprocessor generated node count: 164/1000000
+Post‐expand include size: 3158/2097152 bytes
+Template argument size: 1278/2097152 bytes
+Highest expansion depth: 5/40
+Expensive parser function count: 0/100
+-->
+<!-- 
+Transclusion expansion time report (%,ms,calls,template)
+100.00%    9.125      1 - -total
+100.00%    9.125      1 - Template:Kickstand_Switch_Hazard
+ 70.50%    6.433      1 - Template:Warning
+-->
+<!-- Saved in parser cache with key fastgm_mediawiki1465250065:pcache:idhash:774-0!*!0!*!*!5!* and timestamp 20191211065117 and revision id 5245
+ -->
+</div>
+<div class="cats">Categories: <a href="Category--Component.html">Component</a></div>
+</main></body></html>

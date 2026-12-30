@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kill Switch – Unofficial Zero Manual</title>
+<link rel="stylesheet" href="../style.css"></head><body>
+<header class="top"><a href="../index.html">⚡ Unofficial Zero Manual (offline)</a>
+<form action="../index.html" method="get" style="flex:1;display:flex"><input name="q" placeholder="Search all pages…"></form></header>
+<main><h1>Kill Switch<span class="badge general">All models / general</span></h1>
+<div class="meta">Archived copy · Recovered from wiki source captured 2021-07-24 · <a href="https://web.archive.org/web/20210724083032/https://zeromanual.com/edit/Kill_Switch">Wayback source</a></div>
+<div class="wt" id="mw-content-text"><p class="notice">A rendered copy of this page was never archived; it was rebuilt from the wiki source text captured from its edit page on 2021-07-24. Templates/infoboxes are omitted.</p><p>The kill switch (or engine cutoff/cutout switch) is a toggle switch
+on the right handlebar switch assembly prevents motor operation as a
+separate control from other interlocks.</p>
+<dl>
+<dt>Mounting</dt>
+<dd>
+On the right handlebar switch assembly.
+</dd>
+</dl>
+<dl>
+<dt>Operation</dt>
+<dd>
+Push up/forward to cutoff motor operation.
+</dd>
+<dd>
+Push down to enable motor operation.
+</dd>
+</dl>
+<dl>
+<dt>When to Cutoff Motor Operation</dt>
+</dl>
+<ul>
+<li>Whenever the bike should not be operating.
+<dl>
+<dt></dt>
+<dd>
+This is a redundant safety mechanism to prevent injury or damage.
+</dd>
+</dl></li>
+<li>If the vehicle is on its side after a crash or other incident.
+<dl>
+<dt></dt>
+<dd>
+This prevents spinning up the wheel.
+</dd>
+</dl></li>
+<li>Whenever someone unfamiliar with the motorcycle is sitting on it or
+nearby.
+<dl>
+<dt></dt>
+<dd>
+If they intentionally or unintentionally touch the throttle, this
+prevents their lack of familiarity from causing a surprise excursion.
+</dd>
+</dl></li>
+</ul>
+<dl>
+<dt>Troubleshooting</dt>
+<dd>
+The <a class="wikilink" href="Gen2__MBB_Console.html#Status" title="status">status</a> command in the MBB console can report its
+reading.
+</dd>
+<dd>
+While energized, a voltmeter will indicate 5V across the input leads if
+the switch is open, and 0V if shut.
+</dd>
+<dd>
+While de-energized (and confirmed), resistance across the switch will be
+high if open, and low if shut.
+</dd>
+</dl>
+<dl>
+<dt>Connections (<a class="wikilink" href="Gen2.html" title="Gen2">Gen2</a>)</dt>
+<dd>
+It is wired as a digital input to the <a class="wikilink" href="Main_Bike_Board.html" title="MBB">MBB</a>.
+</dd>
+<dd>
+SPST where the off position is an open circuit, for failsafe
+considerations.
+</dd>
+<dd>
+Red 20AWG - (assumed high/positive-5V) to MBB pin 23 (per 2013 trace)
+</dd>
+<dd>
+White 20AWG - (assumed low/0V) to MBB pin 24 (per 2013 trace)
+</dd>
+</dl>
+</div>
+<div class="cats">Categories: <a href="Category--Control.html">Control</a></div>
+</main></body></html>

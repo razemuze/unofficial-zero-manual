@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gen2/Isolation Faults – Unofficial Zero Manual</title>
+<link rel="stylesheet" href="../style.css"></head><body>
+<header class="top"><a href="../index.html">⚡ Unofficial Zero Manual (offline)</a>
+<form action="../index.html" method="get" style="flex:1;display:flex"><input name="q" placeholder="Search all pages…"></form></header>
+<main><h1>Gen2/Isolation Faults<span class="badge gen2">Gen 2 (2013–2022 S/DS/SR/DSR/FX/FXS)</span></h1>
+<div class="meta">Archived copy · This page was last modified on 31 March 2020, at 02:33. · <a href="https://web.archive.org/web/20260329225548/https://zeromanual.com/wiki/Gen2/Isolation_Faults">Wayback source</a></div>
+<div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><p><i>Isolation Fault</i> is jargon used on Zero Motorcycles systems to indicate a fault in some part of the system to isolate some HV electrical circuit from ground.
+</p>
+<dl><dd> It can also mean the more specific condition where an attempt to locate the fault failed, an attempt to isolate the cause to a component or sub-circuit.</dd></dl>
+<dl><dt>Indication</dt>
+<dd> <a class="mw-redirect" href="Battery_Management_System.html" title="BMS">BMS</a> isolation faults are indicated by a combination of codes 20, 28, and 29.</dd></dl>
+<dl><dt>Meaning</dt></dl>
+<ul><li> On some part of the power system connected to the BMS at that moment, there is insufficient isolation (insulation) from ground.</li>
+<li> This can include anything on the 116V power cabling "bus".</li>
+<li> This is usually not a short, but can mean an imbalance that could compromise the bike's performance or safety.</li>
+<li> If left unattended to, it could deteriorate to a serious problem; in-build protections should shut down the bike prior to damage but this itself would be unsafe happening while riding.</li>
+<li> If the BMS reports a specific voltage in the logs with the isolation code, it means that a specific cell (the combined parallel cells at a particular level in the 28-cell series) has poor isolation to ground, roughly computable as "3.7V ⨉ N = logged voltage".</li></ul>
+<dl><dt>Possible Aggravating Conditions</dt></dl>
+<ul><li> Damp weather</li>
+<li> Dust or mud ingress</li></ul>
+<dl><dt>Troubleshooting</dt></dl>
+<ol><li> Disconnect anything attached to the <a class="" href="Gen2__Accessory_Charging_Port.html" title="Gen2/Accessory Charging Port">Accessory Charging Port</a>.
+<ul><li> If the condition clears, check the attached equipment (chargers and cabling) for grounding isolation.</li></ul></li>
+<li> Key the bike off and on slowly, waiting after each transition to see whether the condition clears.
+<ul><li> If the error occurs without or before the contactor is shut, then the fault is within the battery and might be due to moisture or dust entering the front of the battery faceplate where the BMS is.</li>
+<li> If the error clears after opening the contactor, then the fault is likely downstream of the contactor, including the Accessory Charging Port signal pins, the Sevcon controller, Sevcon DC-DC 110V-&gt;12V converter, and the MBB and DC-DC connections.</li></ul></li>
+<li> Check for moisture on the Accessory Charging Port signal pins and attempt to dry them as necessary.</li>
+<li> After everything dries out and/or the isolation fault has disappeared apply dielectric grease to all connections that would be vulnerable to water ingres (under the seat, 12V connectors, etc)</li></ol>
+<dl><dt><a class="" href="Controller.html" title="Controller">Controller</a> Hypothesis</dt>
+<dd> <b>Reference:</b> <a class="external text" href="https://www.facebook.com/groups/zmcowners/permalink/1546883172047552/" rel="nofollow">via DoctorBass</a></dd>
+<dd> It might be the Sevcon Motor controller that is defective.</dd>
+<dd> The codes are related to BMS isolation fault - as an interpretation of a voltage present relative to the frame.
+<ul><li> A bad controller could have a single phase to the motor (M1, M2, M3 circuits) with a short to the heatsink.</li>
+<li> Apparently Sevcon and Zero are aware of this potential problem.</li>
+<li> The problem is apparently because the <a class="external text" href="https://www.kaptontape.com/" rel="nofollow">Kapton</a> tape they use between MOSFET transistors' heatsink and the aluminum heatsink might be punctured and create intermittent low resistance contact to the controller chassis.</li></ul></dd>
+<dd> Warranty replacements have been reported.</dd>
+<dt>Controller Isolation Diagnostic Procedure</dt>
+<dd> A dealer should be able to do this easily.</dd></dl>
+<ol><li> Key off the bike and wait 10 minutes for the system to fully discharge.</li>
+<li> Remove the seat.</li>
+<li> Uncover the top of the Sevcon controller.</li>
+<li> Verify all inputs and outputs of the Sevcon controller are de-energized (zero/low voltage).</li>
+<li> Disconnect the cables from the controller (M1, M2, and M3, the Ampseal 34-pin connector, and B+ and B- to be extra careful) and cover the leads for safety.</li>
+<li> Check for continuity between each phase (M1, M2, and M3 terminals) and the controller heatsink plate.
+<ul><li> If you get continuity (low resistance reading), then controller is defective.</li></ul></li></ol>
+<dl><dd> <a class="external text" href="https://www.facebook.com/groups/zmcowners/permalink/1546883172047552/?comment_id=1656729414396260" rel="nofollow">2018-05-03, Doctorbass confirms:</a></dd></dl>
+<blockquote>
+I got these same errors couple month ago.. problem was the SR controller bad isolation from the phase output to the aluminum plate of his body. Controller replaced and that solved the problem.. no more 20 28 and 29 error code from now. The code talk about BMS but in fact the voltage level the controller bad electrical isolation create make the BMS to think it's the battery but in my case it was not.</blockquote>
+<dl><dt>Isolation Diagnostics test</dt></dl>
+<ol><li> Access the <a class="mw-redirect" href="Gen2__MBB_Console.html" title="MBB Console">MBB Console</a> terminal</li>
+<li> Login via <code>login</code></li>
+<li> Execute the isolation test command with the <i>verbose</i> flag: <code>test isolation -v</code></li></ol>
+<!-- 
+NewPP limit report
+Cached time: 20260329225549
+Cache expiry: 0
+Dynamic content: true
+CPU time usage: 0.005 seconds
+Real time usage: 0.007 seconds
+Preprocessor visited node count: 1/1000000
+Preprocessor generated node count: 12/1000000
+Post‐expand include size: 0/2097152 bytes
+Template argument size: 0/2097152 bytes
+Highest expansion depth: 1/40
+Expensive parser function count: 0/100
+-->
+<!-- 
+Transclusion expansion time report (%,ms,calls,template)
+100.00%    0.000      1 - -total
+-->
+</div>
+<div class="cats">Categories: <a href="Category--Diagnostics.html">Diagnostics</a> · <a href="Category--Symptom.html">Symptom</a></div>
+</main></body></html>

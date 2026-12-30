@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BMS/Precharge – Unofficial Zero Manual</title>
+<link rel="stylesheet" href="../style.css"></head><body>
+<header class="top"><a href="../index.html">⚡ Unofficial Zero Manual (offline)</a>
+<form action="../index.html" method="get" style="flex:1;display:flex"><input name="q" placeholder="Search all pages…"></form></header>
+<main><h1>BMS/Precharge<span class="badge gen2">Gen 2 (2013–2022 S/DS/SR/DSR/FX/FXS)</span></h1>
+<div class="meta">Archived copy · This page was last modified on 30 March 2020, at 21:58. · <a href="https://web.archive.org/web/20260329225548/https://zeromanual.com/wiki/BMS/Precharge">Wayback source</a></div>
+<div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><p><a class="extiw wb" href="https://web.archive.org/web/2025/https://zeromanual.com/wiki/Pre-charge" title="Not archived locally – opens the Wayback Machine">Precharge</a> is a <a class="mw-redirect" href="Battery_Management_System.html" title="BMS">BMS</a> pre-ride startup function to charge the main power bus before closing the contactor.
+</p>
+<dl><dd> The BMS has a precharge circuit for ensuring that the <a class="" href="Main_Contactor.html" title="Main Contactor">contactors</a> can close without causing damaging current spikes to the <a class="" href="Gen2__Motor_Controller.html" title="Gen2/Motor Controller">controller</a> or other components.</dd>
+<dd> Precharge is necessary because of capacitors in the controller; connecting sets of capacitors electrically requires care to match voltages because of the rate at which capacitors will charge and discharge to each other to balance potentials.</dd>
+<dd> See <a class="" href="Precharge_Theory.html" title="Precharge Theory">Precharge Theory</a> for a detailed explanation.</dd></dl>
+<dl><dt>Operation</dt></dl>
+<ul><li> When the motorcycle is keyed on, precharge supplies a low amount of power (fused at 10A) to the controller-side main bus.</li>
+<li> Voltage should climb above 85V within 4-5 seconds of powering on.</li>
+<li> At this point, the BMS measures the voltage on both sides and decides to close the contactors.</li>
+<li> If this process fails, precharge will stop and then the voltage level will decay.
+<dl><dd> You will likely see error code 25 for a precharge error on the dash (when error codes are selected for display).</dd></dl></li></ul>
+<table border="0" cellpadding="0" cellspacing="0" style="background: transparent; margin-top:0.5em;border:1px #b32424 solid;padding:0.5em;background-color: #fee7e6"><tr><td nowrap="nowrap" valign="top"><span style="position: relative; top: -2px;"><img alt="Warning" height="36" src="../media/images/3/3c/Attention_Warning_Icon.png" title="Warning" width="36"/></span> <b> Warning:</b> </td><td style="padding-left:0.5em;" valign="top">The precharge circuit is not isolated from the <a class="" href="Gen2__Motor_Controller.html" title="Gen2/Motor Controller">controller</a> or <a class="" href="Gen2__Accessory_Charging_Port.html" title="Gen2/Accessory Charging Port">accessory charging port</a>, and can be damaged if a large transient current is induced from an outside source to a de-energized motorcycle.</td></tr></table>
+<dl><dt>Precharge Failure</dt>
+<dd> A recent (mid-2016) firmware update improves the robustness of the precharge logic especially when used with accessory charging systems that are permanently connected to the vehicle.
+<dl><dd> If while starting the bike, the sequence completes before the contactor closes, the green run light for the motorcycle will flash until the contactor does close.</dd></dl></dd>
+<dd> To address a failed precharge on startup:</dd></dl>
+<ol><li> Key the bike off if after several seconds, the contactor has not shut with an audible click and the green run light is still flashing.</li>
+<li> Wait 2 seconds (ensuring the dash indicator goes fully dark) and then key the bike on again.
+<dl><dd> This should allow precharge to get a boost from residual charge from the last precharge startup cycle.</dd></dl></li>
+<li> Repeat a few times if necessary. If the contactor never shuts, check the logs and any error codes.</li></ol>
+<!-- 
+NewPP limit report
+Cached time: 20260329225549
+Cache expiry: 0
+Dynamic content: true
+CPU time usage: 0.029 seconds
+Real time usage: 0.045 seconds
+Preprocessor visited node count: 21/1000000
+Preprocessor generated node count: 159/1000000
+Post‐expand include size: 1826/2097152 bytes
+Template argument size: 768/2097152 bytes
+Highest expansion depth: 5/40
+Expensive parser function count: 0/100
+-->
+<!-- 
+Transclusion expansion time report (%,ms,calls,template)
+100.00%    9.249      1 - Template:Warning
+100.00%    9.249      1 - -total
+-->
+</div>
+<div class="cats">Categories: <a href="Category--Function.html">Function</a></div>
+</main></body></html>

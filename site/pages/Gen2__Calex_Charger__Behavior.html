@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gen2/Calex Charger/Behavior – Unofficial Zero Manual</title>
+<link rel="stylesheet" href="../style.css"></head><body>
+<header class="top"><a href="../index.html">⚡ Unofficial Zero Manual (offline)</a>
+<form action="../index.html" method="get" style="flex:1;display:flex"><input name="q" placeholder="Search all pages…"></form></header>
+<main><h1>Gen2/Calex Charger/Behavior<span class="badge gen2">Gen 2 (2013–2022 S/DS/SR/DSR/FX/FXS)</span></h1>
+<div class="meta">Archived copy · This page was last modified on 12 January 2020, at 21:21. · <a href="https://web.archive.org/web/20241207114259/https://zeromanual.com/wiki/Gen2/Calex_Charger/Behavior">Wayback source</a></div>
+<div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><dl><dt>Calex Charger Behavior</dt></dl>
+<dl><dd> Per <a class="external text" href="http://electricmotorcycleforum.com/boards/index.php?topic=6330.msg48829#msg48829" rel="nofollow">CANBUS diagnostic reply</a>, the Calex charger operates as a CC/CV mode charger.
+<ul><li> Constant current (CC) mode is the default operational mode.
+<dl><dd> The charger attempts to deliver a target amount of current to the battery.</dd>
+<dd> This means that the charger's power input is proportional to the battery's voltage at that moment, which rises from low state to the high state of charge, so charging will be slower at low voltages (&lt; 20% SoC).</dd></dl></li>
+<li> Maximum allowed battery voltage: 116.4V <i>(Confirmed via charger self-report over CANBUS)</i>
+<dl><dd> When battery voltage reaches or exceeds this value, the charger enters a constant voltage (CV) mode.</dd>
+<dd> Since the rate of charge dynamically adds voltage to the pack, the taper eases off this addition so there's a stable charge equilibrium at the end.</dd>
+<dd> Tapering behavior is observed to reduce output current in increments of 1A and typically starts at 12A.</dd></dl></li>
+<li> Current taper cutoff: 10A <i>(Confirmed via charger self-report over CANBUS)</i>
+<dl><dd> The charger will cut to 0 output rather than taper below this value.</dd></dl></li>
+<li> Maximum allowed current: 65.535 A <i>(Confirmed via charger self-report over CANBUS)</i>
+<dl><dd> This is a meaningless binary value.</dd></dl></li></ul></dd></dl>
+<dl><dt>Overcharge Protection</dt>
+<dd> The charger is limited by the manufacturer to a range that matches Zero's battery safe range. </dd>
+<dd> The charger is connected to external AC sources and is therefore a vulnerable component while plugged in.
+<dl><dd> Per <a class="external text" href="http://electricmotorcycleforum.com/boards/index.php?topic=6707.msg54407#msg54407" rel="nofollow">Re: Change to Charging - Leaving Bike Plugged In</a></dd></dl>
+<ul><li> The charger is an isolated power supply with suppressors on the input.</li>
+<li> So, if a surge were big enough, the suppressors could fail short.</li>
+<li> Then the circuit breaker should fail after that.</li>
+<li> The BMS and the rest of the bike is completely isolated from the charger, so there's no current path to them.</li></ul>
+<dl><dd> This is why some people on this forum report their charger is dead, but the bike is fine, and there wasn't any fire. Most of the time Zero, replaces the onboard charger for them.</dd>
+<dt> Worst-case scenario</dt></dl>
+<ul><li> BMS unresponsive</li>
+<li> MBB unresponsive</li>
+<li> Contactor welded</li>
+<li> Charger outputs more than 117.6V</li></ul>
+<dl><dd> In the event of all these holding (extremely unlikely), there is some risk of a fire.</dd>
+<dd> This is probably why Zero asks you to check on the bike every 72 hours to make sure the bike is still responding and the BMS is still alive.</dd></dl></dd></dl>
+<!-- 
+NewPP limit report
+Cached time: 20241207094738
+Cache expiry: 86400
+Dynamic content: false
+CPU time usage: 0.005 seconds
+Real time usage: 0.005 seconds
+Preprocessor visited node count: 1/1000000
+Preprocessor generated node count: 12/1000000
+Post‐expand include size: 0/2097152 bytes
+Template argument size: 0/2097152 bytes
+Highest expansion depth: 1/40
+Expensive parser function count: 0/100
+-->
+<!-- 
+Transclusion expansion time report (%,ms,calls,template)
+100.00%    0.000      1 - -total
+-->
+<!-- Saved in parser cache with key fastgm_mediawiki1465250065:pcache:idhash:1312-0!*!*!*!*!*!* and timestamp 20241207094738 and revision id 5558
+ -->
+</div>
+<div class="cats">Categories: <a href="Category--Function.html">Function</a></div>
+</main></body></html>

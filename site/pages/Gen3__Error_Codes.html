@@ -1,0 +1,488 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gen3/Error Codes – Unofficial Zero Manual</title>
+<link rel="stylesheet" href="../style.css"></head><body>
+<header class="top"><a href="../index.html">⚡ Unofficial Zero Manual (offline)</a>
+<form action="../index.html" method="get" style="flex:1;display:flex"><input name="q" placeholder="Search all pages…"></form></header>
+<main><h1>Gen3/Error Codes<span class="badge gen3">Gen 3 (SR/F, SR/S, newer)</span></h1>
+<div class="meta">Archived copy · This page was last modified on 2 May 2020, at 00:00. · <a href="https://web.archive.org/web/20260329225548/https://zeromanual.com/wiki/Gen3/Error_Codes">Wayback source</a></div>
+<div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><p>The <a class="" href="FST_Platform__Instrument_Cluster.html" title="FST Platform/Instrument Cluster">dash</a> will show a message at the bottom of the screen labeled "WARNING" listing the error code and a basic message.
+</p>
+<dl><dd> The dash display can retrieve the list of current errors with messages using the menu selector, and it can then clear the errors.</dd>
+<dd> Check the <a class="" href="Official_Owners_Manual.html" title="Official Owners Manual">official manual</a> for what they mean; some are normal safety interlocks and others are about various systems.</dd>
+<dd> The following are paraphrased interpretations of those codes with (progressively) some basic troubleshooting leads to follow.</dd></dl>
+<p><br/>
+</p>
+<table class="wikitable mw-collapsible">
+<caption>Error Codes
+</caption>
+<tr>
+<th> Code
+</th>
+<th> Message
+</th>
+<th> CEL
+</th>
+<th> Description (official)
+</th>
+<th> Community Notes
+</th></tr>
+<tr id="0">
+<td><a href="#0">0</a></td>
+<td>N/A</td>
+<td>
+</td>
+<td>No error; should never be visible
+</td></tr>
+<tr id="1">
+<td><a href="#1">1</a></td>
+<td>High <a class="" href="Throttle.html" title="Throttle">Throttle</a></td>
+<td>
+</td>
+<td><a class="" href="Throttle.html" title="Throttle">Throttle</a> fault
+</td>
+<td>Likely throttle connection or potentiometer issue
+</td></tr>
+<tr id="2">
+<td><a href="#2">2</a></td>
+<td>Torque Fault</td>
+<td>ⓧ
+</td>
+<td>No valid torque input provided from the Bosch MSC.
+</td>
+<td>The Bosch MSC (stability control) system isn't sending a valid input.
+</td></tr>
+<tr id="3">
+<td><a href="#3">3</a></td>
+<td>Torque Fault</td>
+<td>ⓧ
+</td>
+<td>Torque fault
+</td>
+<td>Torque fault not due to the Bosch MSC?
+</td></tr>
+<tr id="4">
+<td><a href="#4">4</a></td>
+<td>Throttle Fault</td>
+<td>ⓧ
+</td>
+<td><a class="" href="Throttle.html" title="Throttle">Throttle</a> Fault
+</td>
+<td>The <a class="" href="Bitron_Throttle.html" title="Bitron Throttle">Bitron Throttle</a> isn't sending a valid input.
+</td></tr>
+<tr id="5">
+<td><a href="#5">5</a></td>
+<td>CAN Fault</td>
+<td>ⓧ
+</td>
+<td>Powertrain CAN Communication Fault
+</td>
+<td>CANbus messaging between the <a class="mw-redirect" href="Main_Bike_Board.html" title="MBB">MBB</a>, <a class="new" href="https://web.archive.org/web/2025/https://zeromanual.com/edit/FST_Platform/Motor_Controller?redlink=1" title="FST Platform/Motor Controller (page does not exist)">motor controller</a>, and maybe other components is faulty.
+</td></tr>
+<tr id="6">
+<td><a href="#6">6</a></td>
+<td>Mode Fault</td>
+<td>ⓧ
+</td>
+<td>Reinstall Ride Modes through Smartphone App.
+</td>
+<td>Something about how the ride modes are mapped into the <a class="mw-redirect" href="Main_Bike_Board.html" title="MBB">MBB</a> and [[FST Platform/Motor Controller|motor controller] is inconsistent or invalid.
+</td></tr>
+<tr id="7">
+<td><a href="#7">7</a></td>
+<td>Mode Fault</td>
+<td>ⓧ
+</td>
+<td>Reinstall Ride Modes through Smartphone App.
+</td>
+<td>Something about how the ride modes are mapped into the <a class="mw-redirect" href="Main_Bike_Board.html" title="MBB">MBB</a> and [[FST Platform/Motor Controller|motor controller] is inconsistent or invalid.
+</td></tr>
+<tr id="8">
+<td><a href="#8">8</a></td>
+<td>Controller Fault</td>
+<td>
+</td>
+<td><a class="new" href="https://web.archive.org/web/2025/https://zeromanual.com/edit/FST_Platform/Motor_Controller?redlink=1" title="FST Platform/Motor Controller (page does not exist)">Motor Controller</a> Warning.
+</td>
+<td>Something about [[FST Platform/Motor Controller|motor controller] operation is worth investigating but not necessarily urgent.
+</td></tr>
+<tr id="9">
+<td><a href="#9">9</a></td>
+<td>Controller Fault</td>
+<td>ⓧ
+</td>
+<td><a class="new" href="https://web.archive.org/web/2025/https://zeromanual.com/edit/FST_Platform/Motor_Controller?redlink=1" title="FST Platform/Motor Controller (page does not exist)">Motor Controller</a> Fault.
+</td>
+<td>Something about [[FST Platform/Motor Controller|motor controller] operation is seriously wrong.
+</td></tr>
+<tr id="10">
+<td><a href="#10">10</a></td>
+<td>Mode Fault</td>
+<td>
+</td>
+<td>Reinstall Ride Modes through Smartphone App.
+</td>
+<td>Something about how the ride modes are mapped into the <a class="mw-redirect" href="Main_Bike_Board.html" title="MBB">MBB</a> and [[FST Platform/Motor Controller|motor controller] is inconsistent or invalid (but not urgent).
+</td></tr>
+<tr id="11">
+<td><a href="#11">11</a></td>
+<td>N/A</td>
+<td>
+</td>
+<td>
+</td>
+<td>No error; should never be visible
+</td></tr>
+<tr id="12">
+<td><a href="#12">12</a></td>
+<td>Traction Control Fault</td>
+<td>
+</td>
+<td>Traction Control Fault
+</td>
+<td>Something about the traction control system is wrong.
+</td></tr>
+<tr id="13">
+<td><a href="#13">13</a></td>
+<td>Traction Control Fault</td>
+<td>
+</td>
+<td>Traction Control Fault, Communication error.
+</td>
+<td>Something about the traction control system messaging (CANbus?) is wrong.
+</td></tr>
+<tr id="14">
+<td><a href="#14">14</a></td>
+<td>N/A</td>
+<td>
+</td>
+<td>
+</td>
+<td>No error; should never be visible
+</td></tr>
+<tr id="15">
+<td><a href="#15">15</a></td>
+<td>Stability Control Fault</td>
+<td>
+</td>
+<td>Stability Control Fault
+</td>
+<td>Something about the Bosch MSC system is wrong.
+</td></tr>
+<tr id="16">
+<td><a href="#16">16</a></td>
+<td>Headlight Short Fault</td>
+<td>
+</td>
+<td>Headlight Connection Short.
+</td>
+<td>Implies the MBB has a headlamp operation sensor.
+</td></tr>
+<tr id="17">
+<td><a href="#17">17</a></td>
+<td>Headlight Bulb Out Fault</td>
+<td>
+</td>
+<td>Headlight Connection Open.
+</td>
+<td>Implies the MBB has a headlamp operation sensor.
+</td></tr>
+<tr id="18">
+<td><a href="#18">18</a></td>
+<td>Blinker Short Fault</td>
+<td>
+</td>
+<td>Blinker Connection Short.
+</td>
+<td>Implies the MBB has a blinker operation sensor.
+</td></tr>
+<tr id="19">
+<td><a href="#19">19</a></td>
+<td>Blinker Bulb Out Fault</td>
+<td>
+</td>
+<td>Blinker Connection Open.
+</td>
+<td>Implies the MBB has a blinker operation sensor.
+</td></tr>
+<tr id="20">
+<td><a href="#20">20</a></td>
+<td>Brake Short Fault</td>
+<td>
+</td>
+<td>Brake Connection Short.
+</td>
+<td>Implies the MBB has a brake light operation sensor.
+</td></tr>
+<tr id="21">
+<td><a href="#21">21</a></td>
+<td>Brake Bulb Out Fault</td>
+<td>
+</td>
+<td>Brake Connection Open.
+</td>
+<td>Implies the MBB has a brake light operation sensor.
+</td></tr>
+<tr id="22">
+<td> <a href="#22">22</a> </td>
+<td>12V Battery Heater Short Fault </td>
+<td>
+</td>
+<td>12V Battery Heater Connection Short.
+</td>
+<td>
+</td></tr>
+<tr id="23">
+<td> <a href="#23">23</a> </td>
+<td>12V Battery Heater Disconnect Fault </td>
+<td>
+</td>
+<td>12V Battery Heater Connection Open.
+</td>
+<td>
+</td></tr>
+<tr id="24">
+<td> <a href="#24">24</a> </td>
+<td>12V Battery Reversed </td>
+<td>
+</td>
+<td>12V battery installed in reverse.
+</td>
+<td>
+</td></tr>
+<tr id="25">
+<td> <a href="#25">25</a> </td>
+<td>12V Battery Low </td>
+<td>
+</td>
+<td>12V battery low.
+</td>
+<td>
+</td></tr>
+<tr id="26">
+<td> <a href="#26">26</a> </td>
+<td>DC-DC Low </td>
+<td>
+</td>
+<td>DC-DC converter voltage low.
+</td>
+<td>
+</td></tr>
+<tr id="27">
+<td> <a href="#27">27</a> </td>
+<td>12V Low Voltage Fault </td>
+<td>
+</td>
+<td>12V system fault.
+</td>
+<td>
+</td></tr>
+<tr id="28">
+<td> <a href="#28">28</a> </td>
+<td>12V Low Voltage Fault </td>
+<td>
+</td>
+<td>12V system fault.
+</td>
+<td>
+</td></tr>
+<tr id="29">
+<td> <a href="#29">29</a> </td>
+<td>HVIL Open Fault </td>
+<td>
+</td>
+<td>Loose connection detected in power pack harness.
+</td>
+<td>
+</td></tr>
+<tr id="30">
+<td> <a href="#30">30</a> </td>
+<td>Self test Fail </td>
+<td>
+</td>
+<td>Disconnect charger. Key Off for 2 minutes and then try again.
+</td>
+<td>
+</td></tr>
+<tr id="31">
+<td> <a href="#31">31</a> </td>
+<td>Battery Module Ineligible </td>
+<td>
+</td>
+<td>Disconnect charger. Key Off for 2 minutes and then try again.
+</td>
+<td>
+</td></tr>
+<tr id="32">
+<td> <a href="#32">32</a> </td>
+<td>Contactor Open </td>
+<td>
+</td>
+<td>Disconnect charger. Key Off for 2 minutes and then try again.
+</td>
+<td>
+</td></tr>
+<tr id="33">
+<td> <a href="#33">33</a> </td>
+<td>Battery Module Awaiting Connection </td>
+<td>
+</td>
+<td>Disconnect charger. Key Off for 2 minutes and then try again.
+</td>
+<td>
+</td></tr>
+<tr id="34">
+<td> <a href="#34">34</a> </td>
+<td>Battery Module Connection Retries Fault </td>
+<td>
+</td>
+<td>Disconnect charger. Key Off for 2 minutes and then try again.
+</td>
+<td>
+</td></tr>
+<tr id="35">
+<td> <a href="#35">35</a> </td>
+<td>Pilot Signal Invalid Fault </td>
+<td>
+</td>
+<td>Charging station error. Disconnect Charging Pistol, wait for 2 minutes then retry.
+</td>
+<td>
+</td></tr>
+<tr id="36">
+<td> <a href="#36">36</a> </td>
+<td>Region Invalid Fault </td>
+<td>
+</td>
+<td>Charger region uninitialized.
+</td>
+<td>
+</td></tr>
+<tr id="37">
+<td> <a href="#37">37</a> </td>
+<td>Charger Not Connected </td>
+<td>
+</td>
+<td>CAN Communication Fault.
+</td>
+<td>
+</td></tr>
+<tr id="38">
+<td> <a href="#38">38</a> </td>
+<td>Charger Fault </td>
+<td>
+</td>
+<td>Disconnect Charging Pistol, wait for 2 minutes then retry.
+</td>
+<td>
+</td></tr>
+<tr id="39">
+<td> <a href="#39">39</a> </td>
+<td>Immobilizer Disconnected </td>
+<td>
+</td>
+<td>CAN Communication Fault.
+</td>
+<td>
+</td></tr>
+<tr id="40">
+<td> <a href="#40">40</a> </td>
+<td>Immobilizer Error </td>
+<td>
+</td>
+<td>Try Reprogramming Keys.
+</td>
+<td>
+</td></tr>
+<tr id="42">
+<td> <a href="#42">42</a> </td>
+<td>Heated Grip Fault </td>
+<td>
+</td>
+<td>Heated Grip Fault.
+</td>
+<td>
+</td></tr>
+<tr id="43">
+<td> <a href="#43">43</a> </td>
+<td>Isolation Fault </td>
+<td>
+</td>
+<td>Refer to dealer.
+</td>
+<td>
+</td></tr>
+<tr id="49">
+<td> <a href="#49">49</a> </td>
+<td>Battery Module Incompatible </td>
+<td>
+</td>
+<td>Battery installed is not compatible with this motorcycle.
+</td>
+<td>
+</td></tr>
+<tr id="50">
+<td> <a href="#50">50</a> </td>
+<td>Battery Module Features Not Supported </td>
+<td>
+</td>
+<td>Module installed is either newer or older than this motorcycle. Some features may not be available.
+</td>
+<td>
+</td></tr>
+<tr id="51">
+<td> <a href="#51">51</a> </td>
+<td>Battery Pack Voltage Too High </td>
+<td>
+</td>
+<td>Charging paused.
+</td>
+<td>
+</td></tr>
+<tr id="52">
+<td> <a href="#52">52</a> </td>
+<td>Battery pack Voltage Too Low </td>
+<td>
+</td>
+<td>Refer to dealer.
+</td>
+<td>
+</td></tr>
+<tr id="54">
+<td> <a href="#54">54</a> </td>
+<td>Battery Cell Anomaly </td>
+<td>
+</td>
+<td>Please charge motorcycle.
+</td>
+<td>
+</td></tr>
+<tr>
+<td> 58 - 99 </td>
+<td>Motorcycle Fault </td>
+<td>
+</td>
+<td>Refer to dealer.
+<dl><dd> The motorcycle's diagnostic system detected an error code that has caused the motorcycle to enter into a state of permanent torque reduction. The Check Engine Light (CEL) on the dash will also illuminate when any of these errors is detected.</dd></dl>
+</td></tr></table>
+<!-- 
+NewPP limit report
+Cached time: 20260329225548
+Cache expiry: 0
+Dynamic content: true
+CPU time usage: 0.009 seconds
+Real time usage: 0.010 seconds
+Preprocessor visited node count: 1/1000000
+Preprocessor generated node count: 12/1000000
+Post‐expand include size: 0/2097152 bytes
+Template argument size: 0/2097152 bytes
+Highest expansion depth: 1/40
+Expensive parser function count: 0/100
+-->
+<!-- 
+Transclusion expansion time report (%,ms,calls,template)
+100.00%    0.000      1 - -total
+-->
+</div>
+<div class="cats">Categories: <a href="Category--Quick_Reference.html">Quick Reference</a> · <a href="Category--Diagnostics.html">Diagnostics</a> · <a href="Category--Indication.html">Indication</a></div>
+</main></body></html>

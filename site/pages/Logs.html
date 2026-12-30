@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Logs – Unofficial Zero Manual</title>
+<link rel="stylesheet" href="../style.css"></head><body>
+<header class="top"><a href="../index.html">⚡ Unofficial Zero Manual (offline)</a>
+<form action="../index.html" method="get" style="flex:1;display:flex"><input name="q" placeholder="Search all pages…"></form></header>
+<main><h1>Logs<span class="badge general">All models / general</span></h1>
+<div class="meta">Archived copy · This page was last modified on 3 January 2020, at 21:12. · <a href="https://web.archive.org/web/20210411160326/https://zeromanual.com/wiki/Logs">Wayback source</a></div>
+<div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><p>The <a class="mw-redirect" href="Main_Bike_Board.html" title="MBB">MBB</a> has an event log which an owner can access.
+</p>
+<dl><dd> The <a class="mw-redirect" href="Battery_Management_System.html" title="BMS">BMS</a> on each installed battery also has an event log that can be emitted, but takes longer to access.</dd>
+<dd> The logs are encoded in a custom <i>binary</i> format with a <i>header</i> and a number of <i>event</i> entries.</dd>
+<dd> Messages are often embedded within the file in addition to numeric measurements referred to as <i>conditions</i>.</dd>
+<dd> Reading the logs involves using a <i>parser</i>.
+<dl><dd> Zero provides log parsing as a service to dealers and owners when you send them logs, but the community has developed parsers for roadside assistance or help when Zero is not cooperative.</dd></dl></dd></dl>
+<dl><dt>Access</dt></dl>
+<ul><li> See the <a class="" href="Official_Mobile_Application.html" title="Official Mobile Application">Official Mobile Application</a> for instructions on how to do this normally.</li>
+<li> See <a class="mw-redirect" href="Gen2__MBB_Console.html" title="MBB Console">MBB Console</a> for direct interactive access.</li></ul>
+<dl><dt>Mobile</dt></dl>
+<ul><li> On Android, logs which have been produced by the Zero Motorcycles application can be found in <b>Android/data/com.ZeroMotorcycles/files/</b> and are named with the <a class="" href="VIN_Guide.html" title="VIN Guide">VIN</a>, the source (MBB or BMS), the timestamp, and end in <b>.bin</b>, whether or not they actually emailed correctly.</li></ul>
+<dl><dt>Format</dt>
+<dd> The logs are encoded in a custom <i>binary</i> format with a <i>header</i> and a number of <i>event</i> entries.</dd>
+<dd> Messages are often embedded within the file in addition to numeric measurements referred to as <i>conditions</i>.</dd>
+<dd> The format has been reverse engineered into a relatively well-documented format here: <a class="external free" href="https://github.com/zero-motorcycle-community/zero-log-parser/blob/master/log_structure.md" rel="nofollow">https://github.com/zero-motorcycle-community/zero-log-parser/blob/master/log_structure.md</a></dd></dl>
+<dl><dt>Interpretation</dt></dl>
+<ul><li> The files can be interpreted via the code at <a class="external free" href="https://github.com/zero-motorcycle-community" rel="nofollow">https://github.com/zero-motorcycle-community</a> or the web interface at <a class="external free" href="http://home.hasslers.net/zerologparser/" rel="nofollow">http://home.hasslers.net/zerologparser/</a></li></ul>
+<!-- 
+NewPP limit report
+Cached time: 20210410215055
+Cache expiry: 86400
+Dynamic content: false
+CPU time usage: 0.017 seconds
+Real time usage: 0.018 seconds
+Preprocessor visited node count: 1/1000000
+Preprocessor generated node count: 4/1000000
+Post‐expand include size: 0/2097152 bytes
+Template argument size: 0/2097152 bytes
+Highest expansion depth: 1/40
+Expensive parser function count: 0/100
+-->
+<!-- 
+Transclusion expansion time report (%,ms,calls,template)
+100.00%    0.000      1 - -total
+-->
+<!-- Saved in parser cache with key fastgm_mediawiki1465250065:pcache:idhash:1159-0!*!0!*!*!*!* and timestamp 20210410215055 and revision id 5470
+ -->
+</div>
+<div class="cats">Categories: <a href="Category--Diagnostics.html">Diagnostics</a></div>
+</main></body></html>

@@ -1,0 +1,1016 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gen2/MBB Console – Unofficial Zero Manual</title>
+<link rel="stylesheet" href="../style.css"></head><body>
+<header class="top"><a href="../index.html">⚡ Unofficial Zero Manual (offline)</a>
+<form action="../index.html" method="get" style="flex:1;display:flex"><input name="q" placeholder="Search all pages…"></form></header>
+<main><h1>Gen2/MBB Console<span class="badge gen2">Gen 2 (2013–2022 S/DS/SR/DSR/FX/FXS)</span></h1>
+<div class="meta">Archived copy · This page was last modified on 23 May 2021, at 10:44. · <a href="https://web.archive.org/web/20250610054442/https://zeromanual.com/wiki/Gen2/MBB_Console">Wayback source</a></div>
+<div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><p>A serial console via the <a class="" href="OBD-II_Port.html" title="OBD-II Port">OBD-II Port</a> accesses the <a class="mw-redirect" href="Main_Bike_Board.html" title="MBB">MBB</a> for diagnostics.
+</p>
+<dl><dt>Features</dt>
+<dd> Logs</dd>
+<dd> Subsystem diagnostics</dd>
+<dd> Settings</dd></dl>
+<div class="toc" id="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1 tocsection-1"><a href="#Connecting"><span class="tocnumber">1</span> <span class="toctext">Connecting</span></a>
+<ul>
+<li class="toclevel-2 tocsection-2"><a href="#Bluetooth_Relay"><span class="tocnumber">1.1</span> <span class="toctext">Bluetooth Relay</span></a></li>
+<li class="toclevel-2 tocsection-3"><a href="#OBD_cables_for_Zero"><span class="tocnumber">1.2</span> <span class="toctext">OBD cables for Zero</span></a></li>
+<li class="toclevel-2 tocsection-4"><a href="#Cable_Connection"><span class="tocnumber">1.3</span> <span class="toctext">Cable Connection</span></a></li>
+<li class="toclevel-2 tocsection-5"><a href="#Serial_Terminal_Software"><span class="tocnumber">1.4</span> <span class="toctext">Serial Terminal Software</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1 tocsection-6"><a href="#Commands"><span class="tocnumber">2</span> <span class="toctext">Commands</span></a>
+<ul>
+<li class="toclevel-2 tocsection-7"><a href="#Version_Information"><span class="tocnumber">2.1</span> <span class="toctext">Version Information</span></a></li>
+<li class="toclevel-2 tocsection-8"><a href="#Status"><span class="tocnumber">2.2</span> <span class="toctext">Status</span></a></li>
+<li class="toclevel-2 tocsection-9"><a href="#Statistics"><span class="tocnumber">2.3</span> <span class="toctext">Statistics</span></a></li>
+<li class="toclevel-2 tocsection-10"><a href="#Run_Time"><span class="tocnumber">2.4</span> <span class="toctext">Run Time</span></a></li>
+<li class="toclevel-2 tocsection-11"><a href="#Settings"><span class="tocnumber">2.5</span> <span class="toctext">Settings</span></a></li>
+<li class="toclevel-2 tocsection-12"><a href="#BMS_Data"><span class="tocnumber">2.6</span> <span class="toctext">BMS Data</span></a></li>
+<li class="toclevel-2 tocsection-13"><a href="#Bluetooth_Data"><span class="tocnumber">2.7</span> <span class="toctext">Bluetooth Data</span></a></li>
+<li class="toclevel-2 tocsection-14"><a href="#Sevcon_Data"><span class="tocnumber">2.8</span> <span class="toctext">Sevcon Data</span></a></li>
+<li class="toclevel-2 tocsection-15"><a href="#Charger_Data"><span class="tocnumber">2.9</span> <span class="toctext">Charger Data</span></a></li>
+<li class="toclevel-2 tocsection-16"><a href="#Inputs"><span class="tocnumber">2.10</span> <span class="toctext">Inputs</span></a></li>
+<li class="toclevel-2 tocsection-17"><a href="#Outputs"><span class="tocnumber">2.11</span> <span class="toctext">Outputs</span></a></li>
+<li class="toclevel-2 tocsection-18"><a href="#Dash"><span class="tocnumber">2.12</span> <span class="toctext">Dash</span></a></li>
+<li class="toclevel-2 tocsection-19"><a href="#Event_Log"><span class="tocnumber">2.13</span> <span class="toctext">Event Log</span></a></li>
+<li class="toclevel-2 tocsection-20"><a href="#Error_Log"><span class="tocnumber">2.14</span> <span class="toctext">Error Log</span></a></li>
+<li class="toclevel-2 tocsection-21"><a href="#Diagnostic_Tests"><span class="tocnumber">2.15</span> <span class="toctext">Diagnostic Tests</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1 tocsection-22"><a href="#References"><span class="tocnumber">3</span> <span class="toctext">References</span></a></li>
+</ul>
+</div>
+<h1><span class="mw-headline" id="Connecting">Connecting</span></h1>
+<dl><dt>MBB Console</dt>
+<dd> Zero motorcycles communicate with TTL level serial out of vendor-discretion-reserved <a class="external text wb" href="https://web.archive.org/web/2025/https://zeromanual.com/wiki/On-board_diagnostics#OBD-II_diagnostic_connector" rel="nofollow" title="Not archived locally – opens the Wayback Machine">ODB-II connector pinout</a>.</dd>
+<dd> Connecting to this port with a PC will allow common <a href="#Serial_Terminal_Software">terminal software</a> to communicate with the bike. </dd>
+<dd> Logs obtained this way are fully decoded; they're just text to capture to a file.</dd>
+<dd> Modifications to the software configuration can be made through this connection after "logging in".</dd></dl>
+<h2><span class="mw-headline" id="Bluetooth_Relay">Bluetooth Relay</span></h2>
+<p>Mobile devices generally require a bluetooth relay for the serial protocol, lacking programmable hardware ports. PCs with a Bluetooth antenna can use a relay for convenience.
+</p>
+<dl><dt><a class="" href="DigiNow.html" title="DigiNow">DigiNow</a> <a class="external text" href="http://diginow.it/zero-motorcycle-OBDII-Dongle.php" rel="nofollow">Bluetooth Data Dongle</a></dt>
+<dd> This relays the serial terminal via the <a class="external text wb" href="https://web.archive.org/web/2025/https://zeromanual.com/wiki/List_of_Bluetooth_profiles#Serial_Port_Profile_.28SPP.29" rel="nofollow" title="Not archived locally – opens the Wayback Machine">Bluetooth Serial Port Profile</a>.</dd>
+<dd> It plugs into the OBD-II and exposes the serial terminal on pins 8 and 9 over Bluetooth.</dd>
+<dd> This only works for model years 2012-2016, since it relies on a 3.3V power supply from pin 12, which seems to be unwired on 2017 model year bikes onward.</dd>
+<dd> <b>NOTE:</b> Do not use an extension cable for this dongle, as it powers its antenna from a small MBB circuit which a cable attenuates too much.</dd></dl>
+<dl><dt>DIY <a class="external text" href="https://crashcash.github.io/obd-II_dongle/index.html" rel="nofollow">Installing a Bluetooth OBD-II dongle on a Zero Motorcycle</a></dt>
+<dd>
+<dl><dt>Requirements</dt></dl>
+<ul><li> <a class="external text" href="https://www.elmelectronics.com/ic/elm327/" rel="nofollow">ELM327</a></li>
+<li> <a class="external text" href="https://www.sae.org/standards/content/j1962_201207/" rel="nofollow">J1962</a></li>
+<li> <a class="extiw wb" href="https://web.archive.org/web/2025/https://zeromanual.com/wiki/On-board_diagnostics#OBD-II_diagnostic_connector" title="Not archived locally – opens the Wayback Machine">OBD-II Diagnostic Connector</a></li></ul></dd></dl>
+<h2><span class="mw-headline" id="OBD_cables_for_Zero">OBD cables for Zero</span></h2>
+<dl><dt><a class="external text" href="https://shop.ecmcables.com/index.php?route=product/search&amp;tag=Zero" rel="nofollow">ECM Cables' OBD products for Zero</a></dt></dl>
+<ul><li> <a class="external text" href="https://shop.ecmcables.com/Diagnostics-USB-Cable-for-ZERO-Motorcycles" rel="nofollow">OBDLINK MBB Spy/Diagnostics USB Cable for ZERO Motorcycles</a></li></ul>
+<h2><span class="mw-headline" id="Cable_Connection">Cable Connection</span></h2>
+<p>You can build a DIY cable to connect a PC using a USB to TTL serial cable and a ODB-II connector.
+</p><p>See <a class="" href="How_to_build_a_cable_to_access_the_MBB.html" title="How to build a cable to access the MBB">How to build a cable to access the MBB</a>
+</p>
+<h2><span class="mw-headline" id="Serial_Terminal_Software">Serial Terminal Software</span></h2>
+<dl><dt>Baud Rate
+<ul><li> <a class="" href="Gen1.html" title="Gen1">Gen1</a> (pre-2013): 9600 (<a class="external text" href="http://electricmotorcycleforum.com/boards/index.php?topic=8386.msg71180#msg71180" rel="nofollow">2011 Zero DS reported 9600N1</a>)</li>
+<li> <a class="" href="Gen2.html" title="Gen2">Gen2</a>: 38400</li>
+<li> <a class="" href="Gen3.html" title="Gen3">Gen3</a> (SRF): 115200</li></ul></dt></dl>
+<dl><dt>Serial Configuration</dt>
+<dd> <a class="extiw wb" href="https://web.archive.org/web/2025/https://zeromanual.com/wiki/8-N-1" title="Not archived locally – opens the Wayback Machine">8-N-1</a></dd>
+<dd> <a class="extiw wb" href="https://web.archive.org/web/2025/https://zeromanual.com/wiki/Newline" title="Not archived locally – opens the Wayback Machine">Newline</a> is CR-LF, the DOS/Windows convention.</dd></dl>
+<table class="wikitable">
+<tr>
+<th>Platform
+</th>
+<th>Software
+</th>
+<th>Setup
+</th></tr>
+<tr>
+<td>Android
+</td>
+<td><a class="external text" href="https://play.google.com/store/apps/details?id=es.pymasde.blueterm&amp;hl=en" rel="nofollow">BlueTerm</a> app
+</td>
+<td> <b>Settings:</b> Under <b>Preferences</b>, set <b>Outgoing End Of Line</b> to <b>Replace By CRLF</b>.
+<dl><dd> Prompted with a CR or two, the <code>Zero MBB&gt;</code> prompt appears.</dd></dl>
+</td></tr>
+<tr>
+<td>iOS
+</td>
+<td>
+</td>
+<td>iOS only supports Bluetooth Low Energy (BLE) which does not support the serial port profile.
+</td></tr>
+<tr>
+<td>Windows
+</td>
+<td><a class="external text" href="http://www.putty.org/" rel="nofollow">PuTTY</a>
+</td></tr>
+<tr>
+<td>Linux
+</td>
+<td rowspan="2"><a class="extiw wb" href="https://web.archive.org/web/2025/https://zeromanual.com/wiki/Minicom" title="Not archived locally – opens the Wayback Machine">Minicom</a>
+</td></tr>
+<tr>
+<td rowspan="2">Mac
+</td></tr>
+<tr>
+<td><a class="external text" href="http://freeware.the-meiers.org/" rel="nofollow">CoolTerm</a> (freeware, unsigned)
+<dl><dd> <a class="external text" href="https://www.decisivetactics.com/products/serial/" rel="nofollow">Decisive Tactics' Serial</a> ($30)</dd></dl>
+</td>
+<td>Per <a class="external text" href="http://electricmotorcycleforum.com/boards/index.php?topic=8165" rel="nofollow">this thread</a>, CoolTerm has driver and usability issues; Serial is more robust despite the price.
+</td></tr></table>
+<h1><span class="mw-headline" id="Commands">Commands</span></h1>
+<pre>ZERO MBB&gt; help
+*************************************************************
+*                        Main Menu                          *
+*************************************************************
+
+  help            - Display this Help screen
+  login           - Show login level, or login with password
+  logout          - Log out of MBB
+  <a href="#Version_Information">version</a>         - Display board and firmware revision
+  <a href="#Status">status</a>          - Show the status of the Main Bike Board
+  <a href="#Statistics">stats</a>           - Display All statistics
+  <a href="#Run_Time">runtime</a>         - Show Total Run Time
+  <a href="#Settings">set</a>             - Show all settings, or edit a specific setting
+  <a href="#BMS_Data">bms</a>             - Display BMS data
+  <a href="#Bluetooth_Data">bluetooth</a>       - Display/modify Bluetooth connection
+  <a href="#Sevcon_Data">sevcon</a>          - Display Sevcon Motor Controller Data
+  <a href="#Charger_Data">chargers</a>        - Show info for all charger ports
+  <a href="#Inputs">inputs</a>          - Show all inputs
+  <a href="#Outputs">outputs</a>         - Show all outputs
+  <a href="#Dash">dash</a>            - Show all dash info
+  <a href="#Event_Log">eventlogdump</a>    - Display the contents of the event log 
+  <a href="#Error_Log">errorlogdump</a>    - Display the contents of the error log 
+  <a href="#Dump_All">dumpall</a>         - Dump all data (stats, inputs, settings, and logs
+</pre>
+<p>Commands that do not appear in the above:
+</p>
+<pre>  test isolation
+</pre>
+<dl><dt>Useful commands</dt>
+<dd> <code>dumplogs</code> yields about 1MB of logs across all systems and shows current settings.
+<ul><li> <b>NOTE:</b> Set your terminal to capture to file when using this; it could take a few minutes.</li></ul></dd></dl>
+<div class="mw-collapsible mw-collapsed">
+<dl><dt>Full Output</dt></dl>
+<pre>*************************************************************
+*                        Main Menu                          *
+*************************************************************
+
+  help            - Display this Help screen
+  login           - Show login level, or login with password
+  logout          - Log out of MBB
+  <a href="#Version_Information">version</a>         - Display board and firmware revision
+  <a href="#Status">status</a>          - Show the status of the Main Bike Board
+  <a href="#Statistics">stats</a>           - Display All statistics
+  <a href="#Run_Time">runtime</a>         - Show Total Run Time
+  statsrst        - Reset All statistics
+  <a href="#Settings">set</a>             - Show all settings, or edit a specific setting
+  settingsrst     - Reset all settings to defaults
+  <a href="#BMS_Data">bms</a>             - Display BMS data
+  <a href="#Bluetooth_Data">bluetooth</a>       - Display/modify Bluetooth connection
+  <a href="#Sevcon_Data">sevcon</a>          - Display Sevcon Motor Controller Data
+  sevcon faults   - Display all Sevcon Faults
+  sevcon preop    - Toggles Preop Mode
+  <a href="#Charger_Data">chargers</a>        - Show info for all charger ports
+  charger         - Set parameters for all charger ports
+  <a href="#Inputs">inputs</a>          - Show all inputs
+  <a href="#Outputs">outputs</a>         - Show all outputs
+  <a href="#Dash">dash</a>            - Show all dash info
+  <a href="#Event_Log">eventlogdump</a>    - Display the contents of the event log 
+  <a href="#Event_Log">eventlogclear</a>   - Clears the Event log  Destroys all existing log entries.
+  <a href="#Event_Log">eventlogadd</a>     - Adds an arbitrary string to the Event Log
+  <a href="#Error_Log">errorlogdump</a>    - Display the contents of the error log 
+  <a href="#Error_Log">errorlogclear</a>   - Clears the Event log  Destroys all existing log entries.
+  <a href="#Error_Log">errorlogadd</a>     - Adds an arbitrary string to the Error Log
+  eeprom          - Show EEPROM usage
+  eeprom dump x y - Dump &lt;y&gt; bytes of EEPROM starting at addr &lt;x&gt;
+  eeprom set x y  - Set a byte in Eeprom at address x to y
+  format eeprom   - Reset All To Factory Defaults (Reformat EEPROM)
+  erase eeprom    - Erase entire EEPROM
+  reset           - Reset CPU with SW reset
+  exit_to_bl      - Exit main app and start bootloader
+  timing          - Display system timing
+  can             - Display CANbus information
+  wdt reset       - Force Watchdog Timeout
+  test            - Run Specific Test, or show test options menu
+  <a href="#Dump_All">dumpall</a>         - Dump all data (stats, inputs, settings, and logs
+</pre>
+</div>
+<h2><span class="mw-headline" id="Version_Information">Version Information</span></h2>
+<p>Check the <code>Rev</code> numbers against the <a class="" href="Firmware_Versions.html" title="Firmware Versions">known firmware versions</a> to see if you're out of date (or possibly have newer firmware!).
+</p>
+<dl><dt>Command</dt></dl>
+<pre>ZERO MBB&gt; version
+</pre>
+<dl><dt>Output (2014 SR)</dt></dl>
+<pre>*************************************************************
+*                                                           *
+*                  Zero Motorcycles MBB                     *
+*                                                           *
+*                 Board Name : MBB PCB ASSY 14MY IMPL       *
+*                   Board PN : 41-06288                     *
+*                  <a class="" href="Firmware_Versions.html" title="Firmware Versions">Board Rev</a> : 01                           *
+*              Firmware Name : FIRMWARE MBB 14MY IMPL       *
+*                Firmware PN : 75-06504                     *
+*               <a class="" href="Firmware_Versions.html" title="Firmware Versions">Firmware Rev</a> : 49                           *
+*                      Built : Apr 12 2016 13:45:59         *
+*************************************************************
+</pre>
+<h2><span class="mw-headline" id="Status">Status</span></h2>
+<dl><dt>Command</dt></dl>
+<pre>ZERO MBB&gt; status
+</pre>
+<dl><dt>Output (2014SR)</dt></dl>
+<pre>*************************************************************
+*                        Bike Status                        *
+*************************************************************
+
+***  Bike
+   - Mode                   : Charging
+   - OB Charger 0 Attached : Yes
+   - OB Charger 1 Attached : No
+   - OB Charger 2 Attached : No
+   - Ext Charger 0 Attached  : No
+   - Ext Charger 1 Attached  : No
+
+
+***  Motor Controller
+   - On                     :  No
+   - CAN connected          :  No
+   - CAN Operational        :  No
+   - In Operational Mode    : Yes
+   - <a class="" href="Drive_Modes.html" title="Drive Modes">Drive Mode</a>             : Custom
+   - <a class="" href="Motor.html" title="Motor">Motor</a> Temp             :  27C - Normal
+   - <a class="" href="Controller.html" title="Controller">Controller</a> Temp        :  15C - Normal
+   - Enabled                :  No
+     - <a class="" href="Kill_Switch.html" title="Kill Switch">Kill Switch</a>
+     - <a class="" href="Kickstand_Switch.html" title="Kickstand Switch">Kickstand Switch</a>
+     - MBB charger connected
+   - Number of Faults       :   0 
+
+
+***  Batteries
+   - Num Modules in System  :   1
+   - Num Registered Modules :   1
+   - Total <a class="mw-redirect" href="State_of_Charge.html" title="SoC">SOC</a>              : 100 %
+   - Pessimistic <a class="mw-redirect" href="State_of_Charge.html" title="SoC">SOC</a>        : 100 %
+   - Total Capacity         :  91 AH
+   - Remaining Capacity     :  91 AH
+   - Total Energy Used      : 643 KWH
+   - Throttle En Wire       :  Enabled
+
+    -------------------------------------------------------------------------------------------------------------------------------------
+     Num  Node MY   Ver SOC  Cap(AH) Volts   SCVolts Bal(mV) Cur(A) HTemp LTemp ChgAtt Low Crit OvTmp UndTmp Cont IsoErr IsoResK IsoCell
+    +----+----+----+---+----+-------+-------+-------+-------+------+-----+-----+------+---+----+-----+------+----+------+-------+-------+
+     00     8  2014  49 100%  91     116.392 116.372    2       0     20C   19C  -      -   -    -     -      -    -      10486   08      
+
+***  Chargers
+ - Charge Standby Time       :  00000:00:35:53
+
+***  Info Messages
+ - INFO    : <a class="" href="Kill_Switch.html" title="Kill Switch">Kill switch</a> is in OFF position
+ - INFO    : <a class="" href="Kickstand_Switch.html" title="Kickstand Switch">Kickstand switch</a> is in DOWN position
+ - INFO    : MBB Charger Connected
+ - INFO    : <a href="#Bluetooth_Data">Bluetooth</a> Discoverability is On
+
+***  Warning Messages
+ - No Warnings
+
+***  Error Messages
+ - No Errors
+</pre>
+<h2><span class="mw-headline" id="Statistics">Statistics</span></h2>
+<dl><dt>Command</dt></dl>
+<pre>ZERO MBB&gt; stats
+</pre>
+<dl><dt>Output (2014SR)</dt></dl>
+<pre>****************************************
+*               Statistics             *
+****************************************
+
+  - <a href="#Version_Information">Board Revision</a>            :  01
+  - <a href="#Version_Information">Firmware Revision</a>         :  49
+
+  - Num Resets                :  978
+  - Num Watchdog Resets       :  0
+  - Num Abnormal Resets       :  0
+  - Num <a href="#Sevcon_Data">Sevcon</a> SDO Errors     :  0
+
+  - EEPROM Write Cycles       :  91492
+
+  - System Time               :  04/24/2017 22:31:33
+  - This runtime              :  00000:01:54:27
+  - Longest runtime           :  00005:02:40:16
+  - Total on time             :  00013:05:40:10
+  - Total run time            :  00007:19:30:25
+  - Total charger time        :  00003:01:23:41
+  - Idle Time                 :  00000:00:00:00
+  - Charge Standby Time       :  00000:00:36:04
+
+  - Max Battery Temp          :  47 C
+  - Max Motor Temp            :  133 C
+  - Max Controller Temp       :  52 C
+
+  - Total Watt-Hours          :  1003760 WH
+  - Trip 0 Watt-Hours         :  0 WH
+  - Trip 1 Watt-Hours         :  511369 WH
+
+  - Instant Watt Hours Per Km :  0.00 WH/km (0.00 mi/kWh)
+  - Trip Watt Hours Per Km    :  0.00 WH/km (0.00 mi/kWh)
+  - Lifetime Watt Hours Per Km : 64.80 WH/km (25.72 mi/kWh)
+
+  - Odometer                  :  33956225 motor rev
+                              :  15489 km
+                              :  9624 miles
+  - Trip Odometer 0           :  0 motor rev
+                              :  0 km
+                              :  0 miles
+  - Trip Odometer 1           :  17075336 motor rev
+                              :  7789 km
+                              :  4840 miles
+
+  - Top Speed                 :  166 KPH
+                              :  103 MPH
+  - Max Motor Speed           :  6078 RPM
+  - HPD Events                :  23
+  - Time of last HPD          :  00059:13:30:22
+  - Throttle Error Events     :  0
+  - Time of last Thr Error    :  00000:00:00:00
+</pre>
+<h2><span class="mw-headline" id="Run_Time">Run Time</span></h2>
+<dl><dt>Command</dt></dl>
+<pre>ZERO MBB&gt; set
+</pre>
+<dl><dt>Output (2014 SR)</dt></dl>
+<pre>
+****************************************
+*                Run Time              *
+****************************************
+  - Total run time            :  00007:19:30:25
+  - Total charger time        :  00003:01:23:41
+</pre>
+<h2><span class="mw-headline" id="Settings">Settings</span></h2>
+<dl><dt>Command</dt></dl>
+<pre>ZERO MBB&gt; set
+</pre>
+<dl><dt>Output (2014 SR)</dt></dl>
+<pre>*************************************************************
+*                   System Settings Menu                    *
+*************************************************************
+
+  model           - Model Name                                   SR
+  vin             - <a class="" href="VIN_Guide.html" title="VIN Guide">VIN Number</a>                    <i>&lt;redacted&gt;</i>
+  serial          - Serial Number             2014_mbb_<i>&lt;redacted&gt;</i>
+  runtime         - Total Run Time                   00007:19:30:25
+  test_mode       - Test Mode                   : Off
+</pre>
+<div class="mw-collapsible mw-collapsed">
+<dl><dt>Full Output (2016 DSR)</dt></dl>
+<pre>*************************************************************
+*                   System Settings Menu                    *
+*************************************************************
+
+  model           - Model Name                                  DSR
+</pre>
+<dl><dd> Install-time programming; this has undocumented/intentional effects.</dd></dl>
+<pre>  model_year      - Model Year                                 2016
+</pre>
+<dl><dd> Install-time programming; this has undocumented/intentional effects.</dd></dl>
+<pre>  vin             - <a class="" href="VIN_Guide.html" title="VIN Guide">VIN Number</a>                    <i>&lt;redacted&gt;</i>
+</pre>
+<dl><dd> Install-time programming; this has undocumented/intentional effects.</dd></dl>
+<pre>  serial          - Serial Number             2015_mbb_<i>&lt;redacted&gt;</i>
+  runtime         - Total Run Time                   00007:04:19:02
+
+  secidle         - Seconds Idle Before Turn Off: 7200
+</pre>
+<dl><dd> How long after receiving no throttle input the bike will open its contactor.</dd></dl>
+<pre>  motstage1       - Motor Temp Stage1           :  100 C
+</pre>
+<dl><dd> The motor temperature trigger for <a class="" href="Error_Codes.html#2" title="Error Codes">Error Code 2</a> where the dash flashes a temperature warning light.</dd></dl>
+<pre>  motstage2       - Motor Temp Stage2           :  145 C
+</pre>
+<dl><dd> The motor temperature trigger for <a class="" href="Error_Codes.html#3" title="Error Codes">Error Code 3</a> which triggers power cutbacks or a shutdown.</dd></dl>
+<pre>  ctrlstage1      - Controller Temp Stage1      :   70 C
+</pre>
+<dl><dd> The controller temperature trigger for <a class="" href="Error_Codes.html#4" title="Error Codes">Error Code 4</a> where the dash flashes a temperature warning light.</dd></dl>
+<pre>  ctrlstage2      - Controller Temp Stage2      :   75 C
+</pre>
+<dl><dd> The controller temperature trigger for <a class="" href="Error_Codes.html#5" title="Error Codes">Error Code 5</a> which triggers power cutbacks or a shutdown.</dd></dl>
+<pre>  spfront         - Sprocket Teeth Front        :   28
+</pre>
+<dl><dd> The number of teeth on the front sprocket, input to speedometer calculation.</dd></dl>
+<pre>  sprear          - Sprocket Teeth Rear         :  130
+</pre>
+<dl><dd> The number of teeth on the rear sprocket, input to speedometer calculation.</dd></dl>
+<pre>  rwhcirc         - Rear Wheel Circum           : 2072 mm
+</pre>
+<dl><dd> The circumference of the rear wheel (to the pavement / around the tire), input to speedometer calculation.</dd></dl>
+<pre>  kill            - Kill Switch Polarity        :  closedrun (1)
+</pre>
+<dl><dd> Which way the kill switch should operate.</dd></dl>
+<pre>  use_3way_mode   - Use Three Way Mode Sw       : No
+</pre>
+<dl><dd> Whether to use the handlebar mode switch...?</dd></dl>
+<pre>  use_mode_leds   - Use bicolor Riding Mode LEDs: No
+</pre>
+<dl><dd> Whether the Riding Mode setting should use Dash LEDs blink mode to indicate the current setting.</dd></dl>
+<pre>  zeroneutral     - Neutral When Off Throt      :  Yes
+</pre>
+<dl><dd> Whether the resting throttle position is used as a neutral position (before regen).</dd></dl>
+<pre>  zerothresh      - Throttle Off Threshold      :  750 mV
+</pre>
+<dl><dd> What voltage level from the throttle below which should be considered the neutral position.</dd></dl>
+<pre>  brakeregen      - Apply Regen On Brake        :  Yes
+</pre>
+<dl><dd> Whether the brake switch should apply max brake regen.</dd></dl>
+<pre>  brakefilter     - Brake Switch Filter         :  100 ms
+</pre>
+<dl><dd> How long after the brake switch is activated that the light and regen should trigger.</dd></dl>
+<pre>  noregenstopped  - Prevent Regen When Stopped  :  Yes
+</pre>
+<dl><dd> Whether regen is prevented below 13mph.</dd></dl>
+<pre>  fuelgaugepes    - Fuel Gauge Pessimism        :    5%
+</pre>
+<dl><dd> (TBD) Generally assumed that the SoC indication is reduced by (as much as?) this amount to provide a buffer.</dd></dl>
+<pre>  sevnoregspeed   - Prevent Regen At High Speed :  Yes
+</pre>
+<dl><dd> Whether regen is allowed above 70mph. Risks over-current and over-charging (at 100% SoC).</dd></dl>
+<pre>  sevmaxregrpm    - Max Regen RPM               : 4500 rpm
+</pre>
+<dl><dd> What speed should regen top out at. (60mph)</dd></dl>
+<pre>  sevnoregfull    - Prevent Regen When Full     :  Yes
+</pre>
+<dl><dd> Whether regen should be prevented at 100% SoC.</dd></dl>
+<pre>  sevmaxregv      - Max Regen Cell Voltage      : 4160 mV
+</pre>
+<dl><dd> What cell voltage (pack voltage / 28) should disable regen to prevent over-charging.</dd></dl>
+<pre>  seveconstartc   - Sevcon Economy Start Temp   :  170 C
+  seveconendc     - Sevcon Economy End Temp     :  180 C
+  seveconendvalue - Sevcon Economy End Value    : 2fff (0x0000-0x7FFF)
+  sevmaxdischgcur - Sevcon Max Batt Dischg Amps :  690 A 
+</pre>
+<dl><dd> Maximum current the Sevcon will allow from the motor (relevant at low voltages/SoC trying to get 100% torque).</dd></dl>
+<pre>  ov_kickstand    - Override Kickstand Disable  :  No
+</pre>
+<dl><dd> Whether to override the kickstand operation safety interlock.</dd></dl>
+<pre>  ov_mot_temp     - Override Mot Temp Disable   :  No
+</pre>
+<dl><dd> Whether to override the motor temperature safety interlock.</dd></dl>
+<pre>  ov_cont_temp    - Override Ctrl Temp Disable  :  No
+</pre>
+<dl><dd> Whether to override the controller temperature safety interlock.</dd></dl>
+<pre>  ov_batt_temp    - Override Batt Temp Disable  :  No
+</pre>
+<dl><dd> Whether to override the battery temperature safety interlock.</dd></dl>
+<pre>  ov_low_batt     - Override Low Batt Disable   :  No
+</pre>
+<dl><dd> Whether to override the low battery voltage safety interlock.</dd></dl>
+<pre>  req_loopback    - Require Module Loopback     :  Yes
+  bypass_bms      - Bypass BMS interface        :  No
+  ov_chg_dis      - Override charger disable    :  No
+</pre>
+<dl><dd> Whether to override the charger disabling safety interlock.</dd></dl>
+<pre>  ignore_iso_err  - Ignore isolation error      :  No
+</pre>
+<dl><dd> Whether to ignore low-isolation-to-ground reports.</dd></dl>
+<pre>  inhibit_iso     - Prevent isolation testing   :  No
+
+  debug_level     - Debug Level                 : 1
+</pre>
+<dl><dd> Changes the verbosity and detail of event and error logging.</dd></dl>
+<pre>  bridge_can      - Bridge Canbus Channels      : 1
+  bike_can_en     - Enable Bike Canbus          : 1
+  sevcon_can_en   - Enable Sevcon Canbus        : 1
+
+  reserve_sw      - Use a reserve partition     : No
+</pre>
+<dl><dd> Whether to use a part of the battery as a reserve.</dd></dl>
+<pre>  reserve_pct     - Reserve partition           : 33%
+</pre>
+<dl><dd> How much SoC to treat as a battery reserve.</dd></dl>
+<pre>  safe_ov_sw      - Allow Safety Override Sw    : No
+</pre>
+<dl><dd> Allow a specific digital input to be treated as a battery reserve selector.</dd></dl>
+<pre>  logrun          - Log freq while riding       : 3000 ms
+</pre>
+<dl><dd> The time interval for operational logging while riding (3 seconds).</dd></dl>
+<pre>  logchg          - Log freq while charging     : 600000 ms
+</pre>
+<dl><dd> The time interval for operational logging while charging (10 minutes).</dd></dl>
+<pre>  manmod          - Manage Module Connections   : Yes
+</pre>
+<dl><dd> Whether the MBB should manage battery modules coming online.</dd></dl>
+<pre>  allowdiffmods   - Allow Modules w/ Diff Volt  : Yes
+</pre>
+<dl><dd> Whether the MBB should allow battery modules to have differing voltages.</dd></dl>
+<pre>  prewait         - Contactor wait after prechg : 0 ms
+</pre>
+<dl><dd> How long, after precharge raises the controller voltage to the desired level, the contactor should wait before closing.</dd></dl>
+<pre>  prechg          - Precharge pct to wait for   : 85%  
+</pre>
+<dl><dd> What percentage of battery voltage should precharge target for the controller.</dd></dl>
+<pre>  pretimeout      - Precharge timeout           : 10000 ms
+</pre>
+<dl><dd> How long to wait before determining that precharge has failed (10 seconds).</dd></dl>
+<pre>  moddiff         - Allowed Module Voltage Diff : 3000mV
+</pre>
+<dl><dd> How much battery module voltage difference to allow before closing contactors (3V).</dd></dl>
+<pre>  chgstby         - Charge Standby Time         : 1440 min
+</pre>
+<dl><dd> How long the BMS should sleep after reaching target/100% SoC before waking up to rebalance cells.</dd></dl>
+<pre>  maxcustsp       - Max Custom Speed            : 98 MPH ( 158 KPH ) ( 5887 RPM )
+</pre>
+<dl><dd> Custom Mode maximum speed setting (takes number in mph up to 102, outputs RPM).</dd></dl>
+<pre>  maxcusttq       - Max Custom Torque           : 100 ( 100 % of allowed )
+</pre>
+<dl><dd> Custom Mode maximum torque setting as a percentage of allowed by the Sevcon controller.</dd></dl>
+<pre>  maxcustregcotq  - Max Custom Regen Coast Torque :   0 (   0 % of allowed )
+</pre>
+<dl><dd> Custom Mode maximum regen setting as a percentage of allowed by the Sevcon controller.</dd></dl>
+<pre>  maxcustregbrtq  - Max Custom Regen Brake Torque :  10 ( 100 % of allowed )
+</pre>
+<dl><dd> Custom Mode maximum brake regen setting as a percentage of allowed by the Sevcon controller.</dd></dl>
+<pre>  rangecurfilt    - Range Current Filter Coef     : 0x00003000
+</pre>
+<dl><dd> (TBD) The time interval to poll current for the range estimate?</dd></dl>
+<pre>  rangespeedfilt  - Range Speed Filter Coef       : 0x00003000
+</pre>
+<dl><dd> (TBD) The time interval to poll speed for the range estimate?</dd></dl>
+<pre>  rangerefresh    - Dash Range Refresh Rate       : 5000 ms
+</pre>
+<dl><dd> How long the dash should wait to refresh its range estimate (5 seconds).</dd></dl>
+<pre>  test_mode       - Test Mode                   : Off
+</pre>
+<dl><dd> Enters test mode...</dd></dl>
+<pre>  bt_disc         - Bluetooth Discoverability   : Off
+</pre>
+<dl><dd> Makes the MBB stay in Bluetooth Discoverability mode after reboot.</dd></dl>
+<pre>  abs_disable     - Disable ABS via terminal    : Off
+</pre>
+<dl><dd> Disables ABS!</dd></dl>
+<pre>  rcoscadjust     - RC Osc adjustment (64=none) : -1
+</pre>
+<dl><dd> (TBD) <a class="extiw wb" href="https://web.archive.org/web/2025/https://zeromanual.com/wiki/RC_oscillator" title="Not archived locally – opens the Wayback Machine">RC oscillator adjustment</a> of some kind</dd></dl>
+</div>
+<h2><span class="mw-headline" id="BMS_Data">BMS Data</span></h2>
+<p>See the <a class="mw-redirect" href="Battery_Management_System.html" title="BMS">BMS</a> section for system details.
+</p><p>Check the <code>Rev</code> numbers against the <a class="" href="Firmware_Versions.html" title="Firmware Versions">known firmware versions</a> to see if you're out of date (or possibly have newer firmware!).
+</p>
+<pre>ZERO MBB&gt; bms
+****************************************
+*               BMS Data               *
+****************************************
+
+*************  BMS #0  ***************
+  - <a class="" href="Firmware_Versions.html" title="Firmware Versions">BMS Board Rev</a>             :  01
+  - <a class="" href="Firmware_Versions.html" title="Firmware Versions">BMS Firmware Rev</a>          :  49
+  - BMS Serial Number         : 2014_bms_<i>&lt;redacted&gt;</i>
+  - Battery Serial Number     : <i>&lt;redacted&gt;</i>
+  - CAN Rx in last second     :   55 
+
+  - Pack <a class="mw-redirect" href="State_of_Charge.html" title="SoC">SOC</a>                  :  100%
+  - Fuel Gauge                :  100%
+  - Age of SOC Data           :  41 ms
+
+  - Model Year                : 2014
+  - Pack Capacity             :  91 AH
+  - Pack Capacity Remaining   :  91 AH
+  - Total Energy Used         : 643 KWH
+  - Number Of <a class="mw-redirect" href="Battery__Brick.html" title="Brick">Bricks</a>          :   4
+
+  - Pack Discharge Current    :  -1 A
+  - Pack Sum Voltage          :  116.388 V
+  - Sag-Adj Pack Sum Voltage  :  116.330 V
+  - Bank Voltages             :     1    2    3    4    5    6    7    8    9   10   11   12   13   14   15   16   17   18   19   20   21   22   23   24   25   26   27   28 
+                              :  4157 4157 4155 4157 4155 4157 4158 4157 4155 4157 4156 4157 4157 4157 4157 4157 4157 4157 4157 4157 4157 4157 4157 4157 4157 4157 4157 4157 
+  - Lowest Cell Voltage       :  4155 mV ( Cell 3 )
+  - Highest Cell Voltage      :  4158 mV ( Cell 7 )
+  - Pack Balance              :  3 mV
+  - Lowest Cell mV            :  4155 mV
+  - Age of Bank Voltage Data  :  98 ms
+
+  - Isolation Resistance      :  13635 KOhms (0x3543)
+</pre>
+<dl><dd> Hex value is the resistance in KOhms (hex2dec)</dd></dl>
+<pre>  - Least Isolated Cell       :  17
+
+                              :      0     1     2     3     4     5     6     7 
+  - Pack Temps                :    20C   20C   19C   19C   19C   19C   19C   19C 
+  - Lowest Present Pack Temp  :  19 C
+  - Max Pack Temp This Ride   :  20 C
+  - Min Pack Temp This Ride   :  18 C
+  - Age of BMS Temp Data      :  208 ms
+
+  - Min Discharge Temp        :  -30 C
+  - Max Charge Temp           :  50 C
+  - Min Charge Temp           :  0 C
+  - Max Charge <a class="" href="C-Rate.html" title="C-Rate">C-Rate</a>         :  1.0
+  - Min Discharge <a class="" href="C-Rate.html" title="C-Rate">C-Rate</a>      :  7.5
+  - Discharge Scale Value     :   255/255
+
+  - Num Charge Cycles         :  434
+
+  - BMS Total Bike Run Time   :  00:03:36
+  - BMS Clock                 :  04/24/2017 22:31:58 ( 1493098318, 0x58FEDF4E )
+</pre>
+<dl><dd> <a class="extiw wb" href="https://web.archive.org/web/2025/https://zeromanual.com/wiki/Unix_time" title="Not archived locally – opens the Wayback Machine">Unix Timestamp</a> (seconds since the Unix epoch of 1970-01-01)</dd></dl>
+<pre>  - Age of BMS Time Data      :  323 ms
+
+  - Age of BMS Status Data    :  335 ms
+  - Discrete Throttle En      :  Enabled
+
+  CAN Status
+  - <a class="" href="Onboard_Charger.html" title="Onboard Charger">Charger</a> Attached          :   No
+  - Batt Unbalanced           :   No
+  - Batt Low                  :   No
+  - Batt Full                 :  Yes
+  - Batt Critically Low       :   No
+  - Batt Temp High            :   No
+  - Batt Temp Critically High :   No
+  - Batt Temp Low             :   No
+  - <a class="" href="Main_Contactor.html" title="Main Contactor">Contactor</a> Closed          :   No
+  - Isolation Fault           :   No
+  - BMS Internal Fault        :   No
+  - Cell Too High For Charge  :   No
+  - Cell Too Low For Charge   :   No
+  - Charge Halt               :   No
+  - BMS Internal Disable      :   No
+
+  CAN Commands
+  - Close <a class="" href="Main_Contactor.html" title="Main Contactor">Contactor</a>           :   No
+  - Connect Module            :   No
+  - Key On                    :   No
+  - <a class="" href="Onboard_Charger.html" title="Onboard Charger">Charger</a> Connected         :  Yes
+  - Time Since Cmds Last Sent : 2184582 ms
+</pre>
+<h2><span class="mw-headline" id="Bluetooth_Data">Bluetooth Data</span></h2>
+<dl><dt>Command</dt></dl>
+<pre>ZERO MBB&gt; bluetooth
+</pre>
+<dl><dt>Output (2014SR)</dt></dl>
+<pre>****************************************
+*            Bluetooth Data            *
+****************************************
+
+  - Connected                 :   No
+  - Discoverable              :   Yes
+  - Command Mode active       :   No
+  - Tx/Rx active              :   No
+  - BT Memory Read Address    :   0x00000000
+  - BT Rx Buffer size (bytes) :   32
+  - BT Rx Buffer used (bytes) :    0
+</pre>
+<h2><span class="mw-headline" id="Sevcon_Data">Sevcon Data</span></h2>
+<p>This displays diagnostic and running information about the <a class="" href="Gen2__Motor_Controller.html" title="Gen2/Motor Controller">Sevcon motor controller</a>.
+</p>
+<dl><dt>Command</dt></dl>
+<pre>ZERO MBB&gt; sevcon
+</pre>
+<dl><dt>Output (2014SR)</dt></dl>
+<pre>****************************************
+*             Sevcon Data              *
+****************************************
+
+  Received PDOs
+  - Motor speed               :     0 RPM
+  - Age of motor speed data   : 53301 ms
+
+  - Throttle Input Voltage    :    70 mV
+  - Age of throttle data      : 53302 ms
+
+  - Motor Temp                :    27 C
+  - Max Motor Temp This Ride  :    28 C
+  - Age of motor temp data    : 53304 ms
+
+  - Controller Temp           :    15 C
+  - Max Ctrl Temp This Ride   :    16 C
+  - Age of ctrl temp data     : 53305 ms
+
+  - Battery Voltage           :   115.750 V
+  - Capacitor Voltage         :   116.625 V
+  - Contactor Coil Voltage    :   116.000 V
+  - Age of voltage data       : 53307 ms
+
+  - Current Target            :     0 Amps
+  - Motor Torque              :     0 ft-lbs ( 0 Nm )
+  - Motor Power               :     0 Watts
+  - Age of current data       : 53309 ms
+
+  - Speed Target              :     0 units?
+  - Age of speed target data  : 53310 ms
+
+  - Digital Inputs 1-8        :  0x04
+
+
+  Transmitted PDOs
+  --Drive Control--
+  - Max Batt Chg Current      :   -91 A
+  - Max Batt Dishg Current    :   682 A
+  - Time Since DrvCtrl Sent   :  2220846 ms
+  - Economy Factor            :  0x0000 
+
+  SDOs
+  - Access Level              :        0 
+  - Motor Temp Control Mode   :     0x00 
+  - Odometer Km               :      0.0 
+  - Odometer Miles            :      0.0 
+
+  - Key on Hours              :     0 
+  - Key on Minutes            :     0 
+  - Traction on Hours         :     0 
+  - Traction on Minutes       :     0 
+
+  - Max Eco Speed             :     0 MPH ( 0 KPH ) ( 0 RPM )
+  - Max Eco Torque            :     0 %
+  - Max Eco Regen Coast Tq    :     0 %
+  - Max Eco Regen Brake Tq    :     0 %
+
+  - Sevcon Firmware Rev       : 
+  - Sevcon Hardware Rev       : 
+  - Sevcon Serial num         : 69<i>&lt;redacted&gt;</i>
+
+  - In Operational Mode       : Yes
+
+  Active Sevcon Faults
+  - Number of Faults          :    0
+</pre>
+<h2><span class="mw-headline" id="Charger_Data">Charger Data</span></h2>
+<p>This displays information about <a class="" href="Onboard_Charger.html" title="Onboard Charger">Onboard Charger</a> and <a class="" href="Aftermarket.html#Chargers" title="Aftermarket">accessory chargers</a> that Zero official supports.
+</p>
+<dl><dt>Command</dt></dl>
+<pre>ZERO MBB&gt; chargers
+</pre>
+<dl><dt>Output (2014SR)</dt></dl>
+<pre>****************************************
+*             Charger Data             *
+****************************************
+
+
+***********  Charger #0  *************
+  - Charger Type              : <a class="" href="Onboard_Charger.html" title="Onboard Charger">Meanwell</a>
+  - Attached                  :       No
+  - Enabled                   :       No
+  - CAN-Capable               :      Yes
+
+
+***********  Charger #1  *************
+  - Charger Type              :    <a class="" href="Onboard_Charger.html" title="Onboard Charger">Calex</a>
+  - Attached                  :      Yes
+  - Enabled                   :       No
+  - CAN-Capable               :      Yes
+    RX
+    - Status Bits             :   0x0000
+    - Present Voltage         :   0.000 V
+    - Present Current         :   0.000 A
+    - Max Voltage Capable     :   0.000 V
+    - Max Current Capable     :   0.000 A
+    - Time since CAN RX       :    -1 ms
+    - Age of status data      :    -1 ms
+    - Age of max data         :    -1 ms
+    TX
+    - Max Voltage Allowed     : 116.400 V
+    - Max Current Allowed     :  65.535 A
+    - Current Taper Cutoff    :   0.000 A
+
+
+***********  Charger #2  *************
+  - Charger Type              :   <a class="" href="Zero_Quick_Charger.html" title="Zero Quick Charger">DeltaQ</a>
+  - Attached                  :       No
+  - Enabled                   :       No
+  - CAN-Capable               :       No
+
+
+***********  Charger #3  *************
+  - Charger Type              :   <a class="" href="Zero_Quick_Charger.html" title="Zero Quick Charger">DeltaQ</a>
+  - Attached                  :       No
+  - Enabled                   :       No
+  - CAN-Capable               :       No
+
+
+***********  Charger #4  *************
+  - Charger Type              :  <a class="" href="Chargers.html#CHAdeMO" title="Chargers">CHAdeMO</a>
+  - Attached                  :       No
+  - Enabled                   :       No
+  - CAN-Capable               :      Yes
+</pre>
+<dl><dt>Output (2016DSR)</dt></dl>
+<pre>****************************************
+*             Charger Data             *
+****************************************
+
+
+***********  Charger #0  *************
+  - Charger Name              : <a class="" href="Onboard_Charger.html" title="Onboard Charger">Calex 720W</a>
+  - Attached                  : Yes
+  - Enabled                   : Yes
+    CAN RX
+    - Status Bits             :   0x0000
+    - Present Voltage         :   0.000 V
+    - Present Current         :   0.000 A
+    - Max Voltage Capable     :   0.000 V
+    - Max Current Capable     :   0.000 A
+    - Time since CAN RX       :    -1 ms
+    - Age of status data      :    -1 ms
+    - Age of max data         :    -1 ms
+    CAN TX
+    - Max Voltage Allowed     : 116.400 V
+    - Max Current Allowed     :  65.535 A
+    - Current Taper Cutoff    :  10.000 A
+
+***********  Charger #1  *************
+  - Charger Name              : <a class="" href="Onboard_Charger.html" title="Onboard Charger">Calex 1200W</a>
+  - Attached                  : Yes
+  - Enabled                   : Yes
+    CAN RX
+    - Status Bits             :   0x0080
+       - Charging
+    - Present Voltage         : 101.361 V
+    - Present Current         :  11.379 A
+    - Max Voltage Capable     : 116.400 V
+    - Max Current Capable     :  65.535 A
+    - Time since CAN RX       :    57 ms
+    - Age of status data      :    67 ms
+    - Age of max data         :   109 ms
+    CAN TX
+    - Max Voltage Allowed     : 116.400 V
+    - Max Current Allowed     :  65.535 A
+    - Current Taper Cutoff    :  10.000 A
+
+  - Total Estimated Charger Current    :  11.379 A (filtered:  11.488 A)
+  - Total Reported Battery Current     :  12 A    (filtered:  14.175 A)
+
+  - Charge Current Is Flowing          : Yes
+  - Time Since Charge Current Flowing  : -2621657 ms
+  - Time Since All Batteries Full      : 0 ms
+  - Time Since Charge Complete         : -1 ms
+</pre>
+<h2><span class="mw-headline" id="Inputs">Inputs</span></h2>
+<dl><dt>Command</dt></dl>
+<pre>ZERO MBB&gt; inputs
+</pre>
+<dl><dt>Output (2014SR)</dt></dl>
+<pre>*************************************************************
+*                      All Measurements                     *
+*************************************************************
+
+  - <a class="" href="Ignition_Lock.html" title="Ignition Lock">Key</a> On                    :        No  - Raw : 0 (0 at last read)
+  - BMS Charger Attached      :        No  - Raw : 0 (0 at last read)
+
+  - Pack Voltage              :  115121 mV (998 ADC)
+  - 3.3V Supply               :  3250 mV (555 ADC)
+</pre>
+<p>MBB 3.3V output measurement
+</p>
+<pre>  - 5V Supply                 :  5026 mV (858 ADC)
+</pre>
+<p>MBB 5V output measurement
+</p>
+<pre>  - Clutch Input              :  2997 mV (1023 ADC)
+</pre>
+<p>??
+</p>
+<pre>  - Battery Thr En            :   Enabled  - Raw : 4635 mV (1023 ADC)
+
+  - <a class="" href="Kill_Switch.html" title="Kill Switch">Kill Switch</a> Pos           :      Stop  - Raw : 0 mV (0 ADC)
+  - <a class="" href="Kickstand_Switch.html" title="Kickstand Switch">Kickstand Switch</a> Pos      :      Down  - Raw : 2997 mV (1023 ADC)
+  - Start Switch Pos          :      Open  - Raw : 0 mV (0 ADC)
+</pre>
+<p>??
+</p>
+<pre>  - Medium Speed Switch Pos   :       Off  - Raw : 0 mV (0 ADC)
+</pre>
+<p>??
+</p>
+<pre>  - Low Speed Switch Pos      :       Off  - Raw : 0 mV (0 ADC)
+</pre>
+<p>??
+</p>
+<pre>  - Brake Switch              :       Off
+  - <a class="" href="BMS_CANBus_Loopback.html" title="BMS CANBus Loopback">Loopback</a> Detect           :    Closed
+  - OB Charger 0 Attached     :       Yes
+  - OB Charger 1 Attached     :        No
+  - OB Charger 2 Attached     :        No
+  - Ext Charger 0 Attached    :        No
+  - Ext Charger 1 Attached    :        No
+
+  - Board Temp                :  25 C  (564 ADC)
+  - Ambient Temp              :  16 C  (670 ADC)
+  - MCU Temp                  :  11 C  (623 ADC)
+</pre>
+<h2><span class="mw-headline" id="Outputs">Outputs</span></h2>
+<dl><dt>Command</dt></dl>
+<pre>ZERO MBB&gt; outputs
+</pre>
+<dl><dt>Output (2014SR)</dt></dl>
+<pre>****************************************
+*             All Outputs              *
+****************************************
+
+  - System On                 :   On
+  - DC/DC Converter En        :  Off
+
+  - Ext Sw 5V                 :  Off
+
+  - Warning Light             :  Off
+  - Temp Warning LED          :  Off
+  - Charge LED                :   On
+  - Armed LED                 :  Off
+
+  - DC/DC Converter En        :  Off
+
+  - Onboard Charger Enable    :  Off
+  - External Charger Enable 0 :  Off
+  - External Charger Enable 1 :  Off
+
+  - Sevcon Controller En      :  Off
+  - Sevcon Forward            :  Off
+  - Sevcon Eco Mode           :  Off
+  - Sevcon Custom Mode        :   On
+  - Sevcon Brake Regen        :  Off
+
+  - Bluetooth Auto Discovery  :  0
+  - Bluetooth Reset_n         :  1
+  - Bluetooth Reset Defaults  :  0
+</pre>
+<h2><span class="mw-headline" id="Dash">Dash</span></h2>
+<p>Shows the state of the <a class="mw-redirect" href="Instrument_Cluster.html" title="Dash">instrument cluster</a>; information fed to it, and its mode and switch status.
+</p><p>This likely differs substantially on pre-2014 model years.
+</p>
+<dl><dt>Command</dt></dl>
+<pre>ZERO MBB&gt; dash
+</pre>
+<dl><dt>Output (2014SR)</dt></dl>
+<pre>*************************************************************
+*                        Dash Info                          *
+*************************************************************
+
+  - Status Data               :  0x 00 00 16 22 05 FA 02 02
+</pre>
+<dl><dd> The Hex-displayed binary data reported in its last CAN message.</dd></dl>
+<pre>  - Status Bits               :  0x0000
+  - Adj Button                :  No
+  - Sel Button                :  No
+  - Reset Trip 1              :  No
+  - Reset Trip 2              :  No
+  - Reset Avg WattHours       :  No
+  - Reset Range               :  No
+</pre>
+<dl><dd> <b>Status bits</b> is likely the first two bytes of <b>Status Data</b></dd>
+<dd> <b>Status bits</b> likely encodes a bitfield of the five binary controls listed here in that order (on while pressed) (to confirm).</dd></dl>
+<pre>  - Clock (24H)               :  22:34
+  - Odo Data                  :  0x 07 5D 02 00 00 00 00 00
+  - Odometer                  :  015488.7 Km
+  - Odometer Raw              :  154887 Km*10
+</pre>
+<dl><dd> Byte-flip <b>Odo Data</b> to get the <b>Odometer Raw</b> figure. <code>075D02</code> flipped = <code>25D07</code> hex2dec = 154887.</dd>
+<dd> The odometer reading divides by 10, so this indicator counts <a class="external text wb" href="https://web.archive.org/web/2025/https://zeromanual.com/wiki/Hectometre" rel="nofollow" title="Not archived locally – opens the Wayback Machine">hectometres</a>.</dd>
+<dd> TBD: the dash odometer limit. The display seems to fit six figures of KM and one decimal figure.</dd></dl>
+<pre>  - Time since Dash CAN RX    :    54 ms
+  - Time since Dash Status RX :    54 ms
+  - Time since Dash Odo RX    :    55 ms
+</pre>
+<dl><dd> When the MBB last heard a CAN message from the dash</dd></dl>
+<h2><span class="mw-headline" id="Event_Log">Event Log</span></h2>
+<dl><dt>Commands</dt></dl>
+<pre>  <a href="#Event_Log">eventlogdump</a>    - Display the contents of the event log 
+  <a href="#Event_Log">eventlogclear</a>   - Clears the Event log  Destroys all existing log entries.
+  <a href="#Event_Log">eventlogadd</a>     - Adds an arbitrary string to the Event Log
+</pre>
+<h2><span class="mw-headline" id="Error_Log">Error Log</span></h2>
+<dl><dt>Commands</dt></dl>
+<pre>  <a href="#Error_Log">errorlogdump</a>    - Display the contents of the error log 
+  <a href="#Error_Log">errorlogclear</a>   - Clears the Event log  Destroys all existing log entries.
+  <a href="#Error_Log">errorlogadd</a>     - Adds an arbitrary string to the Error Log
+</pre>
+<h2><span class="mw-headline" id="Diagnostic_Tests">Diagnostic Tests</span></h2>
+<pre>  test isolation -v     - perform isolation tests <a class="external text" href="http://electricmotorcycleforum.com/boards/index.php?PHPSESSID=j5btpnpch9bbhfccmtmo8vu3v7&amp;topic=7076.15" rel="nofollow">(doctorbass at EMF)</a>
+</pre>
+<h1><span class="mw-headline" id="References">References</span></h1>
+<ul><li> <a class="external text" href="http://electricmotorcycleforum.com/boards/index.php?topic=2364" rel="nofollow">List of existing commands for the zero MBB and BMS</a> covers 2012 details but the overview is the same for 2013+.</li>
+<li> <a class="external text" href="http://electricmotorcycleforum.com/boards/index.php?topic=5364" rel="nofollow">IXXAT USB to CAN Compact RJ45-OBD2 cable setup</a> covers how to connect IXXAT to the controller mainly.</li>
+<li> <a class="external text" href="http://electricmotorcycleforum.com/boards/index.php?topic=2344" rel="nofollow">CanBus communication to the Zero MBB</a> covers how the MBB changes the drive mode via messaging to the controller.</li></ul>
+<!-- 
+NewPP limit report
+Cached time: 20250610054442
+Cache expiry: 0
+Dynamic content: true
+CPU time usage: 0.014 seconds
+Real time usage: 0.015 seconds
+Preprocessor visited node count: 98/1000000
+Preprocessor generated node count: 116/1000000
+Post‐expand include size: 0/2097152 bytes
+Template argument size: 0/2097152 bytes
+Highest expansion depth: 2/40
+Expensive parser function count: 0/100
+-->
+<!-- 
+Transclusion expansion time report (%,ms,calls,template)
+100.00%    0.000      1 - -total
+-->
+</div>
+<div class="cats">Categories: <a href="Category--Diagnostics.html">Diagnostics</a></div>
+</main></body></html>

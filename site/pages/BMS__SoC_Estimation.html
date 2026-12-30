@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BMS/SoC Estimation – Unofficial Zero Manual</title>
+<link rel="stylesheet" href="../style.css"></head><body>
+<header class="top"><a href="../index.html">⚡ Unofficial Zero Manual (offline)</a>
+<form action="../index.html" method="get" style="flex:1;display:flex"><input name="q" placeholder="Search all pages…"></form></header>
+<main><h1>BMS/SoC Estimation<span class="badge gen2">Gen 2 (2013–2022 S/DS/SR/DSR/FX/FXS)</span></h1>
+<div class="meta">Archived copy · This page was last modified on 30 March 2020, at 22:06. · <a href="https://web.archive.org/web/20241011002514/https://zeromanual.com/wiki/BMS/SoC_Estimation">Wayback source</a></div>
+<div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><dl><dt><a class="mw-redirect" href="Battery_Management_System.html" title="BMS">BMS</a> <a class="extiw wb" href="https://web.archive.org/web/2025/https://zeromanual.com/wiki/State_of_charge" title="Not archived locally – opens the Wayback Machine">State of Charge (SoC)</a> Estimation</dt>
+<dd> SoC is inherently an abstract / simulated measure, not one that can be directly proven with enough physical inputs.</dd>
+<dd> The actual proof of state of charge is to fully discharge the battery, running an integral of current as discharged (this is the Current Method of Estimation).</dd>
+<dd> But a "full" discharge must be decided from a measurement, too, taking minimum cell voltage, which sometimes (and possibly for certain cell generations) can have a single cell fall in voltage early causing SoC to drop early.</dd>
+<dd> And this voltage can be a dynamic result of the rate of discharge, so that restarting the bike after a few minutes' rest period can show a higher SoC than before.</dd></dl>
+<dl><dt> <a class="mw-redirect" href="Battery_Management_System.html" title="BMS">BMS</a> estimation modes</dt>
+<dd></dd></dl>
+<ol><li> <a class="extiw wb" href="https://web.archive.org/web/2025/https://zeromanual.com/wiki/State_of_charge#Current_integration_method" title="Not archived locally – opens the Wayback Machine">Current Integration Method</a>, or "coulomb counting", which measures the battery current over time and estimates its integral or sum.
+<dl><dd> Battery current will reverse for regen mode and for charging, and this is measured and included in the estimation.</dd></dl></li>
+<li> <a class="extiw wb" href="https://web.archive.org/web/2025/https://zeromanual.com/wiki/State_of_charge#Voltage_method" title="Not archived locally – opens the Wayback Machine">Voltage Method</a>, a fairly inaccurate but simpler method where battery voltage is measured and then dynamically compensating the voltage reading by a correction term proportional to the battery current, and by using a look-up table of battery's open circuit voltage vs. temperature.
+<dl><dd> Voltage correlates to SoC well at the empty and full states, but less well in the plateau area of 20-80%.</dd></dl></li></ol>
+<dl><dt> Method Switching</dt>
+<dd> The SoC method may switch during operation, and should be indicated in the event logs.</dd>
+<dd> It appears to change primarily when charging starts or stops; it is probably triggered by the battery's Charge Mode state.</dd>
+<dd> When the method switches, SoC may change dramatically (by 12% or more) with no clear explanation.</dd></dl>
+<dl><dt> Temperature Effects</dt>
+<dd> Batteries are chemical systems that can be very complicated to summarize.</dd>
+<dd> One of the main capacity factors is the pack temperature, which is determined by both outside temperature and any heat produced internally from resistance during charging and discharging.</dd>
+<dd> Temperature appears to be a significant factor in building the SoC estimation for either method.</dd></dl>
+<dl><dt>Examples</dt>
+<dd> Walk through the logic of SoC boundary parameters with some stock Zero equipment.
+<dl><dt>Equipment</dt>
+<dd> <a class="" href="Battery__Cells.html" title="Battery/Cells">Farasis 25Ah cells</a> (using the datasheet available) in a 28 cell series.</dd>
+<dt>Static Voltage Walkthrough</dt>
+<dd> The 116V reported by the mobile application at 100% SoC corresponds to 4.14V (=116V/28).</dd>
+<dd> 0% state of charge at least naively then would correspond to 92.4V ( = 3.3V × 28).</dd>
+<dd> The nominal cell voltage listed (3.65V) then corresponds to a nominal pack voltage of 102.2V, which does reflect the relatively stable battery voltage reading near the middle of the state of charge cycle in steady state.</dd>
+<dt> Reframing (per Terry)</dt>
+<dd> Zero will let you discharge to about 88 volts and up to 116.4 volts.</dd>
+<dd> By the Farasis data sheet, this is using the full capacity of the cells with the exception of about 4 volts from the whole pack.</dd>
+<dd> 84 volts would be 3.0V per cell but 88 volts is pretty close.</dd>
+<dd> 88 volts is about 3.14V per cell and there is less than 1% energy left at 3.14V.</dd></dl></dd>
+<dd> In any case, the state of charge calculation is driven by attempting to bracket vehicle usage to stay in this range.
+<dl><dd> The desired voltage range (to maintain battery chemistry over the stated lifetime) drives stated limits, coupled with an estimation of the amp-hours remaining from any given point in the collective state of the battery pack.</dd></dl></dd></dl>
+<!-- 
+NewPP limit report
+Cached time: 20241010223724
+Cache expiry: 86400
+Dynamic content: false
+CPU time usage: 0.010 seconds
+Real time usage: 0.011 seconds
+Preprocessor visited node count: 1/1000000
+Preprocessor generated node count: 12/1000000
+Post‐expand include size: 0/2097152 bytes
+Template argument size: 0/2097152 bytes
+Highest expansion depth: 1/40
+Expensive parser function count: 0/100
+-->
+<!-- 
+Transclusion expansion time report (%,ms,calls,template)
+100.00%    0.000      1 - -total
+-->
+<!-- Saved in parser cache with key fastgm_mediawiki1465250065:pcache:idhash:1332-0!*!0!*!*!*!* and timestamp 20241010223724 and revision id 6105
+ -->
+</div>
+<div class="cats">Categories: <a href="Category--Theory.html">Theory</a></div>
+</main></body></html>

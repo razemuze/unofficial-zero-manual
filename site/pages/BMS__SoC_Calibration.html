@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BMS/SoC Calibration – Unofficial Zero Manual</title>
+<link rel="stylesheet" href="../style.css"></head><body>
+<header class="top"><a href="../index.html">⚡ Unofficial Zero Manual (offline)</a>
+<form action="../index.html" method="get" style="flex:1;display:flex"><input name="q" placeholder="Search all pages…"></form></header>
+<main><h1>BMS/SoC Calibration<span class="badge gen2">Gen 2 (2013–2022 S/DS/SR/DSR/FX/FXS)</span></h1>
+<div class="meta">Archived copy · This page was last modified on 4 December 2019, at 00:25. · <a href="https://web.archive.org/web/20250307195434/https://zeromanual.com/wiki/BMS/SoC_Calibration">Wayback source</a></div>
+<div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><dl><dt>SoC Drift</dt>
+<dd> The SoC has an inherent <i>drift</i> based on inherent sources of error:</dd></dl>
+<ul><li> An integral is not generally computable from time-sampled measurements.</li>
+<li> Battery current sensors seem to have calibration targeted at the high end of the range (highway speeds) and do not have a known recalibration program; likely a non-linear output.</li>
+<li> Temperature measurements must rely on sensors in specific positions in the battery (with no feasible ideal position).</li></ul>
+<p>Steady throttle usage should experience less drift than wildly varying usage, but the inherent measurement problems still lead to some drift.
+</p>
+<dl><dt> SoC Drift Correction</dt>
+<dd> SoC drift is only really eliminated by the battery reaching an equilibrium state.</dd>
+<dd> The BMS seems to recalibrate SoC for the 100% condition:</dd></dl>
+<ul><li> Pack voltage at 116.2V.</li>
+<li> Battery state at rest via <i>either</i>:
+<ol><li> 0A charge or discharge current.
+<dl><dd> with some few minutes time spent with the charger disconnected.</dd></dl></li>
+<li> ~0.8kW charge rate
+<dl><dd> <b>NOTE:</b> observed by testing with a controllable switching supply; onboard charging can substitute.</dd></dl></li></ol></li></ul>
+<!-- 
+NewPP limit report
+Cached time: 20250307073933
+Cache expiry: 86400
+Dynamic content: false
+CPU time usage: 0.002 seconds
+Real time usage: 0.002 seconds
+Preprocessor visited node count: 1/1000000
+Preprocessor generated node count: 12/1000000
+Post‐expand include size: 0/2097152 bytes
+Template argument size: 0/2097152 bytes
+Highest expansion depth: 1/40
+Expensive parser function count: 0/100
+-->
+<!-- 
+Transclusion expansion time report (%,ms,calls,template)
+100.00%    0.000      1 - -total
+-->
+<!-- Saved in parser cache with key fastgm_mediawiki1465250065:pcache:idhash:1333-0!*!*!*!*!*!* and timestamp 20250307073933 and revision id 5137
+ -->
+</div>
+<div class="cats">Categories: <a href="Category--Theory.html">Theory</a></div>
+</main></body></html>

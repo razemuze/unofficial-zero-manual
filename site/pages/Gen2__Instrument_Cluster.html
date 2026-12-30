@@ -1,0 +1,357 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gen2/Instrument Cluster – Unofficial Zero Manual</title>
+<link rel="stylesheet" href="../style.css"></head><body>
+<header class="top"><a href="../index.html">⚡ Unofficial Zero Manual (offline)</a>
+<form action="../index.html" method="get" style="flex:1;display:flex"><input name="q" placeholder="Search all pages…"></form></header>
+<main><h1>Gen2/Instrument Cluster<span class="badge gen2">Gen 2 (2013–2022 S/DS/SR/DSR/FX/FXS)</span></h1>
+<div class="meta">Archived copy · This page was last modified on 22 April 2020, at 17:41. · <a href="https://web.archive.org/web/20250311154313/https://zeromanual.com/wiki/Gen2/Instrument_Cluster">Wayback source</a></div>
+<div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><p>In 2014, Zero introduced their own LCD instrument cluster AKA "dash" for all models (S and X platforms).
+</p>
+<dl><dd><div class="thumb tright"><div class="thumbinner" style="width:302px;"><a class="image" href="../media/images/8/8e/Dash-2014-drawing.png"><img alt="" class="thumbimage" height="145" src="../media/images/8/8e/Dash-2014-drawing.png" width="300"/></a> <div class="thumbcaption"><div class="magnify"><a class="internal wb" href="https://web.archive.org/web/2025/https://zeromanual.com/wiki/File%3ADash-2014-drawing.png" title="Enlarge"></a></div>Zero 2014 instrument cluster</div></div></div> <div class="thumb tright"><div class="thumbinner" style="width:302px;"><a class="image" href="../media/images/thumb/5/53/Dash-2014.png/600px-Dash-2014.png"><img alt="" class="thumbimage" height="214" src="../media/images/thumb/5/53/Dash-2014.png/600px-Dash-2014.png" width="300"/></a> <div class="thumbcaption"><div class="magnify"><a class="internal wb" href="https://web.archive.org/web/2025/https://zeromanual.com/wiki/File%3ADash-2014.png" title="Enlarge"></a></div>2014 Zero instrument cluster</div></div></div></dd></dl>
+<dl><dt>Changes</dt>
+<dd> The new gauge changed the pin connector and relies on specific CANbus messaging, so there's no simple way to install one on an older model.</dd>
+<dd> It offers an ergonomic advantage that the instrument cluster no longer obstructs access to the keyed ignition and steering lock.</dd>
+<dd> The state of charge reading is now primarily numeric as a two-digit percentage, with a (effectively) continuous bar level reading next to it.
+<ul><li> Disadvantage: no countable number of increments and also making the rider more aware of state of charge calculation nuances.</li>
+<li> Advantage: It's more accurate, and the dash's other functionality (like range and efficiency readouts) easily compensates for remaining inaccuracies.</li></ul></dd>
+<dd> Zero's <a class="" href="Official_Owners_Manual.html" title="Official Owners Manual">Official Owners Manual</a> explains its capabilities pretty well.</dd></dl>
+<dl><dt><a class="" href="Gen2__Instrument_Cluster__Indications.html" title="Gen2/Instrument Cluster/Indications">Indications</a></dt></dl>
+<table class="wikitable">
+<caption> Indications (left to right, descending)
+</caption>
+<tr>
+<th>Area
+</th>
+<th>Indicator
+</th>
+<th>Source
+</th>
+<th>Adjustment
+</th></tr>
+<tr id="Clock">
+<td rowspan="4">Left
+</td>
+<td> Clock
+</td>
+<td> Internal
+<dl><dd> Powered by a non-replaceable battery</dd></dl>
+</td>
+<td> <a href="#Controls">SEL+ADJ</a>
+</td></tr>
+<tr id="TimeToCharge">
+<td> Time to Charge
+</td>
+<td> <a class="" href="Gen2__Main_Bike_Board.html" title="Gen2/Main Bike Board">MBB</a>
+</td>
+<td> Projected remaining time estimate in hours and minutes.
+</td></tr>
+<tr id="SoC">
+<td> <a class="mw-redirect" href="State_of_Charge.html" title="SoC">SoC</a>
+</td>
+<td rowspan="3"> <a class="" href="Gen2__Main_Bike_Board.html" title="Gen2/Main Bike Board">MBB</a>
+</td>
+<td> <a class="mw-redirect" href="Gen2__MBB_Console.html#Settings" title="MBB Console">MBB settings</a>
+<dl><dd> Fuel Gauge Pessimism</dd>
+<dd> <b>NOTE:</b> The indicator skips 81,61,41,21, and 1.</dd></dl>
+</td></tr>
+<tr id="Bluetooth">
+<td> Bluetooth Indicator
+</td>
+<td> After key-on or the first minutes of charging
+<dl><dd> Unless/until a mobile device pairs</dd>
+<dd> See <a class="" href="Official_Mobile_Application.html#Unable_to_Connect" title="Official Mobile Application">Unable to Connect</a> and <a class="" href="Official_Mobile_Application.html#Pairing" title="Official Mobile Application">Pairing</a></dd></dl>
+</td></tr>
+<tr id="Speed">
+<td rowspan="4">Center
+</td>
+<td> Speed
+</td>
+<td> <a class="mw-redirect" href="Gen2__MBB_Console.html#Settings" title="MBB Console">MBB settings</a>
+<dl><dd> Sprocket Teeth Front</dd>
+<dd> Sprocket Teeth Rear</dd>
+<dd> Rear Wheel Circum</dd></dl>
+</td></tr>
+<tr id="Odometer">
+<td> Odometer
+</td>
+<td> Stored in the unit's memory
+</td>
+<td> Unalterable
+<dl><dd> <i>If stuck/frozen</i>, the likely cause is that the <a class="" href="Gen2__Main_Bike_Board.html" title="Gen2/Main Bike Board">MBB</a> has misconfigured model information.
+<ul><li> Have a dealer examine and correct it, which should propagate an updated reading to this indicator.</li></ul></dd></dl>
+</td></tr>
+<tr id="DisplayA">
+<td> A
+</td>
+<td rowspan="14"><a class="" href="Gen2__Main_Bike_Board.html" title="Gen2/Main Bike Board">MBB</a>
+</td>
+<td> To toggle:
+<ol><li> Press SEL once so that this blinks.</li>
+<li> Press ADJ to cycle through:
+<ul><li> <b>Trip 1</b> odometer (resets after a full charge or manually). Units are mi or km.</li>
+<li> <b>Range</b> estimate, based on a projection tuned by recent ride history. Units are mi or km.</li>
+<li> <b>Error</b> cycling through the <a class="" href="Gen2__Error_Codes.html" title="Gen2/Error Codes">Error Codes</a></li>
+<li> <b>RPM</b> motor rotational speed. Units are RPMs.</li></ul></li></ol>
+</td></tr>
+<tr id="DisplayB">
+<td> B
+</td>
+<td>  To toggle:
+<ol><li> Press SEL twice so that this blinks.</li>
+<li> Press ADJ to cycle through:
+<ul><li> <b>Trip 2</b> odometer (resets only manually). Units are mi or km.</li>
+<li> <b>Trip AV</b> average efficiency over <b>Trip 1</b> as Energy/Distance = Power/Speed. Units are Wh/mi or Wh/km.</li>
+<li> <b>Temp</b> <i>motor</i> temperature only. Units are °F or °C.</li>
+<li> <b>Trip AV</b> average efficiency over vehicle lifetime as Energy/Distance = Power/Speed. Units are Wh/mi or Wh/km.</li></ul></li></ol>
+</td></tr>
+<tr id="DriveMode">
+<td rowspan="3">Right
+</td>
+<td> <a class="" href="Drive_Modes.html" title="Drive Modes">Drive Mode</a> </td>
+<td> mode selector switch on right handlebar
+</td></tr>
+<tr id="Power">
+<td> Power
+</td>
+<td rowspan="2"> <a class="" href="Throttle.html" title="Throttle">Throttle</a>
+</td></tr>
+<tr id="Torque">
+<td> Torque
+</td></tr>
+<tr id="LeftTurn">
+<td rowspan="9">Bottom
+</td>
+<td>Left <a class="" href="Turn_Signals.html" title="Turn Signals">Turn Signal</a> Indicator
+</td>
+<td>Left handlebar turn signal switch
+</td></tr>
+<tr id="SystemWarning">
+<td><a class="mw-redirect" href="Gen2__System_Warning_Sequences.html" title="System Warning Sequences">System Warning Indicator</a>
+</td>
+<td>Check <a class="mw-redirect" href="Gen2__System_Warning_Sequences.html" title="System Warning Sequences">System Warning Sequences</a>
+</td></tr>
+<tr id="TempWarning">
+<td>Temperature Warning Indicator
+</td>
+<td>Controller, Motor, or Battery Temperatures at Stage 1
+</td></tr>
+<tr id="CheckEngineLight">
+<td>Check Engine Indicator (2018+)
+</td>
+<td><a class="" href="Error_Codes.html" title="Error Codes">Error Codes</a> triggered permanent torque reduction
+</td></tr>
+<tr id="DriveStatus">
+<td>Drive Mode Enabled
+</td>
+<td>Green light is:
+<ul><li> <b>Solid</b> when <a class="" href="Main_Contactor.html" title="Main Contactor">contactor</a> shut and cutout disengaged</li>
+<li> <b>Blinking</b> when <a class="" href="BMS__Precharge.html" title="BMS/Precharge">precharging</a></li>
+<li> <b>Disabled/off</b> by cutout or interlock</li></ul>
+</td></tr>
+<tr id="ABSStatus">
+<td><a class="" href="ABS.html" title="ABS">ABS</a> Indicator
+</td>
+<td>Whether <a class="" href="ABS.html" title="ABS">anti-lock braking</a> is operational:
+<ul><li> <b>On</b> just after startup before reaching 3mph when the ABS tone rings align fully</li>
+<li> <b>Off</b> while riding unless ABS is engaged.</li>
+<li> <b>On</b> while riding if ABS is engaged because of a difference between wheel rotational speeds.</li></ul>
+</td></tr>
+<tr id="Charging">
+<td><a class="" href="Onboard_Charger.html" title="Onboard Charger">Charging</a> Indicator
+</td>
+<td>Green LED is:
+<ul><li> <b>Flashing</b> when charging</li>
+<li> <b>Solid</b> when full</li>
+<li> <b>Off</b> when riding</li></ul>
+</td></tr>
+<tr id="HighBeam">
+<td>High Beam Indicator
+</td>
+<td>Left handlebar <a class="" href="Headlamp.html" title="Headlamp">headlamp</a> switch
+</td></tr>
+<tr id="RightTurn">
+<td>Right <a class="" href="Turn_Signals.html" title="Turn Signals">Turn Signal</a> Indicator
+</td>
+<td>Left handlebar turn signal switch
+</td></tr></table>
+<p><br/>
+</p>
+<dl><dt>Mounting</dt>
+<dd> This instrument cluster has two M6 (6mm diameter) threaded rods extending from the rear of the enclosure, captured against the plastic shoulder pieces to the headlamp assembly by two 10mm nylon locknuts.</dd>
+<dd> Remove the display before removing the plastic shoulder pieces, and re-intall the plastic shoulder pieces before re-installing the instrument cluster.</dd></dl>
+<dl><dt>Common Problems</dt></dl>
+<ul><li> Clock skew
+<dl><dd> The internal clock is separate from the <a class="" href="Gen2__Main_Bike_Board.html" title="Gen2/Main Bike Board">MBB</a> clock so can drift over time, often faster by minutes per month or so.</dd></dl></li>
+<li> Loss of indication
+<dl><dd> When these have issues, it has mostly been due to moisture entering the (relatively well-sealed) housing.</dd>
+<dd> This can be disassembled for cleaning but would need re-potting with dielectric grease perhaps when re-assembling and need to be very clean and try inside.</dd></dl></li>
+<li> Loss of Clock
+<dl><dd> When the clock reads <b>00:00</b> and will not respond to adjustments, it is likely that its internal battery has failed.</dd>
+<dd> Confirm by observing the indications on startup. If "EEE" appears in the main speedometer readout, the battery is likely dead.</dd></dl></li>
+<li> Moisture Ingress
+<dl><dd> The instrument cluster's operation depends entirely on being perfectly sealed.</dd>
+<dd> Any gaps in its insulation can compromise it eventually.</dd></dl></li></ul>
+<dl><dt>Diagnostics</dt>
+<dd> See <a class="mw-redirect" href="Gen2__MBB_Console.html#Dash" title="MBB Console">MBB Console Dash command</a></dd></dl>
+<p><br/>
+</p>
+<dl><dt>Assembly
+<dl><dt> Enclosure</dt>
+<dd> <div class="thumb tright"><div class="thumbinner" style="width:302px;"><a class="image" href="../media/images/thumb/7/7f/2015-instrument-cluster-enclosure-front-with-fasteners.jpg/600px-2015-instrument-cluster-enclosure-front-with-fasteners.jpg"><img alt="" class="thumbimage" height="400" src="../media/images/thumb/7/7f/2015-instrument-cluster-enclosure-front-with-fasteners.jpg/600px-2015-instrument-cluster-enclosure-front-with-fasteners.jpg" width="300"/></a> <div class="thumbcaption"><div class="magnify"><a class="internal wb" href="https://web.archive.org/web/2025/https://zeromanual.com/wiki/File%3A2015-instrument-cluster-enclosure-front-with-fasteners.jpg" title="Enlarge"></a></div>Instrument cluster enclosure front with fasteners</div></div></div></dd>
+<dd> This instrument cluster is enclosed by a plastic housing, with the back half fastened into the front.</dd>
+<dd> The enclosure is fastened by 6 black-finished Philips-head (PH1) machine screws at the rear.</dd>
+<dd> The halves are joined with a rubbery gasket along the edge in a little baffle zone to impede ingress by moisture and dust.</dd>
+<dd> <table border="0" cellpadding="0" cellspacing="0" style="background: transparent; margin-top:0.5em;border:1px #b32424 solid;padding:0.5em;background-color: #fee7e6"><tr><td nowrap="nowrap" valign="top"><span style="position: relative; top: -2px;"><img alt="Warning" height="18" src="../media/images/3/3c/Attention_Warning_Icon.png" title="Warning" width="18"/></span> <b> Warning:</b> </td><td style="padding-left:0.5em;" valign="top">The seal here appears to be critical to the longevity of the instrument cluster's display and circuits.</td></tr></table></dd>
+<dt> Internals</dt>
+<dd> <div class="thumb tright"><div class="thumbinner" style="width:302px;"><a class="image" href="../media/images/thumb/1/11/2015-instrument-cluster-board-uncovered.jpg/600px-2015-instrument-cluster-board-uncovered.jpg"><img alt="" class="thumbimage" height="225" src="../media/images/thumb/1/11/2015-instrument-cluster-board-uncovered.jpg/600px-2015-instrument-cluster-board-uncovered.jpg" width="300"/></a> <div class="thumbcaption"><div class="magnify"><a class="internal wb" href="https://web.archive.org/web/2025/https://zeromanual.com/wiki/File%3A2015-instrument-cluster-board-uncovered.jpg" title="Enlarge"></a></div>Instrument cluster board uncovered</div></div></div></dd>
+<dd> Within the enclosure, the board is fastened to the rear plastic half by 4 Philips-head (PH1) machine screws.</dd>
+<dd> The board's front consists almost entirely of the LCD substrate with no protection - the protective acrylic screen is part of the front half of the plastic enclosure.</dd>
+<dd> <table border="0" cellpadding="0" cellspacing="0" style="background: transparent; margin-top:0.5em;border:1px #b32424 solid;padding:0.5em;background-color: #fee7e6"><tr><td nowrap="nowrap" valign="top"><span style="position: relative; top: -2px;"><img alt="Warning" height="18" src="../media/images/3/3c/Attention_Warning_Icon.png" title="Warning" width="18"/></span> <b> Warning:</b> </td><td style="padding-left:0.5em;" valign="top">Avoid touching the screen or letting dust fall on it. Clean gently with a lint-free cloth as necessary.</td></tr></table></dd>
+<dd> The LCD is connected to the circuitry on the rear of the board by pins along the top edge.
+<dl><dd><div class="thumb tright"><div class="thumbinner" style="width:302px;"><a class="image" href="../media/images/thumb/9/9b/2015-instrument-cluster-board-top.jpg/450px-2015-instrument-cluster-board-top.jpg"><img alt="" class="thumbimage" height="225" src="../media/images/thumb/9/9b/2015-instrument-cluster-board-top.jpg/450px-2015-instrument-cluster-board-top.jpg" width="300"/></a> <div class="thumbcaption"><div class="magnify"><a class="internal wb" href="https://web.archive.org/web/2025/https://zeromanual.com/wiki/File%3A2015-instrument-cluster-board-top.jpg" title="Enlarge"></a></div>Instrument cluster board LCD drive pins</div></div></div></dd></dl></dd>
+<dd> The Select and Adjust buttons trigger micro-buttons on the left side of the board, which have very small plastic extensions linking them to the rubbery buttons.</dd>
+<dd> <table border="0" cellpadding="0" cellspacing="0" style="background: transparent; margin-top:0.5em;border:1px #b32424 solid;padding:0.5em;background-color: #fee7e6"><tr><td nowrap="nowrap" valign="top"><span style="position: relative; top: -2px;"><img alt="Warning" height="18" src="../media/images/3/3c/Attention_Warning_Icon.png" title="Warning" width="18"/></span> <b> Warning:</b> </td><td style="padding-left:0.5em;" valign="top">Take care when uncovering these buttons not to lose the thin button extensions.</td></tr></table></dd>
+<dd> The rear of the board displays the circuitry driving the display.</dd>
+<dd> On the right side of the rear of the board, the internal battery is held.</dd>
+<dd> The battery is a 3V lithium CR2032 cell, which can be replaced with a carefully-chosen cell.</dd>
+<dt> Connections</dt>
+<dd> <div class="thumb tright"><div class="thumbinner" style="width:302px;"><a class="image" href="../media/images/thumb/8/8b/2015-instrument-cluster-board-connectors.jpg/600px-2015-instrument-cluster-board-connectors.jpg"><img alt="" class="thumbimage" height="225" src="../media/images/thumb/8/8b/2015-instrument-cluster-board-connectors.jpg/600px-2015-instrument-cluster-board-connectors.jpg" width="300"/></a> <div class="thumbcaption"><div class="magnify"><a class="internal wb" href="https://web.archive.org/web/2025/https://zeromanual.com/wiki/File%3A2015-instrument-cluster-board-connectors.jpg" title="Enlarge"></a></div>Instrument cluster board connectors</div></div></div></dd>
+<dd> Two connectors at the rear of the board join the circuitry to the signaling interface with the rest of the bike (via CANBus).</dd>
+<dd> The connectors are fastened with a simple clip.</dd>
+<dd> The cable entering the rear of the enclosure is fastened to it by a simple plastic clip and a Philips-head (PH1) machine screw.</dd>
+<dd> Removing the cable should first involve unclipping the board connectors before loosening the screw holding the cable clip.</dd></dl></dt></dl>
+<ul class="gallery mw-gallery-traditional">
+<li class="gallerybox" style="width: 155px"><div style="width: 155px">
+<div class="thumb" style="width: 150px;"><div style="margin:30px auto;"><a class="image" href="../media/images/thumb/1/10/2015-instrument-cluster-board-back-chip.jpg/180px-2015-instrument-cluster-board-back-chip.jpg"><img alt="2015-instrument-cluster-board-back-chip.jpg" height="90" src="../media/images/thumb/1/10/2015-instrument-cluster-board-back-chip.jpg/180px-2015-instrument-cluster-board-back-chip.jpg" width="120"/></a></div></div>
+<div class="gallerytext">
+</div>
+</div></li>
+<li class="gallerybox" style="width: 155px"><div style="width: 155px">
+<div class="thumb" style="width: 150px;"><div style="margin:30px auto;"><a class="image" href="../media/images/thumb/8/88/2015-instrument-cluster-board-buttons.jpg/240px-2015-instrument-cluster-board-buttons.jpg"><img alt="2015-instrument-cluster-board-buttons.jpg" height="90" src="../media/images/thumb/8/88/2015-instrument-cluster-board-buttons.jpg/240px-2015-instrument-cluster-board-buttons.jpg" width="120"/></a></div></div>
+<div class="gallerytext">
+</div>
+</div></li>
+<li class="gallerybox" style="width: 155px"><div style="width: 155px">
+<div class="thumb" style="width: 150px;"><div style="margin:30px auto;"><a class="image" href="../media/images/thumb/8/87/2015-instrument-cluster-board-connectors-2.jpg/240px-2015-instrument-cluster-board-connectors-2.jpg"><img alt="2015-instrument-cluster-board-connectors-2.jpg" height="90" src="../media/images/thumb/8/87/2015-instrument-cluster-board-connectors-2.jpg/240px-2015-instrument-cluster-board-connectors-2.jpg" width="120"/></a></div></div>
+<div class="gallerytext">
+</div>
+</div></li>
+<li class="gallerybox" style="width: 155px"><div style="width: 155px">
+<div class="thumb" style="width: 150px;"><div style="margin:30px auto;"><a class="image" href="../media/images/thumb/8/8b/2015-instrument-cluster-board-connectors.jpg/600px-2015-instrument-cluster-board-connectors.jpg"><img alt="2015-instrument-cluster-board-connectors.jpg" height="90" src="../media/images/thumb/8/8b/2015-instrument-cluster-board-connectors.jpg/600px-2015-instrument-cluster-board-connectors.jpg" width="120"/></a></div></div>
+<div class="gallerytext">
+</div>
+</div></li>
+<li class="gallerybox" style="width: 155px"><div style="width: 155px">
+<div class="thumb" style="width: 150px;"><div style="margin:30px auto;"><a class="image" href="../media/images/thumb/e/e4/2015-instrument-cluster-board-front.jpg/240px-2015-instrument-cluster-board-front.jpg"><img alt="2015-instrument-cluster-board-front.jpg" height="90" src="../media/images/thumb/e/e4/2015-instrument-cluster-board-front.jpg/240px-2015-instrument-cluster-board-front.jpg" width="120"/></a></div></div>
+<div class="gallerytext">
+</div>
+</div></li>
+<li class="gallerybox" style="width: 155px"><div style="width: 155px">
+<div class="thumb" style="width: 150px;"><div style="margin:15px auto;"><a class="image" href="../media/images/thumb/d/d7/2015-instrument-cluster-board-machine-screws-2.jpg/180px-2015-instrument-cluster-board-machine-screws-2.jpg"><img alt="2015-instrument-cluster-board-machine-screws-2.jpg" height="120" src="../media/images/thumb/d/d7/2015-instrument-cluster-board-machine-screws-2.jpg/180px-2015-instrument-cluster-board-machine-screws-2.jpg" width="90"/></a></div></div>
+<div class="gallerytext">
+</div>
+</div></li>
+<li class="gallerybox" style="width: 155px"><div style="width: 155px">
+<div class="thumb" style="width: 150px;"><div style="margin:15px auto;"><a class="image" href="../media/images/thumb/a/ae/2015-instrument-cluster-board-machine-screws.jpg/180px-2015-instrument-cluster-board-machine-screws.jpg"><img alt="2015-instrument-cluster-board-machine-screws.jpg" height="120" src="../media/images/thumb/a/ae/2015-instrument-cluster-board-machine-screws.jpg/180px-2015-instrument-cluster-board-machine-screws.jpg" width="90"/></a></div></div>
+<div class="gallerytext">
+</div>
+</div></li>
+<li class="gallerybox" style="width: 155px"><div style="width: 155px">
+<div class="thumb" style="width: 150px;"><div style="margin:30px auto;"><a class="image" href="../media/images/thumb/4/48/2015-instrument-cluster-board-rear-left.jpg/240px-2015-instrument-cluster-board-rear-left.jpg"><img alt="2015-instrument-cluster-board-rear-left.jpg" height="90" src="../media/images/thumb/4/48/2015-instrument-cluster-board-rear-left.jpg/240px-2015-instrument-cluster-board-rear-left.jpg" width="120"/></a></div></div>
+<div class="gallerytext">
+</div>
+</div></li>
+<li class="gallerybox" style="width: 155px"><div style="width: 155px">
+<div class="thumb" style="width: 150px;"><div style="margin:30px auto;"><a class="image" href="../media/images/thumb/b/bb/2015-instrument-cluster-board-rear-right.jpg/240px-2015-instrument-cluster-board-rear-right.jpg"><img alt="2015-instrument-cluster-board-rear-right.jpg" height="90" src="../media/images/thumb/b/bb/2015-instrument-cluster-board-rear-right.jpg/240px-2015-instrument-cluster-board-rear-right.jpg" width="120"/></a></div></div>
+<div class="gallerytext">
+</div>
+</div></li>
+<li class="gallerybox" style="width: 155px"><div style="width: 155px">
+<div class="thumb" style="width: 150px;"><div style="margin:30px auto;"><a class="image" href="../media/images/thumb/e/ec/2015-instrument-cluster-board-rear.jpg/240px-2015-instrument-cluster-board-rear.jpg"><img alt="2015-instrument-cluster-board-rear.jpg" height="90" src="../media/images/thumb/e/ec/2015-instrument-cluster-board-rear.jpg/240px-2015-instrument-cluster-board-rear.jpg" width="120"/></a></div></div>
+<div class="gallerytext">
+</div>
+</div></li>
+<li class="gallerybox" style="width: 155px"><div style="width: 155px">
+<div class="thumb" style="width: 150px;"><div style="margin:30px auto;"><a class="image" href="../media/images/thumb/8/8b/2015-instrument-cluster-board-top-edge.jpg/240px-2015-instrument-cluster-board-top-edge.jpg"><img alt="2015-instrument-cluster-board-top-edge.jpg" height="90" src="../media/images/thumb/8/8b/2015-instrument-cluster-board-top-edge.jpg/240px-2015-instrument-cluster-board-top-edge.jpg" width="120"/></a></div></div>
+<div class="gallerytext">
+</div>
+</div></li>
+<li class="gallerybox" style="width: 155px"><div style="width: 155px">
+<div class="thumb" style="width: 150px;"><div style="margin:30px auto;"><a class="image" href="../media/images/thumb/9/9b/2015-instrument-cluster-board-top.jpg/450px-2015-instrument-cluster-board-top.jpg"><img alt="2015-instrument-cluster-board-top.jpg" height="90" src="../media/images/thumb/9/9b/2015-instrument-cluster-board-top.jpg/450px-2015-instrument-cluster-board-top.jpg" width="120"/></a></div></div>
+<div class="gallerytext">
+</div>
+</div></li>
+<li class="gallerybox" style="width: 155px"><div style="width: 155px">
+<div class="thumb" style="width: 150px;"><div style="margin:30px auto;"><a class="image" href="../media/images/thumb/d/dd/2015-instrument-cluster-board-uncovered-2.jpg/240px-2015-instrument-cluster-board-uncovered-2.jpg"><img alt="2015-instrument-cluster-board-uncovered-2.jpg" height="90" src="../media/images/thumb/d/dd/2015-instrument-cluster-board-uncovered-2.jpg/240px-2015-instrument-cluster-board-uncovered-2.jpg" width="120"/></a></div></div>
+<div class="gallerytext">
+</div>
+</div></li>
+<li class="gallerybox" style="width: 155px"><div style="width: 155px">
+<div class="thumb" style="width: 150px;"><div style="margin:30px auto;"><a class="image" href="../media/images/thumb/1/11/2015-instrument-cluster-board-uncovered.jpg/600px-2015-instrument-cluster-board-uncovered.jpg"><img alt="2015-instrument-cluster-board-uncovered.jpg" height="90" src="../media/images/thumb/1/11/2015-instrument-cluster-board-uncovered.jpg/600px-2015-instrument-cluster-board-uncovered.jpg" width="120"/></a></div></div>
+<div class="gallerytext">
+</div>
+</div></li>
+<li class="gallerybox" style="width: 155px"><div style="width: 155px">
+<div class="thumb" style="width: 150px;"><div style="margin:15px auto;"><a class="image" href="../media/images/thumb/6/64/2015-instrument-cluster-button-plunger.jpg/180px-2015-instrument-cluster-button-plunger.jpg"><img alt="2015-instrument-cluster-button-plunger.jpg" height="120" src="../media/images/thumb/6/64/2015-instrument-cluster-button-plunger.jpg/180px-2015-instrument-cluster-button-plunger.jpg" width="90"/></a></div></div>
+<div class="gallerytext">
+</div>
+</div></li>
+<li class="gallerybox" style="width: 155px"><div style="width: 155px">
+<div class="thumb" style="width: 150px;"><div style="margin:15px auto;"><a class="image" href="../media/images/thumb/1/11/2015-instrument-cluster-button-plungers.jpg/180px-2015-instrument-cluster-button-plungers.jpg"><img alt="2015-instrument-cluster-button-plungers.jpg" height="120" src="../media/images/thumb/1/11/2015-instrument-cluster-button-plungers.jpg/180px-2015-instrument-cluster-button-plungers.jpg" width="90"/></a></div></div>
+<div class="gallerytext">
+</div>
+</div></li>
+<li class="gallerybox" style="width: 155px"><div style="width: 155px">
+<div class="thumb" style="width: 150px;"><div style="margin:30px auto;"><a class="image" href="../media/images/4/4a/2015-instrument-cluster-enclosure-fasteners.jpg"><img alt="2015-instrument-cluster-enclosure-fasteners.jpg" height="90" src="../media/images/4/4a/2015-instrument-cluster-enclosure-fasteners.jpg" width="120"/></a></div></div>
+<div class="gallerytext">
+</div>
+</div></li>
+<li class="gallerybox" style="width: 155px"><div style="width: 155px">
+<div class="thumb" style="width: 150px;"><div style="margin:15px auto;"><a class="image" href="../media/images/thumb/7/7f/2015-instrument-cluster-enclosure-front-with-fasteners.jpg/600px-2015-instrument-cluster-enclosure-front-with-fasteners.jpg"><img alt="2015-instrument-cluster-enclosure-front-with-fasteners.jpg" height="120" src="../media/images/thumb/7/7f/2015-instrument-cluster-enclosure-front-with-fasteners.jpg/600px-2015-instrument-cluster-enclosure-front-with-fasteners.jpg" width="90"/></a></div></div>
+<div class="gallerytext">
+</div>
+</div></li>
+<li class="gallerybox" style="width: 155px"><div style="width: 155px">
+<div class="thumb" style="width: 150px;"><div style="margin:15px auto;"><a class="image" href="../media/images/thumb/e/ee/2015-instrument-cluster-enclosure-front.jpg/180px-2015-instrument-cluster-enclosure-front.jpg"><img alt="2015-instrument-cluster-enclosure-front.jpg" height="120" src="../media/images/thumb/e/ee/2015-instrument-cluster-enclosure-front.jpg/180px-2015-instrument-cluster-enclosure-front.jpg" width="90"/></a></div></div>
+<div class="gallerytext">
+</div>
+</div></li>
+<li class="gallerybox" style="width: 155px"><div style="width: 155px">
+<div class="thumb" style="width: 150px;"><div style="margin:15px auto;"><a class="image" href="../media/images/thumb/2/28/2015-instrument-cluster-enclosure-rear-uncovered.jpg/135px-2015-instrument-cluster-enclosure-rear-uncovered.jpg"><img alt="2015-instrument-cluster-enclosure-rear-uncovered.jpg" height="120" src="../media/images/thumb/2/28/2015-instrument-cluster-enclosure-rear-uncovered.jpg/135px-2015-instrument-cluster-enclosure-rear-uncovered.jpg" width="90"/></a></div></div>
+<div class="gallerytext">
+</div>
+</div></li>
+</ul>
+<p><br/>
+</p>
+<dl><dt>Articles</dt></dl>
+<div class="mw-prefixindex-body"><ul class="mw-prefixindex-list"><li><div class="allpagesredirect"><a class="mw-redirect" href="Dash_Flicker.html" title="Gen2/Instrument Cluster/Flicker">Flicker</a></div></li>
+<li><a class="" href="Gen2__Instrument_Cluster__Indications.html" title="Gen2/Instrument Cluster/Indications">Indications</a></li>
+<li><a class="" href="Gen2__Instrument_Cluster__Replacement.html" title="Gen2/Instrument Cluster/Replacement">Replacement</a></li>
+<li><a class="" href="Gen2__Instrument_Cluster__Troubleshooting.html" title="Gen2/Instrument Cluster/Troubleshooting">Troubleshooting</a></li>
+</ul></div>
+<!-- 
+NewPP limit report
+Cached time: 20250311154313
+Cache expiry: 0
+Dynamic content: true
+CPU time usage: 0.061 seconds
+Real time usage: 0.119 seconds
+Preprocessor visited node count: 70/1000000
+Preprocessor generated node count: 273/1000000
+Post‐expand include size: 7746/2097152 bytes
+Template argument size: 855/2097152 bytes
+Highest expansion depth: 4/40
+Expensive parser function count: 0/100
+-->
+<!-- 
+Transclusion expansion time report (%,ms,calls,template)
+100.00%   95.989      1 - -total
+  6.65%    6.388      1 - Special:PrefixIndex/Gen2/Instrument_Cluster/
+  5.71%    5.483      3 - Template:Warning
+  3.78%    3.625      1 - Gen2/Instrument_Cluster/Indications
+-->
+</div>
+<div class="cats">Categories: <a href="Category--Instrument_Cluster.html">Instrument Cluster</a></div>
+</main></body></html>

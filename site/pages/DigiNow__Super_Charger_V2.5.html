@@ -1,0 +1,388 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DigiNow/Super Charger V2.5 – Unofficial Zero Manual</title>
+<link rel="stylesheet" href="../style.css"></head><body>
+<header class="top"><a href="../index.html">⚡ Unofficial Zero Manual (offline)</a>
+<form action="../index.html" method="get" style="flex:1;display:flex"><input name="q" placeholder="Search all pages…"></form></header>
+<main><h1>DigiNow/Super Charger V2.5<span class="badge general">All models / general</span></h1>
+<div class="meta">Archived copy · This page was last modified on 16 January 2020, at 22:19. · <a href="https://web.archive.org/web/20250819112529/https://zeromanual.com/wiki/DigiNow/Super_Charger_V2.5">Wayback source</a></div>
+<div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><p>This refers to v2.5 of <a class="" href="DigiNow.html" title="DigiNow">DigiNow</a>'s charger product, released in early 2018, following on <a class="" href="DigiNow__Super_Charger_V2.html" title="DigiNow/Super Charger V2">V2</a>.
+</p>
+<dl><dd> This release revises the <a class="mw-redirect" href="DigiNow__Super_Charger_V2.html" title="DigiNow Super Charger V2">V2</a> controller to integrate better with the vehicle.</dd>
+<dd> There are unconfirmed claims of revisions to the charging units themselves.
+<dl><dd> Reportedly, the charging units shipped as of 2018(?) support 4kW per unit <i>when station voltage is high enough</i>, up from 3.3kW in V2.</dd></dl></dd></dl>
+<p>See <a class="" href="DigiNow__Super_Charger_V2.html" title="DigiNow/Super Charger V2">DigiNow/Super Charger V2</a> for most details; 2.5 details are only published in various forum posts for now.
+</p>
+<dl><dt>Features</dt></dl>
+<ul><li> The v2.5 control board can upgrade an existing v2 install.</li>
+<li> v2.5 install defaults to a bellypan fitment (shipped to/from DigiNow) which replaces the onboard charger.</li>
+<li> Uses the onboard charger's CANbus connection for these features:
+<ul><li> It can initiate charging from a completely keyed-off motorcycle state.</li>
+<li> Balances the <a class="" href="Power_Tank.html" title="Power Tank">Power Tank</a> and <a class="mw-redirect" href="Battery__Monolith.html" title="Monolith">Monolith</a>.</li>
+<li> Adjusts/limits charging on the fly based on BMS-reported voltages, capacities, and temperatures.</li></ul></li>
+<li> Removes 3.3kW maximum per-unit power limit from v2.0.</li>
+<li> Removes the v2 limit on the number of chargers (3?).
+<dl><dd> At higher voltage stations or plugs you <i>may</i> see up to 4kW per unit.</dd></dl></li>
+<li> There is also a text-protocol-based Bluetooth LE (BLE) interface which offers some dynamic inspection and configuration abilities.</li>
+<li> Can target a battery voltage limit where it will taper and then stop to target an SoC for better lifetime conditioning of the battery cells.
+<dl><dd> Initially configured by DigiNow; changed via BLE console.</dd>
+<dd> i.e. stop at 80% (110.0V) every night or 60% (106.0V) when not riding for a month, versus a default of 100% (116.4V).</dd></dl></li></ul>
+<dl><dt>Video Guides</dt></dl>
+<ul><li> <a class="external text" href="https://www.youtube.com/watch?v=LGu2Lfkjpuo" rel="nofollow">9.9kW charger SKID PAN final version unit for Zero Motorcycles</a> by <a class="wb" href="https://web.archive.org/web/2025/https://zeromanual.com/wiki/User%3ADoctorBass" title="Not archived locally – opens the Wayback Machine">DoctorBass</a> on YouTube:
+<dl><dd> <div class="embedvideo autoResize" style=""><div class="embedvideowrap" style="width: 640px;"><a class="video" href="https://www.youtube.com/watch?v=LGu2Lfkjpuo">▶ YouTube video: https://www.youtube.com/watch?v=LGu2Lfkjpuo</a></div></div></dd></dl></li>
+<li> <a class="external text" href="https://www.youtube.com/watch?v=66ax9zKkUDo" rel="nofollow">10kw Zero charger project almost finished!!</a> by <a class="wb" href="https://web.archive.org/web/2025/https://zeromanual.com/wiki/User%3ADoctorBass" title="Not archived locally – opens the Wayback Machine">DoctorBass</a> on YouTube:
+<dl><dd> <div class="embedvideo autoResize" style=""><div class="embedvideowrap" style="width: 640px;"><a class="video" href="https://www.youtube.com/watch?v=66ax9zKkUDo">▶ YouTube video: https://www.youtube.com/watch?v=66ax9zKkUDo</a></div></div></dd></dl></li>
+<li> <a class="external text" href="https://www.youtube.com/watch?v=Z1af6NbUujM" rel="nofollow">Zero Modding Updates + Pluggin in a DigiNow Supercharger at Home</a> by <a class="external text" href="https://www.youtube.com/channel/UCdEMqkiM5I-98gxZKJXQ65Q" rel="nofollow">NewZeroland</a> on YouTube:
+<dl><dd> <div class="embedvideo autoResize" style=""><div class="embedvideowrap" style="width: 640px;"><a class="video" href="https://www.youtube.com/watch?v=Z1af6NbUujM">▶ YouTube video: https://www.youtube.com/watch?v=Z1af6NbUujM</a></div></div></dd></dl></li></ul>
+<dl><dt>Installation</dt>
+<dd> The installation method for 2.5 is into the bellypan replacing the onboard charger, and connecting to the bike with its connector.
+<dl><dd> This is how the DigiNow 2.5 control board listens to BMS and MBB messages and act on them appropriately.</dd></dl></dd>
+<dd> The stock bellypan is not deep enough to enclose the units, so the cooling fans are smaller and the pan is reinstalled over the chargers with bolts and offsets.
+<dl><dd> A custom-engineered pan is in development by DoctorBass, to be released, which doubles as a heatsink.</dd></dl></dd></dl>
+<ul><li> <a class="external text" href="http://electricmotorcycleforum.com/boards/index.php?topic=8769.msg74786#msg74786" rel="nofollow">One loosely documented installation experience</a> by <a class="wb" href="https://web.archive.org/web/2025/https://zeromanual.com/wiki/User%3AAshnazg" title="Not archived locally – opens the Wayback Machine">Ashnazg</a></li></ul>
+<dl><dt>Startup</dt></dl>
+<ol><li> Connect the power source to a J inlet.</li>
+<li> Confirm startup sequence for the state:
+<ul><li> Contactors (one or both installed batteries) should click shut if not already.</li>
+<li> Instrument cluster engages charging green flashing indicator</li>
+<li> Instrument cluster shows time to charge.
+<dl><dd> Expect this to start as <code>00:00</code> and slowly converge from a very high number of hours to an expected value as power increases at the configured ramp rate.</dd></dl></li></ul></li>
+<li> Listen for cooling fan engagement.</li></ol>
+<dl><dt>Monitoring</dt></dl>
+<ol><li> Download a serial Bluetooth (LE) console emulator.
+<dl><dt> Examples</dt>
+<dd> (Used below) <a class="external text" href="https://play.google.com/store/apps/details?id=de.kai_morich.serial_bluetooth_terminal&amp;hl=en_US" rel="nofollow">Serial Bluetooth Terminal</a> app for android</dd>
+<dd> <a class="external text" href="https://itunes.apple.com/us/app/hm10-bluetooth-serial-pro/id1221924372?ls=1&amp;mt=8" rel="nofollow">HM10 Bluetooth Serial Pro</a> app for iOS</dd></dl></li>
+<li> Open the app and select the <b>Menu</b> button in the top left corner, then <b>Devices</b>, then <b>Bluetooth LE</b></li>
+<li> Plug in the charging system / motorcycle to a power source</li>
+<li> Press <b>scan</b> on the app on your phone</li>
+<li> You should see a device discovered which includes <b>SCv2</b> in it's name, select that device, the left side of the menu item should turn green</li>
+<li> Press the <b>menu</b> button again, then <b>Terminal</b></li>
+<li> Once in the <b>Terminal</b> View, press the <b>connect</b> button on the top right hand corner to the left of the trash can icon</li>
+<li> The terminal should indicate a successful connection and there will be CSV output approximately once a second</li></ol>
+<dl><dt>Event Example</dt></dl>
+<p>For a ZF13.0 with 3.3 Power Tank and 1 DigiNow charger at 110V:
+</p>
+<pre>1032,1032,1032,957,10,3,104,26,130,20,20,21,3,9900,9900,0,50,3
+</pre>
+<table class="wikitable">
+<caption> Message Decoding
+</caption>
+<tr>
+<th colspan="9">BMS info
+</th>
+<th colspan="9">Charger info
+</th></tr>
+<tr>
+<th colspan="3">Voltage
+</th>
+<th colspan="3">Current
+</th>
+<th colspan="3">Capacity
+</th>
+<th colspan="3">Temperature
+</th>
+<th>
+</th>
+<th colspan="4">Power
+</th>
+<th>
+</th></tr>
+<tr>
+<th>V<sub>min</sub>
+</th>
+<th>V<sub>0</sub>
+</th>
+<th>V<sub>1</sub>
+</th>
+<th>I<sub>T</sub>
+</th>
+<th>I<sub>0</sub>
+</th>
+<th>I<sub>1</sub>
+</th>
+<th>C<sub>0</sub>
+</th>
+<th>C<sub>1</sub>
+</th>
+<th>C<sub>T</sub>
+</th>
+<th>T<sub>1</sub>
+</th>
+<th>T<sub>2</sub>
+</th>
+<th>T<sub>3</sub>
+</th>
+<th>N
+</th>
+<th>P<sub>T</sub>
+</th>
+<th>P
+</th>
+<th>O
+</th>
+<th>∂P
+</th>
+<th>v
+</th></tr>
+<tr>
+<td>1032</td>
+<td>1032</td>
+<td>1032</td>
+<td>957</td>
+<td>10</td>
+<td>3</td>
+<td>104</td>
+<td>26</td>
+<td>130</td>
+<td>20</td>
+<td>20</td>
+<td>21</td>
+<td>3</td>
+<td>9900</td>
+<td>9900</td>
+<td>0</td>
+<td>50</td>
+<td>3
+</td></tr></table>
+<table class="wikitable">
+<caption> Event Fields
+</caption>
+<tr>
+<th>Var
+</th>
+<th>Label
+</th>
+<th>Source
+</th>
+<th>Unit
+</th></tr>
+<tr>
+<td><code>V<sub>min</sub></code>
+</td>
+<td>Battery voltage used
+</td>
+<td>min(V0, V1)
+</td>
+<td>0.1VDC
+</td></tr>
+<tr>
+<td><code>V<sub>0</sub></code>
+</td>
+<td>Battery voltage
+</td>
+<td>BMS<sub>0</sub>
+</td>
+<td>0.1VDC
+</td></tr>
+<tr>
+<td><code>V<sub>1</sub></code>
+</td>
+<td>Battery voltage
+</td>
+<td>BMS<sub>1</sub>
+</td>
+<td>0.1VDC
+</td></tr>
+<tr>
+<td><code>I<sub>T</sub></code>
+</td>
+<td>Target total charging current
+</td>
+<td>(Dynamic)
+</td>
+<td>0.1ADC
+</td></tr>
+<tr>
+<td><code>I<sub>0</sub></code>
+</td>
+<td>Battery current
+</td>
+<td>BMS<sub>0</sub>
+</td>
+<td>1ADC
+</td></tr>
+<tr>
+<td><code>I<sub>1</sub></code>
+</td>
+<td>Battery current
+</td>
+<td>BMS<sub>1</sub>
+</td>
+<td>1ADC
+</td></tr>
+<tr>
+<td><code>C<sub>0</sub></code>
+</td>
+<td>Battery capacity
+</td>
+<td>BMS<sub>0</sub>
+</td>
+<td>1Ah
+</td></tr>
+<tr>
+<td><code>C<sub>1</sub></code>
+</td>
+<td>Battery capacity
+</td>
+<td>BMS<sub>1</sub>
+</td>
+<td>1Ah
+</td></tr>
+<tr>
+<td><code>C<sub>T</sub></code>
+</td>
+<td>Total battery capacity
+</td>
+<td>C<sub>0</sub>+C<sub>1</sub>
+</td>
+<td>1Ah
+</td></tr>
+<tr>
+<td><code>T<sub>0</sub></code>
+</td>
+<td>BMS0 Lowest Cell Temperature
+</td>
+<td>BMS<sub>0</sub>
+</td>
+<td>1℃
+</td></tr>
+<tr>
+<td><code>T<sub>0</sub></code>
+</td>
+<td>BMS0 Highest Cell Temperature
+</td>
+<td>BMS<sub>0</sub>
+</td>
+<td>1℃
+</td></tr>
+<tr>
+<td><code>T<sub>1</sub></code>
+</td>
+<td>BMS1 Lowest Cell Temperature
+</td>
+<td>BMS<sub>1</sub>
+</td>
+<td>1℃
+</td></tr>
+<tr>
+<td><code>T<sub>1</sub></code>
+</td>
+<td>BMS1 Highest Cell Temperature
+</td>
+<td>BMS<sub>1</sub>
+</td>
+<td>1℃
+</td></tr>
+<tr>
+<td><code>N</code>
+</td>
+<td>Number of chargers acknowledging
+</td>
+<td>Configuration
+</td>
+<td>1 charger
+</td></tr>
+<tr>
+<td><code>P<sub>T</sub></code>
+</td>
+<td>Target total charging power
+</td>
+<td>Configuration
+</td>
+<td>1W
+</td></tr>
+<tr>
+<td><code>P</code>
+</td>
+<td>Requested total charging power
+</td>
+<td>(Dynamic) ≤P<sub>T</sub>
+</td>
+<td>1W
+</td></tr>
+<tr>
+<td><code>O</code>
+</td>
+<td>Capacity override flag
+</td>
+<td>Configuration
+</td>
+<td>1=override
+</td></tr>
+<tr>
+<td><code>∂P</code>
+</td>
+<td>Charging power ramp rate
+</td>
+<td>Configuration
+</td>
+<td>1W/sec
+</td></tr>
+<tr>
+<td><code>v</code>
+</td>
+<td>Control Board Firmware Version
+</td>
+<td>(Fixed)
+</td></tr></table>
+<p><br/>
+</p>
+<dl><dt>Adjustment</dt></dl>
+<ol><li> Use the steps above to begin monitoring the charger.</li>
+<li> Enter a CSV string corresponding to the following second-hand specification:
+<dl><dd> <code><b>V<sub>limit</sub></b>,<b>I<sub>limit</sub></b>,<b>N</b>,<b>P<sub>target</sub></b>,<b>O</b>,<b>∂P</b></code></dd></dl>
+<ul><li> <code>V<sub>limit</sub></code>: target voltage
+<dl><dd> in units of 0.1V, so 1164 = 116.4V</dd></dl></li>
+<li> <code>I<sub>limit</sub></code>: battery current limit
+<dl><dd> Use the contactor C-rate limit ≈ sum of Ah-rating of all BMS units attached</dd></dl></li>
+<li> <code>N</code>: number of chargers <i>assumed! </i>
+<dl><dd> The controller broadcasts a message that all chargers should respond to, dividing the power target below by this number.</dd></dl></li>
+<li> <code>P<sub>target</sub></code>: target total wattage across all listening chargers</li>
+<li> <code>O</code>: 1C+ flag
+<dl><dd> <b>Always</b> use 0 unless you've bypassed the contactor!</dd></dl></li>
+<li> <code>∂P</code>: power ramp rate (W/sec)
+<dl><dd> This limits power level adjustments unless there's an emergent condition requiring fast ramp-down.</dd></dl></li></ul></li>
+<li> Select or compose an appropriate CSV string for your setup.</li>
+<li> Input it in the entry at the bottom of the app</li>
+<li> Send it to the charger by pressing the arrow button to the right of the entry</li>
+<li> Observe either through the <a class="" href="Official_Mobile_Application.html" title="Official Mobile Application">Zero app</a> or some meter that the actual wattage is as desired.</li></ol>
+<dl><dt>Example CSV config messages</dt>
+<dd></dd></dl>
+<ul><li>1.3kW wall charging
+<dl><dd> <code>1164,104,2,1300,0,50</code></dd>
+<dd> This charges a 104Ah pack to 116.4V, assumes 2 charging units connected, distributes 1300W=1.3kW between them, no contactor bypass, and only changes power by 50W/sec
+<dl><dd> The controller broadcasts a 650W message and assumes 2 chargers will implement it.</dd></dl></dd></dl></li>
+<li>6.6kW EV station charging
+<dl><dd> <code>1164,104,2,6600,0,50</code></dd>
+<dd> Per above, but targets 6600W=6.6kW across 2 chargers
+<dl><dd> The controller broadcasts a 3300W=3.3kW message and assumes 2 chargers will implement it.</dd></dl></dd></dl></li>
+<li>9.9kW EV station charging (if you have 3 units):
+<dl><dd> <code>1164,104,3,9900,0,50</code></dd>
+<dd> Per above, but targets 9900W=9.9kW across 3 chargers
+<dl><dd> The controller broadcasts a 3300W=3.3kW message and assumes 3 chargers will implement it.</dd></dl></dd></dl></li></ul>
+<dl><dt>References</dt>
+<dd> <a class="external text" href="http://electricmotorcycleforum.com/boards/index.php?topic=8049" rel="nofollow">EMF announcement of DigiNow SuperCharger v2.5</a></dd>
+<dd> <a class="external text" href="https://www.facebook.com/digiNowInc/posts/1660500230736662" rel="nofollow">Facebook announcement of DigiNow SuperCharger v2.5</a></dd>
+<dd> <a class="external text" href="https://docs.google.com/document/d/1v6TCy0-hWS1JeOw3c31s_geXmEMC9xpkyGWRmE_pGYU/edit" rel="nofollow">Third-party Google Doc incompletely documenting v2.5</a> by <a class="wb" href="https://web.archive.org/web/2025/https://zeromanual.com/wiki/User%3ABrianTRice" title="Not archived locally – opens the Wayback Machine">BrianTRice</a></dd></dl>
+<!-- 
+NewPP limit report
+Cached time: 20250819112529
+Cache expiry: 0
+Dynamic content: true
+CPU time usage: 0.013 seconds
+Real time usage: 0.013 seconds
+Preprocessor visited node count: 7/1000000
+Preprocessor generated node count: 66/1000000
+Post‐expand include size: 78/2097152 bytes
+Template argument size: 0/2097152 bytes
+Highest expansion depth: 2/40
+Expensive parser function count: 0/100
+-->
+<!-- 
+Transclusion expansion time report (%,ms,calls,template)
+100.00%    0.000      1 - -total
+-->
+</div>
+<div class="cats">Categories: <a href="Category--Charger.html">Charger</a> · <a href="Category--Discontinued_Product.html">Discontinued Product</a></div>
+</main></body></html>

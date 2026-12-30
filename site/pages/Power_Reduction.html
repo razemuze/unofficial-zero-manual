@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Power Reduction – Unofficial Zero Manual</title>
+<link rel="stylesheet" href="../style.css"></head><body>
+<header class="top"><a href="../index.html">⚡ Unofficial Zero Manual (offline)</a>
+<form action="../index.html" method="get" style="flex:1;display:flex"><input name="q" placeholder="Search all pages…"></form></header>
+<main><h1>Power Reduction<span class="badge general">All models / general</span></h1>
+<div class="meta">Archived copy · This page was last modified on 31 March 2020, at 02:24. · <a href="https://web.archive.org/web/20201124201043/https://zeromanual.com/wiki/Power_Reduction">Wayback source</a></div>
+<div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><p>This describes any riding situation where the relationship between throttle input and power is diminished.
+</p>
+<dl><dt>Effects</dt></dl>
+<ul><li> The rate of power onset with throttle input is reduced.</li>
+<li> The limit of power at full throttle twist is reduced.</li></ul>
+<dl><dt>Potential Causes</dt></dl>
+<ul><li> The direct cause is typically current limiting by the <a class="mw-redirect" href="Main_Bike_Board.html" title="MBB">MBB</a> and/or <a class="" href="Gen2__Motor_Controller.html" title="Gen2/Motor Controller">controller</a>.</li>
+<li> <b>Low battery voltages</b> at low SoC can trigger current limiting.
+<dl><dd> Power (kW) = Current (A) × Voltage (V)</dd>
+<dd> So, a given power demand will require more current at low voltage than at higher voltages.</dd>
+<dd> The MBB and/or controller typically impose current limits on the main power bus for performance models (SR, DSR, FX, and FXS) at SoC below roughly 40%.</dd>
+<dd> Very low voltages (below 96V?) will trigger significant power reductions.</dd></dl></li>
+<li> <b>Cold battery temperatures</b> can trigger current limiting, since internal resistance rises at low internal temperatures.</li>
+<li> <b>High battery temperatures</b> can trigger current limiting directly.
+<dl><dd> The MBB will limit current to reduce internal heating of the battery.</dd>
+<dd> Often, very hot ambient temperatures can reduce the battery's ability to cool itself while riding, which makes this condition easier to trigger.</dd></dl></li></ul>
+<dl><dt>Potential Solutions</dt></dl>
+<ul><li> For <b>low battery voltages</b>, charge the bike to get more/full power.</li>
+<li> For <b>low battery temperatures</b>, riding at slow speed while monitoring battery temperature can raise its temperature until the condition clears.</li>
+<li> For <b>high battery temperatures</b>, successive year builds of the battery typically offer lower lower internal resistance.
+<dl><dd> Basically, a newer bike will be more robust against current limiting conditions by not heating up as readily.</dd></dl></li></ul>
+<dl><dt>References</dt></dl>
+<ul><li> From EMF:</li></ul>
+<blockquote>
+<dl><dd> ... higher internal resistance of the battery at colder temperatures causing current limiting, ... It can be a little disconcerting when this happens right as I am trying to overtake slower vehicles.</dd>
+<dd> You can even see that in the logs.
+<dl><dd> You'll see entries <code>discharge current limited (XX%)</code>.</dd>
+<dd> That tells you the percentage the power (=battery current) has been limited to, because of the high voltage sag due to higher internal resistance because of the cold.</dd></dl></dd>
+<dd> Right behind that you will read a <code>MinCell</code> entry
+<dl><dd> this one tells you which cell was the weakest and caused the limitation and with what voltage.</dd></dl></dd>
+<dd> The limitation of power is directly related to topspeed, as you need more power the faster you ride.</dd></dl>
+</blockquote>
+<!-- 
+NewPP limit report
+Cached time: 20201124201043
+Cache expiry: 86400
+Dynamic content: false
+CPU time usage: 0.013 seconds
+Real time usage: 0.013 seconds
+Preprocessor visited node count: 1/1000000
+Preprocessor generated node count: 4/1000000
+Post‐expand include size: 0/2097152 bytes
+Template argument size: 0/2097152 bytes
+Highest expansion depth: 1/40
+Expensive parser function count: 0/100
+-->
+<!-- 
+Transclusion expansion time report (%,ms,calls,template)
+100.00%    0.000      1 - -total
+-->
+<!-- Saved in parser cache with key fastgm_mediawiki1465250065:pcache:idhash:1021-0!*!0!*!*!*!* and timestamp 20201124201043 and revision id 6122
+ -->
+</div>
+<div class="cats">Categories: <a href="Category--Performance_Issue.html">Performance Issue</a></div>
+</main></body></html>

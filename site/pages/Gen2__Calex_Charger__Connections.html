@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gen2/Calex Charger/Connections – Unofficial Zero Manual</title>
+<link rel="stylesheet" href="../style.css"></head><body>
+<header class="top"><a href="../index.html">⚡ Unofficial Zero Manual (offline)</a>
+<form action="../index.html" method="get" style="flex:1;display:flex"><input name="q" placeholder="Search all pages…"></form></header>
+<main><h1>Gen2/Calex Charger/Connections<span class="badge gen2">Gen 2 (2013–2022 S/DS/SR/DSR/FX/FXS)</span></h1>
+<div class="meta">Archived copy · This page was last modified on 4 December 2019, at 00:35. · <a href="https://web.archive.org/web/20241207114835/https://zeromanual.com/wiki/Gen2/Calex_Charger/Connections">Wayback source</a></div>
+<div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><dl><dt>Calex Charger Connections</dt>
+<dd> AC input is an IEC-60320 C13 inlet.</dd>
+<dd> DC output is an <a class="mw-redirect" href="Anderson_Power_Products.html" title="Anderson connector">Anderson</a> <a class="external text" href="http://www.andersonpower.com/us/en/products/sbs/sbs-50.aspx" rel="nofollow">SBS50-BRN</a>, but it seems to be a narrower pin pitch with no center data pin set.</dd>
+<dd> CANbus signal interface is a JAE MX23A18NF1 connector (applies to the Calex, not the Mean Wells!)</dd></dl>
+<table class="wikitable">
+<caption> CAN signal pins per GWP data sheet
+</caption>
+<tr>
+<th>Pin
+</th>
+<th>Function
+</th></tr>
+<tr>
+<td>4
+</td>
+<td>CAN ground
+</td></tr>
+<tr>
+<td>5
+</td>
+<td>CAN +5V power
+</td></tr>
+<tr>
+<td>6
+</td>
+<td>CAN Dominant Low
+</td></tr>
+<tr>
+<td>7
+</td>
+<td>CAN Dominant High
+</td></tr>
+<tr>
+<td>10
+</td>
+<td>ob_charger_attached_n [charger_attached]
+</td></tr>
+<tr>
+<td>11
+</td>
+<td>ob_charger_attached_n [charger_attached]
+</td></tr>
+<tr>
+<td>12
+</td>
+<td>charger_en_0 [charger_en_n]
+</td></tr>
+<tr>
+<td>13
+</td>
+<td>ob_charger_ref_0 [charger_gnd_ref]
+</td></tr></table>
+<dl><dt>CANbus wiring</dt>
+<dd>Adapted from an examination of the wiring on a 2014 SR: <a class="external text" href="http://electricmotorcycleforum.com/boards/index.php?topic=6167" rel="nofollow">Onboard charger wiring for 2014 and 2015+</a> for the Calex.</dd>
+<dd>When the onboard charger is plugged in and powered on the onboard charger pushes:
+<ul><li> 5V and 48mA through the Charger attached Pin #11.</li>
+<li> 5V and 26mA through the Charger enabled Pin #12.</li></ul></dd>
+<dd>The 5V ground reference is Pin #13 which is battery negative.</dd>
+<dd>With this knowledge, another onboard charger solution can be wired to function as follows:
+<ol><li> Run a separate circuit that when triggered pushes 5V ~50mA through pin#11 (attached charger) with the other end of the 5V circuit connected to the battery negative pin #13.</li>
+<li> When this is triggered, the bike shows the battery state of charge % and charge time remaining, closes the contactor and allows charging - through the accessory charging port, the onboard charger port or via the Sevcon battery terminals for high power charging.</li>
+<li> Upon completion of charging, the 5V can be switched off and the charge level and time remaining switch off and the contactor opens just as with the onboard charger.</li>
+<li> The bike can be keyed on and ridden away as normal.</li></ol></dd>
+<dd> Using this method there is no need to leave the bike on when charging via the accessory charging port or the controller battery-side cables, or if you are using the <a href="#Accessory_Charging_Port">accessory charging port</a> without triggering the auxiliary pin on the accessory charging port's Anderson SBS75XBRN.
+<dl><dt>NOTE</dt>
+<dd> For 2015 onwards, the charger install uses additional wiring which may have a different approach using CAN signals, so it may require a different approach.</dd></dl></dd></dl>
+<!-- 
+NewPP limit report
+Cached time: 20241207114835
+Cache expiry: 86400
+Dynamic content: false
+CPU time usage: 0.006 seconds
+Real time usage: 0.007 seconds
+Preprocessor visited node count: 1/1000000
+Preprocessor generated node count: 12/1000000
+Post‐expand include size: 0/2097152 bytes
+Template argument size: 0/2097152 bytes
+Highest expansion depth: 1/40
+Expensive parser function count: 0/100
+-->
+<!-- 
+Transclusion expansion time report (%,ms,calls,template)
+100.00%    0.000      1 - -total
+-->
+<!-- Saved in parser cache with key fastgm_mediawiki1465250065:pcache:idhash:1335-0!*!0!*!*!*!* and timestamp 20241207114835 and revision id 5141
+ -->
+</div>
+
+</main></body></html>

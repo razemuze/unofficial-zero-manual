@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Z-Force Motor/Limits – Unofficial Zero Manual</title>
+<link rel="stylesheet" href="../style.css"></head><body>
+<header class="top"><a href="../index.html">⚡ Unofficial Zero Manual (offline)</a>
+<form action="../index.html" method="get" style="flex:1;display:flex"><input name="q" placeholder="Search all pages…"></form></header>
+<main><h1>Z-Force Motor/Limits<span class="badge general">All models / general</span></h1>
+<div class="meta">Archived copy · This page was last modified on 5 December 2019, at 01:36. · <a href="https://web.archive.org/web/20260330002207/https://zeromanual.com/wiki/Z-Force_Motor/Limits">Wayback source</a></div>
+<div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><p>The following regards what engineering constraints limit the power and RPM of the (IPM) Z-Force motor. Pre-IPM motors generated more heat for a given amount of power, so cooling was usually the first concern, but the IPM design pushes the frontier further so the topic is worth addressing.
+</p>
+<dl><dt>RPM</dt>
+<dd> The Z-Force motor is design-limited to 6,000 RPM as follows.</dd>
+<dd> RPM is primarily limited by the inductance of the motor windings.</dd>
+<dd> At low RPM, under full throttle, the current through the driven phase(s) of the motor ramps up from 0 to the maximum allowed by the controller pretty quickly, and you get full torque because you've got full current.</dd>
+<dd> But the faster the motor turns, the faster the motor controller has to cycle the phases of the motor on and off, and eventually, you reach a point where there's not enough time (because of the inductance of the motor windings) for the current to ramp up to maximum before that phase has to be turned off and the next phase cycled on.</dd>
+<dd> At that point, power starts to drop off, so very shortly after that, the motor won't have enough torque or power left to drive the load.</dd>
+<dd> The mechanics of the motor could easily have been designed for higher RPM, but there's no point since you'll be current-limited anyhow.</dd></dl>
+<dl><dt>Torque / Power</dt>
+<dd> The easiest way to get more torque, and thereby more power (since power is proportional to torque times RPM), is to pump more current through the motor.</dd>
+<dd> Several things can bottleneck that effort:
+<ul><li> First, the motor windings have a DC resistance because they're copper wires with fixed gauges and lengths.</li>
+<li> The bike's wiring external to the motor also has some DC resistance in it.</li>
+<li> If you apply more voltage to a fixed DC resistance, you'll get more current, but the batteries only give you ~110VDC to play with....and of course, the battery has a current limit of its own.</li>
+<li> You'll need to be sure the controller can handle the current as well; you won't go very fast once you smoke the controller.</li>
+<li> Since the motor rotates and therefore the windings have to be commutated (driven on and off in the proper sequence and speed), the motor's inductance also comes into play as discussed above about RPM.</li>
+<li> You could change some of this stuff fairly easily (higher-gauge wiring is pretty simple, though might be tough to fit in some of the tight confines the Zero's wiring is routed through), but other things are more difficult.</li>
+<li> To reduce the motor winding's DC resistance, you'd want to use heavier wire, but you wouldn't be able to get as many turns onto the same coil form.</li>
+<li> Fewer turns would create less inductance, which also helps allow higher current levels, but fewer turns also results in a weaker magnetic field for the same current, so you might actually reduce the torque the motor puts out.</li>
+<li> Then you'd also need to be sure you don't over-current the controller, or the batteries, and cooling everything involved becomes an additional topic.</li></ul></dd>
+<dd> It's kind of like asking what's the highest VO2 max an athlete can put out.
+<ul><li> It's not just about his lungs, it's about his heart, his muscles, his metabolism at a microscopic level, even about his mental attitude.</li>
+<li> Tweak any one thing and the system's whole balance shifts.</li>
+<li> That's why engineers make the medium-sized bucks!</li></ul></dd></dl>
+<dl><dt>Speed</dt>
+<dd> Vehicle top speed can only be altered by the gearing (sprocket ratios).</dd>
+<dd> Power output is not affected by gearing; only torque is.</dd>
+<dd> So, a ratio yielding a higher top speed will result in lower torques throughout the range, resulting in slower accelerations from start.</dd></dl>
+<dl><dt>References</dt>
+<dd> <a class="external text" href="http://electricmotorcycleforum.com/boards/index.php?topic=7208.0" rel="nofollow">What is the limit of a Zero motor?</a></dd></dl>
+<!-- 
+NewPP limit report
+Cached time: 20260330002209
+Cache expiry: 0
+Dynamic content: true
+CPU time usage: 0.004 seconds
+Real time usage: 0.016 seconds
+Preprocessor visited node count: 1/1000000
+Preprocessor generated node count: 12/1000000
+Post‐expand include size: 0/2097152 bytes
+Template argument size: 0/2097152 bytes
+Highest expansion depth: 1/40
+Expensive parser function count: 0/100
+-->
+<!-- 
+Transclusion expansion time report (%,ms,calls,template)
+100.00%    0.000      1 - -total
+-->
+</div>
+
+</main></body></html>

@@ -1,0 +1,613 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gen2/Error Codes – Unofficial Zero Manual</title>
+<link rel="stylesheet" href="../style.css"></head><body>
+<header class="top"><a href="../index.html">⚡ Unofficial Zero Manual (offline)</a>
+<form action="../index.html" method="get" style="flex:1;display:flex"><input name="q" placeholder="Search all pages…"></form></header>
+<main><h1>Gen2/Error Codes<span class="badge gen2">Gen 2 (2013–2022 S/DS/SR/DSR/FX/FXS)</span></h1>
+<div class="meta">Archived copy · This page was last modified on 1 May 2020, at 00:47. · <a href="https://web.archive.org/web/20250321034648/https://zeromanual.com/wiki/Gen2/Error_Codes">Wayback source</a></div>
+<div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><p>Switch the <a class="" href="Gen2__Instrument_Cluster.html" title="Gen2/Instrument Cluster">dash</a> display 1 to the error code display to see a cycling list of the 2-digit error codes currently in effect.
+</p>
+<dl><dd> Check the <a class="" href="Official_Owners_Manual.html" title="Official Owners Manual">official manual</a> for what they mean; some are normal safety interlocks and others are about various systems.</dd>
+<dd> The following are paraphrased interpretations of those codes with (progressively) some basic troubleshooting leads to follow.</dd></dl>
+<p><br/>
+</p>
+<table class="wikitable mw-collapsible filterable">
+<caption>Error Codes
+</caption>
+<tr>
+<th class="unfilterable"> Code
+</th>
+<th class="unfilterable"> Description (official)
+</th>
+<th> Manual Section
+</th>
+<th class="unfilterable"> Community Notes
+</th></tr>
+<tr id="0">
+<td><a href="#0">0</a> </td>
+<td>No Error
+</td>
+<td>
+</td>
+<td>Almost abnormally normal!
+</td></tr>
+<tr id="1">
+<td><a href="#1">1</a> </td>
+<td>High <a class="" href="Throttle.html" title="Throttle">Throttle</a>
+</td>
+<td><a class="" href="Throttle.html" title="Throttle">Throttle</a>
+</td>
+<td>Likely throttle connection or potentiometer issue
+</td></tr>
+<tr id="2">
+<td><a href="#2">2</a>
+</td>
+<td><a class="" href="Z-Force_Motor.html" title="Z-Force Motor">Motor</a> Temperature Warning Stage 1
+</td>
+<td><a class="" href="Z-Force_Motor.html" title="Z-Force Motor">Motor</a>
+</td>
+<td>Near upper temperature limit; corresponds to blinking temperature light on the dash
+</td></tr>
+<tr id="3">
+<td><a href="#3">3</a>
+</td>
+<td>Motor Temperature Warning Stage 2
+</td>
+<td><a class="" href="Z-Force_Motor.html" title="Z-Force Motor">Motor</a>
+</td>
+<td>Reached upper temperature limit; might involve cutbacks or shutdown
+</td></tr>
+<tr id="4">
+<td><a href="#4">4</a>
+</td>
+<td><a class="" href="Gen2__Motor_Controller.html" title="Gen2/Motor Controller">Controller</a> Temperature Warning Stage 1
+</td>
+<td><a class="" href="Gen2__Motor_Controller.html" title="Gen2/Motor Controller">Controller</a>
+</td>
+<td>Near upper temperature limit; corresponds to blinking temperature light on the dash
+</td></tr>
+<tr id="5">
+<td><a href="#5">5</a>
+</td>
+<td>Controller Temperature Warning Stage 2
+</td>
+<td><a class="" href="Gen2__Motor_Controller.html" title="Gen2/Motor Controller">Controller</a>
+</td>
+<td>Reached upper temperature limit; might involve cutbacks or shutdown
+</td></tr>
+<tr id="6">
+<td><a href="#6">6</a>
+</td>
+<td>BMS Throttle Enable Wire Error
+</td>
+<td><a class="" href="Throttle.html" title="Throttle">Throttle</a>
+</td>
+<td>
+</td></tr>
+<tr id="7">
+<td><a href="#7">7</a>
+</td>
+<td>Low <a class="" href="Battery.html" title="Battery">Battery</a> Voltage
+</td>
+<td><a class="" href="Main_Contactor.html#Contactor_Limits" title="Main Contactor">Contactor Limits</a>
+</td>
+<td>Should only happen near/below 0% SoC or 84V dynamic pack voltage.
+<dl><dd> This can reset for a bit if the bike is powered off for a few minutes; charge ASAP.</dd></dl>
+</td></tr>
+<tr id="8">
+<td><a href="#8">8</a>
+</td>
+<td>High Battery Temperature Status
+</td>
+<td><a class="" href="Main_Contactor.html#Contactor_Limits" title="Main Contactor">Contactor Limits</a>
+</td>
+<td>Can happen during a &gt;4kW charge or while operating at speed in a hot environment.
+<dl><dd> Reduce battery load!</dd></dl>
+</td></tr>
+<tr id="9">
+<td><a href="#9">9</a>
+</td>
+<td>Low Battery Temperature Status
+</td>
+<td><a class="" href="Main_Contactor.html#Contactor_Limits" title="Main Contactor">Contactor Limits</a>
+</td>
+<td>Can happen in winter storage; will prevent charging.
+<dl><dd> Use a space heater or bring the bike inside ASAP to prevent battery damage.</dd></dl>
+</td></tr>
+<tr id="10">
+<td><a href="#10">10</a>
+</td>
+<td>Battery Temperature Warning Stage 1
+</td>
+<td><a class="" href="Main_Contactor.html#Contactor_Limits" title="Main Contactor">Contactor Limits</a>
+</td>
+<td>
+</td></tr>
+<tr id="11">
+<td><a href="#11">11</a>
+</td>
+<td>Battery Temperature Warning Stage 2
+</td>
+<td><a class="" href="Main_Contactor.html#Contactor_Limits" title="Main Contactor">Contactor Limits</a>
+</td>
+<td>
+</td></tr>
+<tr id="12">
+<td><a href="#12">12</a>
+</td>
+<td>Reserve Partition Warning
+</td>
+<td><a class="mw-redirect" href="Main_Bike_Board.html" title="MBB">MBB</a>
+</td>
+<td>
+</td></tr>
+<tr id="13">
+<td><a href="#13">13</a>
+</td>
+<td>Reserve Switch Warning
+</td>
+<td><a class="mw-redirect" href="Main_Bike_Board.html" title="MBB">MBB</a>
+</td>
+<td>
+</td></tr>
+<tr id="14">
+<td><a href="#14">14</a>
+</td>
+<td>Safety Override Active
+</td>
+<td><a class="mw-redirect" href="Main_Bike_Board.html" title="MBB">MBB</a>
+</td>
+<td>
+</td></tr>
+<tr id="15">
+<td><a href="#15">15</a>
+</td>
+<td><a class="" href="Onboard_Charger.html" title="Onboard Charger">Charger</a> Attached But Not Charging
+</td>
+<td><a class="" href="Onboard_Charger.html" title="Onboard Charger">Charger</a>
+</td>
+<td>
+</td></tr>
+<tr id="16">
+<td><a href="#16">16</a>
+</td>
+<td>CIB Contactor Compromised
+</td>
+<td><a class="" href="Main_Contactor.html" title="Main Contactor">Contactor</a>
+</td>
+<td>
+</td></tr>
+<tr id="17">
+<td><a href="#17">17</a>
+</td>
+<td><a class="" href="Onboard_Charger.html" title="Onboard Charger">Charger</a> Error
+</td>
+<td><a class="" href="Onboard_Charger.html" title="Onboard Charger">Charger</a>
+</td>
+<td>
+</td></tr>
+<tr id="18">
+<td><a href="#18">18</a>
+</td>
+<td><a class="" href="Battery.html" title="Battery">Battery</a> Temperature Sensor Fault
+</td>
+<td><a class="mw-redirect" href="Battery_Management_System.html" title="BMS">BMS</a>
+</td>
+<td>
+</td></tr>
+<tr id="19">
+<td><a href="#19">19</a>
+</td>
+<td>High Charge Current
+</td>
+<td><a class="" href="Main_Contactor.html" title="Main Contactor">Contactor</a>
+</td>
+<td>The contactor limit for charging was reached and the BMS opened the contactor.
+<dl><dd> Key the bike off and on to reset.</dd></dl>
+</td></tr>
+<tr id="20">
+<td><a href="#20">20</a>
+</td>
+<td>BMS Low Isolation
+</td>
+<td><a class="mw-redirect" href="Battery_Management_System.html" title="BMS">BMS</a>
+</td></tr>
+<tr id="21">
+<td><a href="#21">21</a>
+</td>
+<td>Board Vpack Error
+</td>
+<td><a class="mw-redirect" href="Battery_Management_System.html" title="BMS">BMS</a>
+</td>
+<td>
+</td></tr>
+<tr id="22">
+<td><a href="#22">22</a>
+</td>
+<td>Board Temperature Error
+</td>
+<td><a class="mw-redirect" href="Main_Bike_Board.html" title="MBB">MBB</a> or <a class="mw-redirect" href="Battery_Management_System.html" title="BMS">BMS</a>
+</td>
+<td>
+</td></tr>
+<tr id="23">
+<td><a href="#23">23</a>
+</td>
+<td>Post Error
+</td>
+<td><a class="mw-redirect" href="Main_Bike_Board.html" title="MBB">MBB</a> or <a class="mw-redirect" href="Battery_Management_System.html" title="BMS">BMS</a>
+</td>
+<td>Power-On Self Test diagnostic result
+</td></tr>
+<tr id="24">
+<td><a href="#24">24</a>
+</td>
+<td>Startup Error
+</td>
+<td><a class="mw-redirect" href="Main_Bike_Board.html" title="MBB">MBB</a> or <a class="mw-redirect" href="Battery_Management_System.html" title="BMS">BMS</a>
+</td>
+<td>Firmware boot diagnostic result
+</td></tr>
+<tr id="25">
+<td><a href="#25">25</a>
+</td>
+<td>Contactor Open Warning
+</td>
+<td><a class="" href="Main_Contactor.html" title="Main Contactor">Contactor</a>
+</td>
+<td>This indicates the contactor is open.
+<dl><dd> This may be appropriate given what safety interlocks are in play.</dd></dl>
+</td></tr>
+<tr id="26">
+<td><a href="#26">26</a>
+</td>
+<td>Contactor Welded Error
+</td>
+<td><a class="" href="Main_Contactor.html" title="Main Contactor">Contactor</a>
+</td>
+<td>Only 2013 models have contactors that can realistically weld shut
+<dl><dd> The code indicates battery voltage on the power harness or bus when there shouldn't be any.</dd></dl>
+</td></tr>
+<tr id="27">
+<td><a href="#27">27</a>
+</td>
+<td><a class="" href="BMS__Precharge.html" title="BMS/Precharge">Precharge</a> Error
+</td>
+<td><a class="" href="BMS__Precharge.html" title="BMS/Precharge">Precharge</a>
+</td>
+<td>Indicates bus voltage didn't climb enough in the required time period to close the contactor safely.
+<dl><dd> Try keying the bike off and on again over a period of a few seconds to retry.</dd></dl>
+</td></tr>
+<tr id="28">
+<td><a href="#28">28</a>
+</td>
+<td><a class="mw-redirect" href="Battery_Management_System.html" title="BMS">BMS</a> Isolation Fault
+</td>
+<td><a class="mw-redirect" href="Battery_Management_System.html" title="BMS">BMS</a>
+</td>
+<td>Indicates any kind of ground indication as measured by various BMS circuits.
+</td></tr>
+<tr id="29">
+<td><a href="#29">29</a>
+</td>
+<td><a class="mw-redirect" href="Battery_Management_System.html" title="BMS">BMS</a> Isolation Danger
+</td>
+<td><a class="mw-redirect" href="Battery_Management_System.html" title="BMS">BMS</a>
+</td>
+<td>Indicates a ground indication as measured by various BMS circuits.
+<dl><dd> The BMS protects itself by opening the contactor.</dd></dl>
+</td></tr>
+<tr id="30">
+<td><a href="#30">30</a>
+</td>
+<td><a class="mw-redirect" href="Battery_Management_System.html" title="BMS">BMS</a> CAN Error
+</td>
+<td><a class="mw-redirect" href="Battery_Management_System.html" title="BMS">BMS</a>
+</td>
+<td>CAN bus error to/from the BMS, as reported by the MBB?
+</td></tr>
+<tr id="31">
+<td><a href="#31">31</a>
+</td>
+<td><a class="" href="Gen2__Motor_Controller.html" title="Gen2/Motor Controller">SEVCON</a> CAN Error
+</td>
+<td><a class="" href="Gen2__Motor_Controller.html" title="Gen2/Motor Controller">Controller</a>
+</td>
+<td>CAN bus error to/from the Sevcon controller, as reported by the MBB?
+</td></tr>
+<tr id="32">
+<td><a href="#32">32</a>
+</td>
+<td>Module Variance Too High
+</td>
+<td><a class="mw-redirect" href="Battery_Management_System.html" title="BMS">BMS</a>
+</td>
+<td>Indicates that a module within the power pack is varying too much from its siblings (voltage? current?).
+<dl><dd> Provide a balancing charge with the onboard charger or any &lt;0.4C charger.</dd></dl>
+</td></tr>
+<tr id="33">
+<td><a href="#33">33</a>
+</td>
+<td>SEVCON Error Turn Off
+</td>
+<td><a class="" href="Gen2__Motor_Controller.html" title="Gen2/Motor Controller">Controller</a>
+</td>
+<td>
+</td></tr>
+<tr id="34">
+<td><a href="#34">34</a>
+</td>
+<td>Charge Error Turn Off
+</td>
+<td><a class="" href="Onboard_Charger.html" title="Onboard Charger">Charger</a>
+</td>
+<td>
+</td></tr>
+<tr id="35">
+<td><a href="#35">35</a>
+</td>
+<td><a class="" href="BMS_CANBus_Loopback.html" title="BMS CANBus Loopback">Loopback</a> Error
+</td>
+<td><a class="" href="Power_Tank.html" title="Power Tank">Power Tank</a>
+</td>
+<td> The connector for BMS1 (<a class="" href="Power_Tank.html" title="Power Tank">Power Tank</a> or <a class="" href="Power_Pack_Module.html" title="Power Pack Module">Power Pack Module</a>) does not have a connected BMS or a <a class="" href="Loopback_Blanking_Plug.html" title="Loopback Blanking Plug">blanking plug</a> with <a class="" href="BMS_CANBus_Loopback.html" title="BMS CANBus Loopback">loopback</a> wiring installed.
+</td></tr>
+<tr id="36">
+<td><a href="#36">36</a>
+</td>
+<td>Board 5V Error
+</td>
+<td><a class="mw-redirect" href="Main_Bike_Board.html" title="MBB">MBB</a>
+</td>
+<td>MBB fault providing 5V micro-power (what's affected?)
+</td></tr>
+<tr id="37">
+<td><a href="#37">37</a>
+</td>
+<td>Board 3.3V Error
+</td>
+<td><a class="mw-redirect" href="Main_Bike_Board.html" title="MBB">MBB</a>
+</td>
+<td>MBB fault providing 3.3V micro-power
+<dl><dd> Pre-2017 OBD-II affected - otherwise just a type of sensing feedback</dd></dl>
+</td></tr>
+<tr id="38">
+<td><a href="#38">38</a>
+</td>
+<td>Idle Turn Off
+</td>
+<td><a class="mw-redirect" href="Main_Bike_Board.html" title="MBB">MBB</a>
+</td>
+<td>The MBB timeout for detecting an idle control state has been activated, opening the contactor.
+<dl><dd> Reset by keying the bike off and on.</dd></dl>
+</td></tr>
+<tr id="39">
+<td><a href="#39">39</a>
+</td>
+<td><a class="" href="Throttle.html" title="Throttle">Throttle</a> Out Of Range Disable
+</td>
+<td><a class="" href="Throttle.html" title="Throttle">Throttle</a>
+</td>
+<td>The throttle's electric signal safeguard is active
+</td></tr>
+<tr id="40">
+<td><a href="#40">40</a>
+</td>
+<td>BMS Throttle En Wire Disable
+</td>
+<td><a class="" href="Throttle.html" title="Throttle">Throttle</a>
+</td>
+<td>The throttle's enable wire safeguard(?) is active
+</td></tr>
+<tr id="41">
+<td><a href="#41">41</a>
+</td>
+<td>Low Battery Voltage Disable
+</td>
+<td><a class="" href="Main_Contactor.html#Contactor_Limits" title="Main Contactor">Contactor Limits</a>
+</td>
+<td>The low battery voltage safeguard is active
+</td></tr>
+<tr id="42">
+<td><a href="#42">42</a>
+</td>
+<td>High Battery Temperature Status Disable
+</td>
+<td><a class="" href="Main_Contactor.html#Contactor_Limits" title="Main Contactor">Contactor Limits</a>
+</td>
+<td>The high battery temperature safeguard is active
+</td></tr>
+<tr id="43">
+<td><a href="#43">43</a>
+</td>
+<td>Low Battery Temperature Status Disable
+</td>
+<td><a class="" href="Main_Contactor.html#Contactor_Limits" title="Main Contactor">Contactor Limits</a>
+</td>
+<td>The low battery temperature safeguard is active
+</td></tr>
+<tr id="44">
+<td><a href="#44">44</a>
+</td>
+<td>Kill Switch Disable
+</td>
+<td><a class="mw-redirect" href="Main_Bike_Board.html" title="MBB">MBB</a>
+</td>
+<td>The kill switch safeguard is active
+</td></tr>
+<tr id="45">
+<td><a href="#45">45</a>
+</td>
+<td>Kickstand Switch Disable
+</td>
+<td><a class="mw-redirect" href="Main_Bike_Board.html" title="MBB">MBB</a>
+</td>
+<td>The kickstand switch safeguard is active
+</td></tr>
+<tr id="46">
+<td><a href="#46">46</a>
+</td>
+<td>BMS Charger Connected Disable
+</td>
+<td><a class="mw-redirect" href="Battery_Management_System.html" title="BMS">BMS</a>
+</td>
+<td>The BMS checks whether the charger is connected, and this check failed.
+</td></tr>
+<tr id="47">
+<td><a href="#47">47</a>
+</td>
+<td>MBB Charger Connected Disable
+</td>
+<td><a class="mw-redirect" href="Main_Bike_Board.html" title="MBB">MBB</a>
+</td>
+<td>The MBB checks whether the charger is connected, and this check failed.
+</td></tr>
+<tr id="48">
+<td><a href="#48">48</a>
+</td>
+<td>SEVCON Startup Disable
+</td>
+<td><a class="" href="Gen2__Motor_Controller.html" title="Gen2/Motor Controller">Controller</a>
+</td>
+<td>The Sevcon controller startup failed and the resulting safeguard is active.
+</td></tr>
+<tr id="49">
+<td><a href="#49">49</a>
+</td>
+<td>Contactor Open Disable
+</td>
+<td><a class="" href="Main_Contactor.html" title="Main Contactor">Contactor</a>
+</td>
+<td>The contactor is open because of some safeguard (like 25 but not a normal indication).
+<dl><dd> Check other error codes and reset by keying the bike off and on.</dd>
+<dd> Check logs later.</dd></dl>
+</td></tr>
+<tr id="50">
+<td><a href="#50">50</a>
+</td>
+<td>BMS Self-Test Error
+</td>
+<td><a class="mw-redirect" href="Battery_Management_System.html" title="BMS">BMS</a>
+</td>
+<td>The BMS runs a self-test to decide whether it's safe to operate, and it failed.
+<dl><dd> Check BMS logs immediately.</dd></dl>
+</td></tr>
+<tr id="51">
+<td><a href="#51">51</a>
+</td>
+<td>BMS Self-Test Warning
+</td>
+<td><a class="mw-redirect" href="Battery_Management_System.html" title="BMS">BMS</a>
+</td>
+<td>The BMS runs a self-test to decide whether it's safe to operate, and it succeeded but had a note.
+<dl><dd> Check BMS logs.</dd></dl>
+</td></tr>
+<tr id="52">
+<td><a href="#52">52</a>
+</td>
+<td>Reserve Partition Disable
+</td>
+<td><a class="mw-redirect" href="Main_Bike_Board.html" title="MBB">MBB</a>
+</td>
+<td>The MBB reserve storage partition(?) safeguard is active.
+</td></tr>
+<tr id="53">
+<td><a href="#53">53</a>
+</td>
+<td>BMS Internal Disable
+</td>
+<td><a class="mw-redirect" href="Battery_Management_System.html" title="BMS">BMS</a>
+</td>
+<td>A BMS internal check failed and the resulting safeguard is active.
+</td></tr>
+<tr id="54">
+<td><a href="#54">54</a>
+</td>
+<td>Internal Disable Error
+</td>
+<td><a class="mw-redirect" href="Main_Bike_Board.html" title="MBB">MBB</a>
+</td>
+<td>An MBB internal check failed and the resulting safeguard is active.
+</td></tr>
+<tr id="55">
+<td><a href="#55">55</a>
+</td>
+<td>Internal Fault Error
+</td>
+<td><a class="mw-redirect" href="Main_Bike_Board.html" title="MBB">MBB</a>
+</td>
+<td>Could be anything?
+</td></tr>
+<tr id="56">
+<td><a href="#56">56</a>
+</td>
+<td>Monolith Not Connected
+</td>
+<td><a class="mw-redirect" href="Battery_Management_System.html" title="BMS">BMS</a>
+</td>
+<td>BMS#0 is just undetectable
+<dl><dd> (is this via CAN and voltage readings together?)</dd></dl>
+</td></tr>
+<tr id="57">
+<td><a href="#57">57</a>
+</td>
+<td>Module Did Not Connect
+</td>
+<td><a class="mw-redirect" href="Battery_Management_System.html" title="BMS">BMS</a>
+</td>
+<td>The contactor didn't close? Or something more basic about the BMS (main, power tank, or module) reporting the battery unready.
+<dl><dd> Probably use the onboard charger to fix.</dd></dl>
+</td></tr>
+<tr id="58">
+<td><a href="#58">58</a>
+</td>
+<td>BMS Sensor Warning
+</td>
+<td><a class="mw-redirect" href="Battery_Management_System.html" title="BMS">BMS</a>
+</td>
+<td>
+</td></tr>
+<tr id="59">
+<td><a href="#59">59</a>
+</td>
+<td>BMS System Warning
+</td>
+<td><a class="mw-redirect" href="Battery_Management_System.html" title="BMS">BMS</a>
+</td>
+<td>
+</td></tr>
+<tr id="60">
+<td><a href="#60">60</a>
+</td>
+<td>Bike Configuration
+</td>
+<td><a class="mw-redirect" href="Main_Bike_Board.html" title="MBB">MBB</a> or <a class="mw-redirect" href="Battery_Management_System.html" title="BMS">BMS</a>
+</td>
+<td>There may be an error in the bike configuration settings applied to the MBB and BMS.
+<dl><dd> Basically, they might have inconsistent model specifiers or battery size specifiers.</dd>
+<dd> This has also been reported for incompatible firmware versions between the MBB and BMS.</dd></dl>
+</td></tr></table>
+<!-- 
+NewPP limit report
+Cached time: 20250320155055
+Cache expiry: 86400
+Dynamic content: false
+CPU time usage: 0.010 seconds
+Real time usage: 0.041 seconds
+Preprocessor visited node count: 1/1000000
+Preprocessor generated node count: 12/1000000
+Post‐expand include size: 0/2097152 bytes
+Template argument size: 0/2097152 bytes
+Highest expansion depth: 1/40
+Expensive parser function count: 0/100
+-->
+<!-- 
+Transclusion expansion time report (%,ms,calls,template)
+100.00%    0.000      1 - -total
+-->
+<!-- Saved in parser cache with key fastgm_mediawiki1465250065:pcache:idhash:646-0!*!0!*!*!*!* and timestamp 20250320155055 and revision id 7038
+ -->
+</div>
+<div class="cats">Categories: <a href="Category--Quick_Reference.html">Quick Reference</a> · <a href="Category--Diagnostics.html">Diagnostics</a> · <a href="Category--Indication.html">Indication</a></div>
+</main></body></html>

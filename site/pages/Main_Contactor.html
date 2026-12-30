@@ -1,0 +1,262 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Main Contactor – Unofficial Zero Manual</title>
+<link rel="stylesheet" href="../style.css"></head><body>
+<header class="top"><a href="../index.html">⚡ Unofficial Zero Manual (offline)</a>
+<form action="../index.html" method="get" style="flex:1;display:flex"><input name="q" placeholder="Search all pages…"></form></header>
+<main><h1>Main Contactor<span class="badge general">All models / general</span></h1>
+<div class="meta">Archived copy · This page was last modified on 31 December 2019, at 02:36. · <a href="https://web.archive.org/web/20250311191231/https://zeromanual.com/wiki/Main_Contactor">Wayback source</a></div>
+<div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><p>The main <a class="extiw" href="Main_Contactor.html" title="wikipedia:Contactor">contactor</a> is a high-capacity relay-operated switch separating the battery's positive side from the bike's propulsion systems.
+</p>
+<dl><dd> It mutually protects the battery and the bike's systems from damaging each other, particularly for rush currents or overcurrent conditions.</dd></dl>
+<dl><dt>Model</dt>
+<dd> Contactors for the 2013+ years are <a class="external text" href="http://www.gigavac.com/catalog/power-products/gx-series" rel="nofollow">GIGAVAC GX-series contactors</a>.</dd>
+<dd> The 2013 year contactor is not identified, and some reported an occasional failure mode where "contactor welded shut" could occur.</dd>
+<dd> 2014+ years feature the <a class="external text" href="http://www.gigavac.com/products/gx11" rel="nofollow">GX11</a>, which appears to fail safe open by design (SPST-NO) and has had no significant reported issues.</dd></dl>
+<dl><dt>Location</dt>
+<dd> The 2013+ power pack contactor is housed within the "dog house", an enclosed area extending from the main power pack enclosure top face at the rear.</dd>
+<dd> For the <a class="mw-redirect" href="Aftermarket.html#OEM_Power_Tank" title="Zero Aftermarket">Power Tank</a> accessory and bricks and long bricks, each enclosure has one contactor operated by the BMS within.</dd></dl>
+<dl><dt>Behavior</dt>
+<dd> See <a href="#Charging_Control_Unit">Charging Control Unit</a> and <a href="#Contactor_Limits">Contactor Limits</a>.</dd></dl>
+<dl><dt>Theory (<a class="external text" href="http://electricmotorcycleforum.com/boards/index.php?topic=7040" rel="nofollow">ref</a>)</dt>
+<dd> A contactor is a large relay: it allows a fairly small voltage/current signal to switch a much larger voltage/current.</dd>
+<dd> It has two sides:
+<ol><li> The drive/coil side (control).</li>
+<li> The load (contact) side.</li></ol></dd>
+<dd> On the drive/coil side, there's a "kickback" diode which handles the inductive spike caused when the drive to the coil ceases.
+<dl><dd> Without that diode, the energy represented in the magnetic field inside of the coil would have no place to go, so it would cause a voltage spike which can be damaging to components.</dd>
+<dd> The kickback diode gives that energy somewhere to go, allowing it to ramp down fairly slowly without a big voltage spike.</dd></dl></dd>
+<dd> Depending on how the coil side of the contactor is wound, it has a certain current requirement to pull the contactor shut, say 12V @ 100mA, which will be provided by the driving circuitry.
+<dl><dd> There's not necessarily any relationship between the <i>coil rating</i> and <i>contact rating</i>, except that bigger (higher-current rated) contacts might be heavier and require higher coil current to get the armature to move.</dd>
+<dd> The kickback diode only needs to carry this amount of current, regardless of the contact side current.</dd>
+<dd> If a 3A kickback diode is specified for that contactor, it will be adequate for any contact side current.</dd></dl></dd>
+<dd> The <i>make/break</i> current is the rating for the contact side of the contactor.
+<dl><dd> You won't actually want to make or break the contactor under the limiting conditions (you'll always want to both make and break the contactor at exactly 0 amps), but in an emergency, it's rated to do so without the contacts welding together -- and an emergency is what the contactor is there for.</dd></dl></dd>
+<dd> In automotive use, you often see the coil set up for 12V, drawing maybe 100mA (the current can vary widely though).
+<dl><dd> That small current pulls the contacts together, which switches on the high-current side.</dd></dl></dd></dl>
+<h4><span class="mw-headline" id="Contactor_Limits">Contactor Limits</span></h4>
+<p>Zero's effective contactor limit for the charging rate is 95% of 1<a class="" href="C-Rate.html" title="C-Rate">C rate</a>.
+</p><p>The BMS will open the contactor for the following conditions:
+</p>
+<dl><dt>Inactivity</dt>
+<dd> If the motorcycle is keyed off and not otherwise set in charging mode, the contactors will open after a few seconds.</dd>
+<dd> If the motorcycle is keyed on and not otherwise set in charging mode, and then 30 minutes pass without control input.
+<dl><dd> Twisting the throttle is sufficient to reset this timer; otherwise restart charging once it happens.</dd></dl></dd></dl>
+<dl><dt>Voltage</dt>
+<dd> Voltage is too low or too high outside its safe operating range.</dd>
+<dd> If voltage is too high (117V):
+<ol><li> Confirm with the Zero mobile application</li>
+<li> Attempt to bring it back to normal range by discharging the battery:
+<ul><li> operating the motor (fastest but requires a closed contactor, and the Sevcon won't operate above 118V) or:</li>
+<li> turning on all available electrical loads.</li></ul></li></ol></dd>
+<dd> If voltage is too low, charge by any means necessary:
+<dl><dd> Prefer the onboard charger or an equivalent rate source through the charging port.</dd>
+<dd> In an emergency, the regen feature can be used to charge the battery through the motor.
+<dl><dd> Drive the motor by spinning the rear axle with a suitable power source, with the bike in Custom Mode with regen set to 100%.</dd></dl></dd></dl></dd></dl>
+<dl><dt>Power</dt>
+<dd> Incoming power exceeds 1<a class="" href="C-Rate.html" title="C-Rate">C rate</a> continuously for a minute. A 1<a class="" href="C-Rate.html" title="C-Rate">C rate</a> charges the battery fully in 1 hour.</dd>
+<dd> For a battery with 13 kWh max capacity, this value will be 11.4 kWh nominal / 102V = 110A (say).</dd>
+<dd> If the charge rate is too high for the battery, downgrade the charge rate manually and restart.</dd>
+<dd> Field testing indicates that the short time setting for the contactor opening is 30 seconds, and that a 20 second period under that limit will reset it.
+<dl><dd> This may vary due to environmental conditions like ambient temperature.</dd></dl></dd></dl>
+<dl><dt><a class="" href="Battery_Temperature_Limits.html" title="Battery Temperature Limits">Temperature</a></dt>
+<dd> If the battery temperature (not ambient) is outside safe operating bounds:</dd></dl>
+<table class="wikitable">
+<caption> BMS Behavior over Temperature Ranges
+</caption>
+<tr>
+<th>
+</th>
+<th colspan="2" style="background-color: blue;">Cold Battery
+</th>
+<th style="width: 40%; background-color: green;">Normal
+</th>
+<th colspan="3" style="background-color: red;">Hot Battery
+</th></tr>
+<tr>
+<th style="min-width: 5rem;">Range
+</th>
+<th style="min-width: 6rem; background-color: red;">operation prevented
+</th>
+<th style="min-width: 6rem; background-color: yellow;">charging prevented
+</th>
+<th style="min-width: 6rem; background-color: green;">
+</th>
+<th style="min-width: 6rem; background-color: yellow;">charging tapered
+</th>
+<th style="min-width: 6rem; background-color: red;">operation prevented
+</th>
+<th style="min-width: 5rem; background-color: darkred;">damage likely
+</th></tr>
+<tr>
+<th>(F)
+</th>
+<td> … -22F
+</td>
+<td> -22F … 32F
+</td>
+<td>32F … 110F
+</td>
+<td>110F … 122F
+</td>
+<td>122F … 140F
+</td>
+<td>140F … 
+</td></tr>
+<tr>
+<th>(C)
+</th>
+<td> … -30C
+</td>
+<td> -30C … 0C
+</td>
+<td>0C … 43C
+</td>
+<td>43C … 50C
+</td>
+<td>50C … 60C
+</td>
+<td>60C … 
+</td></tr></table>
+<dl><dd> The Zero battery will emit heat while its charging rate exceeds 4 kW, and it will cool if under that threshold.</dd>
+<dd> If temperature is out of safe range, do whatever is appropriate to bring the temperature back in range.</dd></dl>
+<dl><dt>Calculating Contactor Limit Per Bike</dt></dl>
+<p>Per Zero's specs pages:
+</p>
+<dl><dd> Maximum capacity (kWh) = COUNT(cells) × (cell capacity rating (Ah)) × MAX(cell rating (V))</dd></dl>
+<dl><dt>Example</dt>
+<dd> A 2015 SR w/ Power Tank has 15.3kWh max, 13.5 kWh nominal, with a 102V nominal voltage, so is nominally rated at 133 Ah.</dd>
+<dd> 1C rate means that it can charge at up to 133A.</dd>
+<dd> At 10% actual SOC (3.4 volts per cell), 1C = 3.4 volts per cell × 28 cells in series × 133 A = 12.7 kW.</dd>
+<dd> At 95% SOC (4.1 volts per cell), 1C = 4.1 volts per cell × 28 cells in series × 133 A = 15.3 kW.</dd>
+<dd> These are DC power ratings; AC input power will read 10 to 20% higher (due to conversion losses).</dd></dl>
+<dl><dt>Contactor Limit Per <a class="mw-redirect" href="Aftermarket.html#OEM_Power_Tank" title="Zero Aftermarket">Power Tank</a> or module</dt>
+<dd> The current capacity will be proportional to the number of bricks vs 4 providing a scaling factor.</dd>
+<dd> Or, more directly, the Ah rating on the label indicates the 1C rate.</dd></dl>
+<table class="wikitable sortable">
+<caption> Charging Limits
+</caption>
+<tr>
+<th colspan="3">
+</th>
+<th colspan="2">Capacity (kWh)
+</th>
+<th class="unsortable" colspan="2">Voltage
+</th>
+<th>Capacity
+</th>
+<th>Contactor Limit
+</th></tr>
+<tr>
+<th>Year
+</th>
+<th>Cell
+</th>
+<th># Bricks
+</th>
+<th>Max
+</th>
+<th>Nominal
+</th>
+<th class="unsortable">Max
+</th>
+<th class="unsortable">Nominal
+</th>
+<th>(Ah or 1C amps)
+</th>
+<th>A (95% assumed)
+</th></tr>
+<tr>
+<td>2013
+</td>
+<td rowspan="2">25Ah
+</td>
+<td rowspan="2">4
+</td>
+<td rowspan="2">11.4
+</td>
+<td rowspan="2">10.0
+</td>
+<td rowspan="6">116.4
+</td>
+<td rowspan="6">102
+</td>
+<td rowspan="2">98
+</td>
+<td rowspan="2">93
+</td></tr>
+<tr>
+<td>2014
+</td></tr>
+<tr>
+<td>2015
+</td>
+<td>27Ah
+</td>
+<td>4
+</td>
+<td>12.5
+</td>
+<td>11.0
+</td>
+<td>108
+</td>
+<td>103
+</td></tr>
+<tr>
+<td>2016
+</td>
+<td rowspan="2">29Ah
+</td>
+<td rowspan="2">4
+</td>
+<td rowspan="2">13.0
+</td>
+<td rowspan="2">11.4
+</td>
+<td rowspan="2">112
+</td>
+<td rowspan="2">107
+</td></tr>
+<tr>
+<td>2017
+</td></tr>
+<tr>
+<td>2018
+</td>
+<td>32Ah
+</td>
+<td>4
+</td>
+<td>14.4
+</td>
+<td>12.6
+</td>
+<td>125?
+</td>
+<td>119?
+</td></tr></table>
+<!-- 
+NewPP limit report
+Cached time: 20250311191231
+Cache expiry: 86400
+Dynamic content: false
+CPU time usage: 0.010 seconds
+Real time usage: 0.015 seconds
+Preprocessor visited node count: 6/1000000
+Preprocessor generated node count: 30/1000000
+Post‐expand include size: 957/2097152 bytes
+Template argument size: 0/2097152 bytes
+Highest expansion depth: 2/40
+Expensive parser function count: 0/100
+-->
+<!-- 
+Transclusion expansion time report (%,ms,calls,template)
+100.00%    2.695      1 - Battery_Temperature_Limits
+100.00%    2.695      1 - -total
+-->
+<!-- Saved in parser cache with key fastgm_mediawiki1465250065:pcache:idhash:1150-0!*!0!*!*!*!* and timestamp 20250311191231 and revision id 5431
+ -->
+</div>
+<div class="cats">Categories: <a href="Category--HV_Component.html">HV Component</a></div>
+</main></body></html>

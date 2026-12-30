@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Battery/Stress Factors – Unofficial Zero Manual</title>
+<link rel="stylesheet" href="../style.css"></head><body>
+<header class="top"><a href="../index.html">⚡ Unofficial Zero Manual (offline)</a>
+<form action="../index.html" method="get" style="flex:1;display:flex"><input name="q" placeholder="Search all pages…"></form></header>
+<main><h1>Battery/Stress Factors<span class="badge general">All models / general</span></h1>
+<div class="meta">Archived copy · This page was last modified on 4 December 2019, at 21:34. · <a href="https://web.archive.org/web/20241011000453/https://zeromanual.com/wiki/Battery/Stress_Factors">Wayback source</a></div>
+<div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><p>The following factors speed up degradation:
+</p>
+<dl><dt>Hot Temperatures</dt>
+<dd> This causes the electrolyte to become more reactive. Farasis claims to have one of the most stable electrolyte blends in the business, and use a lot of proprietary tech to keep the cathode/anode blend as least reactive as possible, but the effect is unavoidable.</dd>
+<dt>High Voltage</dt>
+<dd> Again, The higher the potential between the cathode and anode, the faster the reaction between the electrolyte and the actives occurs.</dd>
+<dt>Very Low Voltage</dt>
+<dd> Below a certain voltage (2.0-2.2V/cell) the potential between the cathode and anode is such that the battery has used all its high potential lithium, and so it starts picking on the next easiest thing, which is the copper.
+<dl><dd> This process is super ugly, as it electroplates the copper off the negative foils (anode) and electrodeposits it onto the positive foils (cathode). PERMANENT IRREVERSIBLE DAMAGE. This is super dangerous too, as the next time it is charged, that copper gets blasted back to the negative foils and lands wherever it feels like, as the anode isn't designed to deal with copper Ions. So they form big crystal sharp structures called dendrites, which at best can pierce the separator and cause high self discharge and gassing as the electrolyte nucleates (gas builds up, the cell goes to 0V and looks like a balloon) , or at worst, the dendrite is able to get a solid connection between the cathode and anode, and this causes the cell to short internally and results in fire.</dd>
+<dd> Luckily for you, Zero has an amazing BMS and pack topology that sips hardly any power from the cells in a key-off state, but you still can murder the bike by approaching 0% SOC as slowly as possible until it is at its absolute lowest SOC (state of charge) and the BMS shuts the bike off. What happens is that the bike has the smallest amount of reserve battery then, and the BMS sipping away at that small amount will eventually murder the cells over a period of several years.</dd></dl></dd></dl>
+<!-- 
+NewPP limit report
+Cached time: 20241010034522
+Cache expiry: 86400
+Dynamic content: false
+CPU time usage: 0.004 seconds
+Real time usage: 0.004 seconds
+Preprocessor visited node count: 1/1000000
+Preprocessor generated node count: 12/1000000
+Post‐expand include size: 0/2097152 bytes
+Template argument size: 0/2097152 bytes
+Highest expansion depth: 1/40
+Expensive parser function count: 0/100
+-->
+<!-- 
+Transclusion expansion time report (%,ms,calls,template)
+100.00%    0.000      1 - -total
+-->
+<!-- Saved in parser cache with key fastgm_mediawiki1465250065:pcache:idhash:1361-0!*!*!*!*!*!* and timestamp 20241010034522 and revision id 5217
+ -->
+</div>
+<div class="cats">Categories: <a href="Category--Theory.html">Theory</a></div>
+</main></body></html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gen2/Motor Controller/Connections – Unofficial Zero Manual</title>
+<link rel="stylesheet" href="../style.css"></head><body>
+<header class="top"><a href="../index.html">⚡ Unofficial Zero Manual (offline)</a>
+<form action="../index.html" method="get" style="flex:1;display:flex"><input name="q" placeholder="Search all pages…"></form></header>
+<main><h1>Gen2/Motor Controller/Connections<span class="badge gen2">Gen 2 (2013–2022 S/DS/SR/DSR/FX/FXS)</span></h1>
+<div class="meta">Archived copy · This page was last modified on 17 January 2020, at 00:09. · <a href="https://web.archive.org/web/20250517155020/https://zeromanual.com/wiki/Gen2/Motor_Controller/Connections">Wayback source</a></div>
+<div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><table class="wikitable">
+<caption> Controller Connectors
+</caption>
+<tr>
+<td> Main terminals are, in order from front to rear: M1, B-, M2, B+, M3.
+<dl><dd> For Size 4 and Size 6, the bolts are all M8 with a torque setting of 11Nm±2Nm; bolts should engage a minimum of 10mm and thread depth is 15mm.</dd>
+<dd> For Size 2 (2013XU), the bolts are all M6 with a torque settings of 7Nm±2Nm.</dd></dl>
+<ul><li> M-terminals supply the motor with its rotating field in three phases. Each gets a sine wave that is offset by 0, 120, 240 degrees.</li>
+<li> B+ and B- connect to the battery power at positive and negative, respectively.</li></ul>
+</td>
+<td><div class="thumb tright"><div class="thumbinner" style="width:302px;"><a class="image" href="../media/images/thumb/f/fa/Motor-controller.png/600px-Motor-controller.png"><img alt="" class="thumbimage" height="286" src="../media/images/thumb/f/fa/Motor-controller.png/600px-Motor-controller.png" width="300"/></a> <div class="thumbcaption"><div class="magnify"><a class="internal wb" href="https://web.archive.org/web/2025/https://zeromanual.com/wiki/File%3AMotor-controller.png" title="Enlarge"></a></div>Motor-controller power connections</div></div></div>
+</td></tr>
+<tr>
+<td> <a class="external text" href="http://www.te.com/usa-en/product-1-776163-1.html" rel="nofollow">Connector info</a> (see AMPSEAL Automotive Plug Connector and Header Assembly (PDF, English))
+<dl><dd> <a class="external text" href="http://www.mouser.com/Search/ProductDetail.aspx?qs=YqNA2qefETAUziSpjzx9mg%3d%3d" rel="nofollow">More connector info</a> (look at bottom for pins)</dd></dl>
+</td>
+<td><div class="thumb tright"><div class="thumbinner" style="width:302px;"><a class="image" href="../media/images/thumb/c/cd/Controller-connector.png/600px-Controller-connector.png"><img alt="" class="thumbimage" height="116" src="../media/images/thumb/c/cd/Controller-connector.png/600px-Controller-connector.png" width="300"/></a> <div class="thumbcaption"><div class="magnify"><a class="internal wb" href="https://web.archive.org/web/2025/https://zeromanual.com/wiki/File%3AController-connector.png" title="Enlarge"></a></div>2013 Gen4 Size 4 Controller signal connector</div></div></div>
+</td></tr></table>
+<dl><dt>Diagnostic Cables</dt>
+<dd> <a class="image" href="../media/images/e/ea/Cable-harness-sevcon-prog-all.png" title="Sevcon programming cable harness"><img alt="Sevcon programming cable harness" height="960" src="../media/images/e/ea/Cable-harness-sevcon-prog-all.png" width="1280"/></a><a class="image" href="../media/images/e/eb/Cable-harness-sevcon-prog-ampseal-34-rear.png" title="Connections to Sevcon for programming"><img alt="Connections to Sevcon for programming" height="535" src="../media/images/e/eb/Cable-harness-sevcon-prog-ampseal-34-rear.png" width="917"/></a><a class="image" href="../media/images/0/03/Cable-harness-sevcon-prog-ampseal-34.png" title="34-pin AMPSeal connector"><img alt="34-pin AMPSeal connector" height="904" src="../media/images/0/03/Cable-harness-sevcon-prog-ampseal-34.png" width="573"/></a></dd>
+<dd> Zero Sevcon programming cables are part #86-06747 connected as follows:
+<ul><li> Pin 1 is "Key Switch In": power for the logic circuits.</li>
+<li> Pin 2 is linked to pin 24 via 120Ω resistor to tell the Sevcon that it's at the CANBus termination.</li>
+<li> Pin 13 is "CAN High".</li>
+<li> Pin 27 is "CAN Low" in the Sevcon manual (pin 24 also is, unless used for termination signal).</li></ul></dd></dl>
+<!-- 
+NewPP limit report
+Cached time: 20250517155020
+Cache expiry: 0
+Dynamic content: true
+CPU time usage: 0.019 seconds
+Real time usage: 0.020 seconds
+Preprocessor visited node count: 1/1000000
+Preprocessor generated node count: 12/1000000
+Post‐expand include size: 0/2097152 bytes
+Template argument size: 0/2097152 bytes
+Highest expansion depth: 1/40
+Expensive parser function count: 0/100
+-->
+<!-- 
+Transclusion expansion time report (%,ms,calls,template)
+100.00%    0.000      1 - -total
+-->
+</div>
+
+</main></body></html>

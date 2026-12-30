@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gen2/Motor Controller/Feature Usage – Unofficial Zero Manual</title>
+<link rel="stylesheet" href="../style.css"></head><body>
+<header class="top"><a href="../index.html">⚡ Unofficial Zero Manual (offline)</a>
+<form action="../index.html" method="get" style="flex:1;display:flex"><input name="q" placeholder="Search all pages…"></form></header>
+<main><h1>Gen2/Motor Controller/Feature Usage<span class="badge gen2">Gen 2 (2013–2022 S/DS/SR/DSR/FX/FXS)</span></h1>
+<div class="meta">Archived copy · This page was last modified on 18 January 2020, at 22:45. · <a href="https://web.archive.org/web/20250304092525/https://zeromanual.com/wiki/Gen2/Motor_Controller/Feature_Usage">Wayback source</a></div>
+<div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><p>This describes how the <a class="" href="Gen2__Motor_Controller.html" title="Gen2/Motor Controller">Sevcon controller</a>'s features are used on Zero models.
+</p>
+<dl><dt>Throttle</dt>
+<dd><a class="" href="Sevcon.html" title="Sevcon">Sevcon</a> provides the <a href="#Throttle">throttle</a> with two mappings:
+<ol><li> Mapping voltage to value in the first place (separately for forward and reverse)</li>
+<li> An "input characteristic" profile which has linear, curved, crawl, and user-defined segmented options.</li></ol></dd>
+<dd>The controller also supports:
+<ul><li>Control modes targeting speed (used through 2012) versus torque (used in 2013+).
+<dl><dd>The control mode translates the throttle signal into motor operation, so it makes the throttle target a speed or a level of torque.</dd></dl></li>
+<li>Dual throttle inputs.</li>
+<li>Regen proportional to the throttle.</li>
+<li>Directional throttle.</li>
+<li>Speed limit proportional to throttle.</li>
+<li>Reverse speed limit.</li></ul></dd></dl>
+<dl><dt>Regen</dt>
+<dd>The <a class="" href="Sevcon.html" title="Sevcon">Sevcon</a> controller manual refers to regen as braking, and has a number of recommendations and features disabled to help prevent wheel lockup for "on-highway applications".</dd>
+<dt>Braking</dt>
+<dd> The Sevcon can also apply reverse torque as braking or a reverse gear, and supports separate speed and torque limits while the motor is rotating in reverse, very important if used on a Zero since motorcycles are unstable when reversed so must operate within human walking speeds.</dd></dl>
+<dl><dt>OEM Programming</dt>
+<dd> Zero programs the Sevcon controller for their needs, above and beyond DOT, NHTSA, and EU vehicle manufacturing standards.</dd>
+<dd> Some of this is a bunch of settings and some of this seems to be a custom version of the firmware code.</dd>
+<dd> The new IPM motor may have demanded further customization than previous models, where custom firmware code is particularly relevant.</dd>
+<dd> <i>Settings</i> can be changed and restored, but not <i>code</i> without some OEM-supported technical assistance.</dd></dl>
+<!-- 
+NewPP limit report
+Cached time: 20250304092525
+Cache expiry: 86400
+Dynamic content: false
+CPU time usage: 0.006 seconds
+Real time usage: 0.007 seconds
+Preprocessor visited node count: 1/1000000
+Preprocessor generated node count: 12/1000000
+Post‐expand include size: 0/2097152 bytes
+Template argument size: 0/2097152 bytes
+Highest expansion depth: 1/40
+Expensive parser function count: 0/100
+-->
+<!-- 
+Transclusion expansion time report (%,ms,calls,template)
+100.00%    0.000      1 - -total
+-->
+<!-- Saved in parser cache with key fastgm_mediawiki1465250065:pcache:idhash:1540-0!*!0!*!*!*!* and timestamp 20250304092525 and revision id 5761
+ -->
+</div>
+<div class="cats">Categories: <a href="Category--Explanation.html">Explanation</a></div>
+</main></body></html>

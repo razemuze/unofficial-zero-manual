@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gen2/Charging Control Unit – Unofficial Zero Manual</title>
+<link rel="stylesheet" href="../style.css"></head><body>
+<header class="top"><a href="../index.html">⚡ Unofficial Zero Manual (offline)</a>
+<form action="../index.html" method="get" style="flex:1;display:flex"><input name="q" placeholder="Search all pages…"></form></header>
+<main><h1>Gen2/Charging Control Unit<span class="badge gen2">Gen 2 (2013–2022 S/DS/SR/DSR/FX/FXS)</span></h1>
+<div class="meta">Archived copy · Recovered from wiki source captured 2020-10-20 · <a href="https://web.archive.org/web/20201020205108/https://zeromanual.com/edit/Gen2/Charging_Control_Unit">Wayback source</a></div>
+<div class="wt" id="mw-content-text"><p class="notice">A rendered copy of this page was never archived; it was rebuilt from the wiki source text captured from its edit page on 2020-10-20. Templates/infoboxes are omitted.</p><p>The Charging Control Unit (CCU) on Meanwell-charger-equipped models
+(all 2013 and the 2014FX) collects battery temperature sensor data,
+battery voltage, and charger DC voltage to decide on whether to open or
+close the <a class="wikilink" href="#Contactor" title="contactor">contactor</a>. It also manages the Meanwell <a class="wikilink" href="#Charger" title="onboard charger">onboard
+charger</a> which has no CANBus connection or programmability, so when
+the programmable Calex charger was introduced, the CCU's functions were
+moved to direct BMS/MBB management.</p>
+<p><img alt="CCU top" src="../media/images/thumb/c/c0/CCU-top.JPG/600px-CCU-top.JPG" title="CCU top"/> <img alt="CCU back" src="../media/images/thumb/8/86/CCU-back.png/600px-CCU-back.png" title="CCU back"/> <img alt="CCU front" src="../media/images/thumb/2/24/CCU-front.png/600px-CCU-front.png" title="CCU front"/></p>
+<dl>
+<dt>Connectors</dt>
+<dd>
+CCU 18-pin connector: <a href="http://www.mouser.com/ProductDetail/JAE-Electronics/MX23A18SF1/?qs=sGAEpiMZZMs7eK6h2EBtKkAz7jnNYZmagRPFVYhCTJM%3d">JAE
+Electronics MX23A18SF1</a>
+</dd>
+<dd>
+<figure>
+<img src="../media/images/2/20/Ccu-connector.png" title="2013 CCU Connector diagram" width="400"/>
+<figcaption>2013 CCU Connector diagram</figcaption>
+</figure>
+</dd>
+<dd>
+<figure>
+<img src="../media/images/7/71/Ccu-connector-schem.png" title="ccu-connector-schem.png" width="400"/>
+<figcaption>ccu-connector-schem.png</figcaption>
+</figure>
+</dd>
+</dl>
+<dl>
+<dt>TODO</dt>
+<dd>
+more from Burton's post here: <a href="http://electricmotorcycleforum.com/boards/index.php?topic=3987.msg25494#msg25494">Re:
+2013 S 11.4 quick charger build</a>
+</dd>
+</dl>
+<p>The contactor protects the battery against faults. It is analogous to
+a circuit breaker. The CCU directs it.</p>
+<p>2012-2013 models exhibited behavior where the BMS in certain
+situations yielded a "contactor welded shut" condition that require
+dealer servicing. Later model years fail more safely (open).</p>
+<p>2014+ models do not have a CCU, and the BMS directly controls the
+contactor and onboard charger.</p>
+<dl>
+<dt>Location</dt>
+<dd>
+Under the seat in front of the <a class="wikilink" href="#Main_Bike_Board" title="MBB">MBB</a> with the connections mounted on
+top.
+</dd>
+</dl>
+<dl>
+<dt>Limits</dt>
+<dd>
+The CCU terminals are not designed for high amperage currents.
+Presumably, anything above the 2013's intended 30A charging limit could
+damage the CCU or trigger the contactor opening.
+</dd>
+</dl>
+<p>If you are in a remote location, and have trouble with a contactor
+unit not closing without any indication of a particular condition that
+interlocks it in the BMS, a little mild mechanical agitation (while the
+vehicle is keyed off) against the top surface with a rubber mallet might
+loosen it.</p>
+</div>
+<div class="cats">Categories: <a href="Category--HV_Component.html">HV Component</a></div>
+</main></body></html>
