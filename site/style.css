@@ -22,6 +22,7 @@ table{border-collapse:collapse;margin:1rem 0;max-width:100%;display:block;overfl
 .toc ul{list-style:none;padding-left:1rem;margin:.2rem 0}
 pre,code{background:var(--soft);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em}
 pre{padding:.7rem;overflow-x:auto;border:1px solid var(--line)}
+.wt table td,.wt table th{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top}.wt table th{background:#eef1f5}.wt td p,.wt th p{margin:0}
 .wt img{max-width:min(100%,380px);margin:.3rem .3rem .3rem 0;vertical-align:top}
 a.video{display:inline-block;margin:.3rem 0;padding:.3rem .6rem;background:#fde8e8;border-radius:5px;text-decoration:none;color:#900;font-size:.9rem}
 .missing-img{display:inline-block;color:var(--muted);font-style:italic;font-size:.85rem;border:1px dashed #bbb;padding:.3rem .5rem}

@@ -6,16 +6,16 @@
 <form action="../index.html" method="get" style="flex:1;display:flex"><input name="q" placeholder="Search all pages…"></form></header>
 <main><h1>BMS/SoC Estimation<span class="badge gen2">Gen 2 (2013–2022 S/DS/SR/DSR/FX/FXS)</span></h1>
 <div class="meta">Archived copy · This page was last modified on 30 March 2020, at 22:06. · <a href="https://web.archive.org/web/20241011002514/https://zeromanual.com/wiki/BMS/SoC_Estimation">Wayback source</a></div>
-<div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><dl><dt><a class="mw-redirect" href="Battery_Management_System.html" title="BMS">BMS</a> <a class="extiw wb" href="https://web.archive.org/web/2025/https://zeromanual.com/wiki/State_of_charge" title="Not archived locally – opens the Wayback Machine">State of Charge (SoC)</a> Estimation</dt>
+<div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><dl><dt><a class="mw-redirect" href="Battery_Management_System.html" title="BMS">BMS</a> <a class="extiw" href="https://en.wikipedia.org/wiki/State_of_charge" title="wikipedia:State of charge">State of Charge (SoC)</a> Estimation</dt>
 <dd> SoC is inherently an abstract / simulated measure, not one that can be directly proven with enough physical inputs.</dd>
 <dd> The actual proof of state of charge is to fully discharge the battery, running an integral of current as discharged (this is the Current Method of Estimation).</dd>
 <dd> But a "full" discharge must be decided from a measurement, too, taking minimum cell voltage, which sometimes (and possibly for certain cell generations) can have a single cell fall in voltage early causing SoC to drop early.</dd>
 <dd> And this voltage can be a dynamic result of the rate of discharge, so that restarting the bike after a few minutes' rest period can show a higher SoC than before.</dd></dl>
 <dl><dt> <a class="mw-redirect" href="Battery_Management_System.html" title="BMS">BMS</a> estimation modes</dt>
 <dd></dd></dl>
-<ol><li> <a class="extiw wb" href="https://web.archive.org/web/2025/https://zeromanual.com/wiki/State_of_charge#Current_integration_method" title="Not archived locally – opens the Wayback Machine">Current Integration Method</a>, or "coulomb counting", which measures the battery current over time and estimates its integral or sum.
+<ol><li> <a class="extiw" href="https://en.wikipedia.org/wiki/State_of_charge#Current_integration_method" title="wikipedia:State of charge">Current Integration Method</a>, or "coulomb counting", which measures the battery current over time and estimates its integral or sum.
 <dl><dd> Battery current will reverse for regen mode and for charging, and this is measured and included in the estimation.</dd></dl></li>
-<li> <a class="extiw wb" href="https://web.archive.org/web/2025/https://zeromanual.com/wiki/State_of_charge#Voltage_method" title="Not archived locally – opens the Wayback Machine">Voltage Method</a>, a fairly inaccurate but simpler method where battery voltage is measured and then dynamically compensating the voltage reading by a correction term proportional to the battery current, and by using a look-up table of battery's open circuit voltage vs. temperature.
+<li> <a class="extiw" href="https://en.wikipedia.org/wiki/State_of_charge#Voltage_method" title="wikipedia:State of charge">Voltage Method</a>, a fairly inaccurate but simpler method where battery voltage is measured and then dynamically compensating the voltage reading by a correction term proportional to the battery current, and by using a look-up table of battery's open circuit voltage vs. temperature.
 <dl><dd> Voltage correlates to SoC well at the empty and full states, but less well in the plateau area of 20-80%.</dd></dl></li></ol>
 <dl><dt> Method Switching</dt>
 <dd> The SoC method may switch during operation, and should be indicated in the event logs.</dd>
